@@ -1088,3 +1088,27 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Guide",
   },
 ];
+
+const BLOG_SLUGS = new Set(BLOG_POSTS.map((post) => post.slug));
+
+// Post URLs that never existed here but keep drawing search impressions
+// (mistyped or scraped links). Each 301s to the post it was clearly meant for.
+const LEGACY_BLOG_SLUGS = new Map<string, string>([
+  ["design-app-store-screenshots-in-end-figma", "design-app-store-screenshots-in-figma"],
+]);
+
+// Medium-style slugs end in a 12-hex-digit post id: <slug>-e453228ad1f6.
+const MEDIUM_ID_SUFFIX = /-[0-9a-f]{12}$/;
+
+/**
+ * The live post slug a /blog/<slug> URL should land on: the slug itself when it
+ * is a post, its mapped replacement when it is a known legacy slug, or the slug
+ * minus a Medium-style id suffix when that names a post. Null otherwise (404).
+ */
+export function canonicalBlogSlug(slug: string): string | null {
+  if (BLOG_SLUGS.has(slug)) return slug;
+  const legacy = LEGACY_BLOG_SLUGS.get(slug);
+  if (legacy) return legacy;
+  const stripped = slug.replace(MEDIUM_ID_SUFFIX, "");
+  return stripped !== slug && BLOG_SLUGS.has(stripped) ? stripped : null;
+}
