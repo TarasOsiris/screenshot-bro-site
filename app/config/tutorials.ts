@@ -3,7 +3,11 @@ export type VideoTutorial = {
   youtubeId: string;
   title: string;
   description: string;
-  /** ISO 8601 date the video was published, e.g. "2026-06-15". */
+  /**
+   * ISO 8601 date-time the video was published, with a timezone, e.g.
+   * "2026-06-15T00:00:00Z". Google rejects a bare date in VideoObject
+   * uploadDate ("Datetime property is missing a timezone").
+   */
   uploadDate: string;
   /** ISO 8601 duration, e.g. "PT1M34S". */
   duration: string;
@@ -16,7 +20,7 @@ export const VIDEO_TUTORIALS: VideoTutorial[] = [
     title: "How to Create Your First Project in Screenshot Bro",
     description:
       "Get started with Screenshot Bro: name your project, choose a layout, set screen sizes for iPhone, iPad, and Android, and swap templates at any time.",
-    uploadDate: "2026-06-15",
+    uploadDate: "2026-06-15T00:00:00Z",
     duration: "PT1M34S",
   },
 ];
