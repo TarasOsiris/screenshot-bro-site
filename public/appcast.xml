@@ -4,6 +4,28 @@
         <title>Screenshot Bro</title>
         <link>https://screenshotbro.app</link>
         <item>
+            <title>4.30</title>
+            <pubDate>Mon, 07 Dec 2026 21:01:52 +0200</pubDate>
+            <link>https://screenshotbro.app</link>
+            <sparkle:fullReleaseNotesLink>https://screenshotbro.app/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>174</sparkle:version>
+            <sparkle:shortVersionString>4.30</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<ul>
+<li>View ▸ Show Rulers (⌃R) adds rulers to every row: click a ruler or drag out of it to place a guide, drag a guide to move it, and drag it back onto its ruler to remove it</li>
+<li>A safe area for each row, with a per-screenshot override, marks the margin content should stay inside; shapes snap to its edges and to guides</li>
+<li>Drag sideways on the X, Y, W or H label to scrub a value, holding Shift for steps of 10</li>
+<li>App Store Connect and Google Play uploads can continue in the background, with their progress shown next to Export</li>
+<li>Automation menus on projects and rows copy a ready-to-use prompt for connecting an AI agent to that project or row</li>
+<li>The language bar stays on one line and lists the languages that don’t fit under a +N menu</li>
+<li>Adding an image to an empty image shape sizes the shape to the picture’s proportions</li>
+<li>Choosing a large background or fill image no longer freezes the app for several seconds</li>
+<li>App Store uploads no longer stop with “Too many screenshots” when App Store Connect lists a screenshot twice</li>
+</ul>
+]]></description>
+            <enclosure url="https://downloads.screenshotbro.app/ScreenshotBro-4.30-174.dmg" length="58302326" type="application/octet-stream" sparkle:edSignature="eJ3xIe/+PrtXhiSlWZVoFpL/j/SEyZPvcXey3Eg0Qdr3VNylpu06nF0Ywmma2OONKKHafKWjNSSNM5kZJLz1BA=="/>
+        </item>
+        <item>
             <title>4.29</title>
             <pubDate>Wed, 18 Nov 2026 17:23:14 +0200</pubDate>
             <link>https://screenshotbro.app</link>
@@ -37,21 +59,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://downloads.screenshotbro.app/ScreenshotBro-4.28-170.dmg" length="56058897" type="application/octet-stream" sparkle:edSignature="B9y9smj1fAhW+w8i0cfGxSnsRu82is4t6f7wckcQaKmB65Qq6MPHoPVTM63vk66KgG1wQg9tQdvYT45Wr61gBQ=="/>
-        </item>
-        <item>
-            <title>4.27</title>
-            <pubDate>Mon, 02 Nov 2026 15:57:39 +0200</pubDate>
-            <link>https://screenshotbro.app</link>
-            <sparkle:fullReleaseNotesLink>https://screenshotbro.app/changelog</sparkle:fullReleaseNotesLink>
-            <sparkle:version>169</sparkle:version>
-            <sparkle:shortVersionString>4.27</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<ul>
-<li>Upload log: if an App Store Connect upload fails, click Details, then Share Log…, and send the file to support so we can see what went wrong. You can also find it in Settings ▸ App Store Connect ▸ Upload Log. It never contains your API key or screenshots.</li>
-<li>MCP agents can now move files to and from the app through the local server, and they get clearer guidance on replacing images.</li>
-</ul>
-]]></description>
-            <enclosure url="https://downloads.screenshotbro.app/ScreenshotBro-4.27-169.dmg" length="56028550" type="application/octet-stream" sparkle:edSignature="dC6jP1h/tF1+mQ7ovRsTCJF8AIaZ3qfjB4GFypKXsM5/42FMObO1J9BLIiIFv1Oe6/BNEphdliM+MbJhhVGUBw=="/>
         </item>
     </channel>
 </rss>
