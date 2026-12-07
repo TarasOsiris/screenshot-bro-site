@@ -366,3 +366,15 @@ run missed, and it caught one item (Apple's Sep 18 iPhone Duo resources).
 - **Published:** none
 - **Updated:** none
 - **Watching:** Asset Library / product page headers going live; April 2027 Duo screenshot requirement; Play 3,840 vs 7,680 px inconsistency; age rating deadline Jan 12, 2027 (not screenshots).
+
+## 2026-12-07
+- **Scanned:** developer.apple.com/news, App Store Connect release notes, screenshot specifications, fastlane releases, Google Play screenshot requirements page.
+- **Findings:** nothing material this week.
+  - Apple news: only new item is Dec 3 App Store Award winners (not relevant). <https://developer.apple.com/news/>
+  - ASC release notes: newest entry still Nov 19 (age ratings); nothing new. <https://developer.apple.com/help/app-store-connect/release-notes/>
+  - Screenshot spec page unchanged (Duo 1398x2034 / 2007x2853; 13" iPad required; April 2027 requirement for iOS 27.1 SDK+). <https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/>
+  - fastlane: still 2.242.0 (Nov 16). <https://github.com/fastlane/fastlane/releases>
+  - Google Play requirements page unchanged (phones 2-8, XR 8:5 4-8). <https://support.google.com/googleplay/android-developer/answer/9866151>
+- **Published:** none
+- **Updated:** none
+- **Watching:** Asset Library / product page headers going live; April 2027 Duo screenshot requirement; Play 3,840 vs 7,680 px inconsistency; age rating deadline Jan 12, 2027 (not screenshots).
