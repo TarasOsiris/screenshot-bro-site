@@ -102,6 +102,22 @@ function withPeriod(text: string) {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "4.30",
+    date: "December 7, 2026",
+    title: "Rulers, Guides and Safe Area",
+    changes: [
+      { type: "added", text: "View ▸ Show Rulers (⌃R) adds rulers to every row: click a ruler or drag out of it to place a guide, drag a guide to move it, and drag it back onto its ruler to remove it" },
+      { type: "added", text: "A safe area for each row, with a per-screenshot override, marks the margin content should stay inside; shapes snap to its edges and to guides" },
+      { type: "added", text: "Drag sideways on the X, Y, W or H label to scrub a value, holding Shift for steps of 10" },
+      { type: "added", text: "App Store Connect and Google Play uploads can continue in the background, with their progress shown next to Export" },
+      { type: "added", text: "Automation menus on projects and rows copy a ready-to-use prompt for connecting an AI agent to that project or row" },
+      { type: "improved", text: "The language bar stays on one line and lists the languages that don't fit under a +N menu" },
+      { type: "improved", text: "Adding an image to an empty image shape sizes the shape to the picture's proportions" },
+      { type: "fixed", text: "Choosing a large background or fill image no longer freezes the app for several seconds" },
+      { type: "fixed", text: "App Store uploads no longer stop with \"Too many screenshots\" when App Store Connect lists a screenshot twice" },
+    ],
+  },
+  {
     version: "4.29",
     date: "November 18, 2026",
     title: "Faster Editing and Smoother Previews",
