@@ -133,6 +133,8 @@ export type HomeCopy = {
     moreAppsRoutines: string;
     moreAppsTableTennis: string;
     moreAppsTennis: string;
+    moreAppsMenagerie: string;
+    moreAppsComingSoon: string;
     moreAppsSmashy: string;
     language: string;
     homeLabel: string;
@@ -246,6 +248,8 @@ export const EN_HOME_COPY: HomeCopy = {
     moreAppsRoutines: "Reusable checklists for daily routines",
     moreAppsTableTennis: "Table tennis training & match log",
     moreAppsTennis: "Tennis match & practice log",
+    moreAppsMenagerie: "Care log and reminders for every pet",
+    moreAppsComingSoon: "Coming soon",
     moreAppsSmashy: "All our apps",
     language: "Language",
     homeLabel: `${SITE_NAME} home`,

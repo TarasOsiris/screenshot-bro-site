@@ -168,20 +168,27 @@ function MoreApps({ copy }: { copy: HomeCopy }) {
       <p className="text-[11px] uppercase tracking-[0.25em] text-ink/55 font-mono">
         {copy.ui.moreAppsLabel}
       </p>
-      <ul className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-3 lg:grid-cols-5">
+      <ul className="more-apps">
         {MORE_APPS.map((app) => (
-          <li key={app.href} className="flex flex-col gap-1">
+          <li key={app.slug}>
+            {/* Followed links to our own sites, so no noreferrer. */}
             <a
-              href={app.href}
+              href={app.url}
               target="_blank"
               rel="noopener"
-              className="w-fit text-sm text-ink/75 hover:text-ink/95 transition-colors"
+              className="more-app"
+              style={{ "--app": app.color } as React.CSSProperties}
             >
-              {app.name}
+              <img src={`/more-apps/${app.slug}.webp`} alt="" width={56} height={56} loading="lazy" decoding="async" className="more-app-icon" />
+              <span className="more-app-text">
+                <span className="more-app-name">
+                  {app.name}
+                  {app.comingSoon && <span className="more-app-soon">{copy.ui.moreAppsComingSoon}</span>}
+                </span>
+                <span className="more-app-desc">{copy.ui[app.uiKey]}</span>
+                {app.platforms && <span className="more-app-platforms">{app.platforms}</span>}
+              </span>
             </a>
-            <span className="text-xs text-ink/55 leading-relaxed">
-              {copy.ui[app.uiKey]}
-            </span>
           </li>
         ))}
       </ul>

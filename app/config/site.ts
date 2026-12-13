@@ -67,19 +67,31 @@ export type MoreAppKey =
   | "moreAppsRoutines"
   | "moreAppsTableTennis"
   | "moreAppsTennis"
+  | "moreAppsMenagerie"
   | "moreAppsSmashy";
 
 // The footer's "More apps from us" block: our other sites, most relevant to
 // Screenshot Bro users first. Names stay untranslated; `uiKey` is the localized
 // one-line descriptor. Plain followed links (rel="noopener", no UTM) so the
 // referral shows up in each site's analytics. SHOWCASE_APPS links the same
-// apps' store pages on purpose; this list is for their websites.
-export const MORE_APPS: { name: string; href: string; uiKey: MoreAppKey }[] = [
-  { name: "Captions Bro", href: "https://captionsbro.app/", uiKey: "moreAppsCaptionsBro" },
-  { name: "Checklist Routines", href: "https://routines.smashyapps.com/", uiKey: "moreAppsRoutines" },
-  { name: "Table Tennis Tracker", href: "https://ttapp.smashyapps.com/", uiKey: "moreAppsTableTennis" },
-  { name: "Tennis Tracker", href: "https://tennisapp.smashyapps.com/", uiKey: "moreAppsTennis" },
-  { name: "Smashy Apps", href: "https://smashyapps.com/", uiKey: "moreAppsSmashy" },
+// apps' store pages on purpose; this list is for their websites. `slug` names the
+// App Store icon in public/more-apps/ and `color` tints the card. Drop
+// `comingSoon` when the app is in the stores.
+export const MORE_APPS: {
+  slug: string;
+  uiKey: MoreAppKey;
+  name: string;
+  url: string;
+  color: string;
+  platforms?: string;
+  comingSoon?: boolean;
+}[] = [
+  { slug: "captions-bro", uiKey: "moreAppsCaptionsBro", name: "Captions Bro", url: "https://captionsbro.app/", color: "#a855f7", platforms: "iPhone · iPad · Mac · Android" },
+  { slug: "checklist-routines", uiKey: "moreAppsRoutines", name: "Checklist Routines", url: "https://routines.smashyapps.com/", color: "#2f9e44", platforms: "iPhone · iPad · Android" },
+  { slug: "menagerie", uiKey: "moreAppsMenagerie", name: "Menagerie", url: "https://pet.smashyapps.com/", color: "#d9733a", platforms: "iPhone · Android", comingSoon: true },
+  { slug: "table-tennis-tracker", uiKey: "moreAppsTableTennis", name: "Table Tennis Tracker", url: "https://ttapp.smashyapps.com/", color: "#ef4444", platforms: "iPhone · iPad · Android" },
+  { slug: "tennis-tracker", uiKey: "moreAppsTennis", name: "Tennis Tracker", url: "https://tennisapp.smashyapps.com/", color: "#a3b818", platforms: "iPhone · iPad · Android" },
+  { slug: "smashy-apps", uiKey: "moreAppsSmashy", name: "Smashy Apps", url: "https://smashyapps.com/", color: "#0b6be0" },
 ];
 export const PRIMARY_CTA_LABEL = "Get Screenshot Bro";
 export const TWITTER_HANDLE = "@soycastic";

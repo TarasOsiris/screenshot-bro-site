@@ -4804,7 +4804,7 @@ const LOCALIZED_EXTRA_UI: Record<Exclude<LocaleCode, "en">, ExtraUiCopy> = {
 
 // The footer's "More apps from us" block (MORE_APPS in config/site.ts): the
 // heading plus one descriptor per app. App names stay in English.
-type MoreAppsCopy = Pick<HomeCopy["ui"], "moreAppsLabel" | MoreAppKey>;
+type MoreAppsCopy = Pick<HomeCopy["ui"], "moreAppsLabel" | "moreAppsComingSoon" | MoreAppKey>;
 
 const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
   es: {
@@ -4813,6 +4813,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Listas de control reutilizables para rutinas diarias",
     moreAppsTableTennis: "Registro de entrenamientos y partidos de tenis de mesa",
     moreAppsTennis: "Registro de partidos y entrenamientos de tenis",
+    moreAppsMenagerie: "Diario de cuidados y recordatorios para toda mascota",
+    moreAppsComingSoon: "Próximamente",
     moreAppsSmashy: "Todas nuestras apps",
   },
   zh: {
@@ -4821,6 +4823,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "可重复使用的日常例程清单",
     moreAppsTableTennis: "乒乓球训练与比赛记录",
     moreAppsTennis: "网球比赛与训练记录",
+    moreAppsMenagerie: "各类宠物的照护记录与提醒",
+    moreAppsComingSoon: "即将上线",
     moreAppsSmashy: "我们的全部应用",
   },
   hi: {
@@ -4829,6 +4833,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "रोज़ की दिनचर्या के लिए दोबारा इस्तेमाल होने वाली चेकलिस्ट",
     moreAppsTableTennis: "टेबल टेनिस ट्रेनिंग और मैच लॉग",
     moreAppsTennis: "टेनिस मैच और प्रैक्टिस लॉग",
+    moreAppsMenagerie: "हर पालतू जानवर की देखभाल का लॉग और रिमाइंडर",
+    moreAppsComingSoon: "जल्द आ रहा है",
     moreAppsSmashy: "हमारे सभी ऐप्स",
   },
   fr: {
@@ -4837,6 +4843,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Checklists réutilisables pour les routines du quotidien",
     moreAppsTableTennis: "Journal d'entraînements et de matchs de tennis de table",
     moreAppsTennis: "Journal de matchs et d'entraînements de tennis",
+    moreAppsMenagerie: "Journal de soins et rappels pour tous vos animaux",
+    moreAppsComingSoon: "Bientôt disponible",
     moreAppsSmashy: "Toutes nos apps",
   },
   ar: {
@@ -4845,6 +4853,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "قوائم مهام قابلة لإعادة الاستخدام للروتين اليومي",
     moreAppsTableTennis: "سجل تدريبات ومباريات تنس الطاولة",
     moreAppsTennis: "سجل مباريات وتدريبات التنس",
+    moreAppsMenagerie: "سجل رعاية وتذكيرات لجميع الحيوانات الأليفة",
+    moreAppsComingSoon: "قريبًا",
     moreAppsSmashy: "جميع تطبيقاتنا",
   },
   de: {
@@ -4853,6 +4863,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Wiederverwendbare Checklisten für tägliche Routinen",
     moreAppsTableTennis: "Tischtennis-Trainings- und Matchtagebuch",
     moreAppsTennis: "Tennis-Match- und Trainingstagebuch",
+    moreAppsMenagerie: "Pflegetagebuch & Erinnerungen für jedes Haustier",
+    moreAppsComingSoon: "Bald verfügbar",
     moreAppsSmashy: "Alle unsere Apps",
   },
   ja: {
@@ -4861,6 +4873,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "毎日のルーティンに繰り返し使えるチェックリスト",
     moreAppsTableTennis: "卓球の練習・試合記録",
     moreAppsTennis: "テニスの試合・練習記録",
+    moreAppsMenagerie: "あらゆるペットのケア記録とリマインダー",
+    moreAppsComingSoon: "近日公開",
     moreAppsSmashy: "すべてのアプリ",
   },
   pt: {
@@ -4869,6 +4883,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Checklists reutilizáveis para rotinas diárias",
     moreAppsTableTennis: "Registro de treinos e partidas de tênis de mesa",
     moreAppsTennis: "Registro de partidas e treinos de tênis",
+    moreAppsMenagerie: "Diário de cuidados e lembretes para todo tipo de pet",
+    moreAppsComingSoon: "Em breve",
     moreAppsSmashy: "Todos os nossos apps",
   },
   it: {
@@ -4877,6 +4893,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Checklist riutilizzabili per le routine quotidiane",
     moreAppsTableTennis: "Diario di allenamenti e partite di tennistavolo",
     moreAppsTennis: "Diario di partite e allenamenti di tennis",
+    moreAppsMenagerie: "Diario delle cure e promemoria per ogni animale",
+    moreAppsComingSoon: "In arrivo",
     moreAppsSmashy: "Tutte le nostre app",
   },
   ko: {
@@ -4885,6 +4903,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "일상 루틴을 위한 재사용 체크리스트",
     moreAppsTableTennis: "탁구 훈련 및 경기 기록",
     moreAppsTennis: "테니스 경기 및 연습 기록",
+    moreAppsMenagerie: "모든 반려동물의 돌봄 기록과 알림",
+    moreAppsComingSoon: "출시 예정",
     moreAppsSmashy: "모든 앱 보기",
   },
   uk: {
@@ -4893,6 +4913,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Багаторазові чеклісти для щоденних рутин",
     moreAppsTableTennis: "Журнал тренувань і матчів з настільного тенісу",
     moreAppsTennis: "Журнал матчів і тренувань з тенісу",
+    moreAppsMenagerie: "Щоденник догляду й нагадування для кожного улюбленця",
+    moreAppsComingSoon: "Незабаром",
     moreAppsSmashy: "Усі наші застосунки",
   },
   pl: {
@@ -4901,6 +4923,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Listy kontrolne wielokrotnego użytku do codziennych rutyn",
     moreAppsTableTennis: "Dziennik treningów i meczów tenisa stołowego",
     moreAppsTennis: "Dziennik meczów i treningów tenisa",
+    moreAppsMenagerie: "Dziennik opieki i przypomnienia dla każdego pupila",
+    moreAppsComingSoon: "Już wkrótce",
     moreAppsSmashy: "Wszystkie nasze aplikacje",
   },
   tr: {
@@ -4909,6 +4933,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Günlük rutinler için tekrar kullanılabilir kontrol listeleri",
     moreAppsTableTennis: "Masa tenisi antrenman ve maç kaydı",
     moreAppsTennis: "Tenis maç ve antrenman kaydı",
+    moreAppsMenagerie: "Her evcil hayvan için bakım günlüğü ve hatırlatmalar",
+    moreAppsComingSoon: "Yakında",
     moreAppsSmashy: "Tüm uygulamalarımız",
   },
   nl: {
@@ -4917,6 +4943,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Herbruikbare checklists voor dagelijkse routines",
     moreAppsTableTennis: "Logboek voor tafeltennistraining en -wedstrijden",
     moreAppsTennis: "Logboek voor tenniswedstrijden en -training",
+    moreAppsMenagerie: "Zorgdagboek en herinneringen voor elk huisdier",
+    moreAppsComingSoon: "Binnenkort",
     moreAppsSmashy: "Al onze apps",
   },
   id: {
@@ -4925,6 +4953,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Checklist yang bisa dipakai ulang untuk rutinitas harian",
     moreAppsTableTennis: "Catatan latihan dan pertandingan tenis meja",
     moreAppsTennis: "Catatan pertandingan dan latihan tenis",
+    moreAppsMenagerie: "Catatan dan pengingat perawatan semua hewan peliharaan",
+    moreAppsComingSoon: "Segera hadir",
     moreAppsSmashy: "Semua aplikasi kami",
   },
   vi: {
@@ -4933,6 +4963,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Danh sách kiểm tra dùng lại cho thói quen hằng ngày",
     moreAppsTableTennis: "Nhật ký tập luyện và thi đấu bóng bàn",
     moreAppsTennis: "Nhật ký thi đấu và tập luyện quần vợt",
+    moreAppsMenagerie: "Nhật ký chăm sóc và nhắc lịch cho mọi thú cưng",
+    moreAppsComingSoon: "Sắp ra mắt",
     moreAppsSmashy: "Tất cả ứng dụng của chúng tôi",
   },
   th: {
@@ -4941,6 +4973,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "เช็กลิสต์ที่ใช้ซ้ำได้สำหรับกิจวัตรประจำวัน",
     moreAppsTableTennis: "บันทึกการฝึกซ้อมและการแข่งขันปิงปอง",
     moreAppsTennis: "บันทึกการแข่งขันและการฝึกซ้อมเทนนิส",
+    moreAppsMenagerie: "บันทึกและเตือนการดูแลสัตว์เลี้ยงทุกชนิด",
+    moreAppsComingSoon: "เร็ว ๆ นี้",
     moreAppsSmashy: "แอปทั้งหมดของเรา",
   },
   sv: {
@@ -4949,6 +4983,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Återanvändbara checklistor för dagliga rutiner",
     moreAppsTableTennis: "Logg för bordtennisträning och matcher",
     moreAppsTennis: "Logg för tennismatcher och träning",
+    moreAppsMenagerie: "Skötseldagbok och påminnelser för alla husdjur",
+    moreAppsComingSoon: "Kommer snart",
     moreAppsSmashy: "Alla våra appar",
   },
   da: {
@@ -4957,6 +4993,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Genbrugelige tjeklister til daglige rutiner",
     moreAppsTableTennis: "Log over bordtennistræning og kampe",
     moreAppsTennis: "Log over tenniskampe og træning",
+    moreAppsMenagerie: "Pasningsdagbog og påmindelser til alle kæledyr",
+    moreAppsComingSoon: "Kommer snart",
     moreAppsSmashy: "Alle vores apps",
   },
   fi: {
@@ -4965,6 +5003,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Uudelleenkäytettävät tarkistuslistat päivittäisiin rutiineihin",
     moreAppsTableTennis: "Pöytätennisharjoitusten ja -otteluiden loki",
     moreAppsTennis: "Tennisotteluiden ja -harjoitusten loki",
+    moreAppsMenagerie: "Hoitopäiväkirja ja muistutukset kaikille lemmikeille",
+    moreAppsComingSoon: "Tulossa pian",
     moreAppsSmashy: "Kaikki sovelluksemme",
   },
   no: {
@@ -4973,6 +5013,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Gjenbrukbare sjekklister for daglige rutiner",
     moreAppsTableTennis: "Logg for bordtennistrening og kamper",
     moreAppsTennis: "Logg for tenniskamper og trening",
+    moreAppsMenagerie: "Logg og påminnelser for stell av alle kjæledyr",
+    moreAppsComingSoon: "Kommer snart",
     moreAppsSmashy: "Alle appene våre",
   },
   cs: {
@@ -4981,6 +5023,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Opakovaně použitelné checklisty pro denní rutiny",
     moreAppsTableTennis: "Deník tréninků a zápasů ve stolním tenise",
     moreAppsTennis: "Deník tenisových zápasů a tréninků",
+    moreAppsMenagerie: "Deník péče a připomínky pro každého mazlíčka",
+    moreAppsComingSoon: "Již brzy",
     moreAppsSmashy: "Všechny naše aplikace",
   },
   ro: {
@@ -4989,6 +5033,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Liste de verificare reutilizabile pentru rutinele zilnice",
     moreAppsTableTennis: "Jurnal de antrenamente și meciuri de tenis de masă",
     moreAppsTennis: "Jurnal de meciuri și antrenamente de tenis",
+    moreAppsMenagerie: "Jurnal și mementouri pentru orice animal de companie",
+    moreAppsComingSoon: "În curând",
     moreAppsSmashy: "Toate aplicațiile noastre",
   },
   ms: {
@@ -4997,6 +5043,8 @@ const LOCALIZED_MORE_APPS: Record<Exclude<LocaleCode, "en">, MoreAppsCopy> = {
     moreAppsRoutines: "Senarai semak boleh guna semula untuk rutin harian",
     moreAppsTableTennis: "Log latihan dan perlawanan tenis meja",
     moreAppsTennis: "Log perlawanan dan latihan tenis",
+    moreAppsMenagerie: "Log dan peringatan penjagaan semua haiwan peliharaan",
+    moreAppsComingSoon: "Akan datang",
     moreAppsSmashy: "Semua aplikasi kami",
   },
 };
