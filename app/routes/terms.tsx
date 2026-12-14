@@ -227,7 +227,7 @@ export default function Terms() {
         <h3>2.4 Restoring Purchases</h3>
         <p>
           In the App Store version, you can restore previous purchases on a new
-          Mac or iPad signed in to the same Apple Account by using the "Restore Purchases" action inside
+          Mac, iPad or iPhone signed in to the same Apple Account by using the "Restore Purchases" action inside
           the App. Restored entitlements are validated against the App Store and
           our purchase processor (RevenueCat).
         </p>
