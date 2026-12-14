@@ -532,6 +532,25 @@
         }
       }
     },
+    "SafeAreaInsets": {
+      "description": "SafeAreaInsets — editor-only margin in model pixels; never affects export.",
+      "type": "object",
+      "properties": {
+        "h": {
+          "description": "horizontal — inset of the left and right edges.",
+          "type": "number"
+        },
+        "v": {
+          "description": "vertical — inset of the top and bottom edges.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "h",
+        "v"
+      ],
+      "additionalProperties": false
+    },
     "ScreenshotTemplate": {
       "type": "object",
       "required": [
@@ -566,6 +585,10 @@
         "bgbl": {
           "description": "backgroundBlur — radius in points, omitted when 0.",
           "type": "number"
+        },
+        "sao": {
+          "description": "safeAreaOverride — this screenshot's own safe area, replacing the row's; omitted when unset.",
+          "$ref": "#/$defs/SafeAreaInsets"
         }
       }
     },
@@ -677,6 +700,24 @@
         "exasc": {
           "description": "excludeFromAppStoreConnect — hide this row from the App Store Connect upload wizard; omitted when false.",
           "type": "boolean"
+        },
+        "sa": {
+          "description": "safeArea — editor-only safe-area margin for every screenshot in the row; omitted when off.",
+          "$ref": "#/$defs/SafeAreaInsets"
+        },
+        "hg": {
+          "description": "horizontalGuides — ruler guide y positions in model pixels; omitted when empty.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "vg": {
+          "description": "verticalGuides — ruler guide x positions measured from each screenshot's left edge; omitted when empty.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
         }
       }
     },
