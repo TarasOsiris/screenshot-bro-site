@@ -4,6 +4,15 @@ import type { LocaleCode } from "./localization";
 export const LOCALIZED_BLOG_POSTS: Partial<Record<Exclude<LocaleCode, "en">, BlogPost[]>> = {
   es: [
     {
+      slug: "fastlane-2-243-screenshot-changes",
+      title: "fastlane 2.243.0: qué cambió en las capturas",
+      description: "fastlane 2.243.0 cambia deliver, supply, snapshot y frameit: sincronización de capturas por conjunto que borra sobrantes, subida a páginas de producto personalizadas y más.",
+      date: "2026-12-14",
+      readTime: "Lectura de 6 min",
+      category: "Guide",
+      keywords: ["fastlane 2.243.0", "fastlane deliver sync_screenshots", "fastlane frameit ipad pro m5"],
+    },
+    {
       slug: "app-store-screenshot-majority-rule",
       title: "Regla de la mayoría en capturas de App Store (2.3.3)",
       description: "Apple exige que más de la mitad de tus capturas por dispositivo muestren la app en uso. La regla de la pauta 2.3.3, con ejemplos y cómo auditar tu conjunto.",
@@ -594,6 +603,15 @@ export const LOCALIZED_BLOG_POSTS: Partial<Record<Exclude<LocaleCode, "en">, Blo
     },
   ],
   zh: [
+    {
+      slug: "fastlane-2-243-screenshot-changes",
+      title: "fastlane 2.243.0：截图相关的变化",
+      description: "fastlane 2.243.0 改动了 deliver、supply、snapshot 和 frameit：按组同步并删除多余截图、上传到自定义产品页等。",
+      date: "2026-12-14",
+      readTime: "阅读约 6 分钟",
+      category: "Guide",
+      keywords: ["fastlane 2.243.0", "fastlane deliver sync_screenshots", "fastlane frameit iPad Pro M5"],
+    },
     {
       slug: "app-store-screenshot-majority-rule",
       title: "App Store 截图多数规则（准则 2.3.3）",
@@ -1186,6 +1204,15 @@ export const LOCALIZED_BLOG_POSTS: Partial<Record<Exclude<LocaleCode, "en">, Blo
   ],
   ja: [
     {
+      slug: "fastlane-2-243-screenshot-changes",
+      title: "fastlane 2.243.0：スクリーンショット関連の変更点",
+      description: "fastlane 2.243.0 で deliver・supply・snapshot・frameit が変更。セット単位の同期と余剰削除、カスタムプロダクトページへのアップロードなど。",
+      date: "2026-12-14",
+      readTime: "読了目安 6 分",
+      category: "Guide",
+      keywords: ["fastlane 2.243.0", "fastlane deliver sync_screenshots", "fastlane frameit iPad Pro M5"],
+    },
+    {
       slug: "app-store-screenshot-majority-rule",
       title: "App Storeスクリーンショットの過半数ルール（2.3.3）",
       description: "Appleは、デバイスごとに過半数のスクリーンショットでアプリの実使用を見せることを求めています。ガイドライン2.3.3のルールと、セットの確認方法。",
@@ -1776,6 +1803,15 @@ export const LOCALIZED_BLOG_POSTS: Partial<Record<Exclude<LocaleCode, "en">, Blo
     },
   ],
   de: [
+    {
+      slug: "fastlane-2-243-screenshot-changes",
+      title: "fastlane 2.243.0: Änderungen bei Screenshots",
+      description: "fastlane 2.243.0 ändert deliver, supply, snapshot und frameit: Screenshot-Sync pro Set mit Löschen überzähliger Bilder, Upload für Custom Product Pages und mehr.",
+      date: "2026-12-14",
+      readTime: "6 Min. Lesezeit",
+      category: "Guide",
+      keywords: ["fastlane 2.243.0", "fastlane deliver sync_screenshots", "fastlane frameit iPad Pro M5"],
+    },
     {
       slug: "app-store-screenshot-majority-rule",
       title: "App-Store-Screenshots: Mehrheitsregel (2.3.3)",
@@ -2368,6 +2404,15 @@ export const LOCALIZED_BLOG_POSTS: Partial<Record<Exclude<LocaleCode, "en">, Blo
   ],
   fr: [
     {
+      slug: "fastlane-2-243-screenshot-changes",
+      title: "fastlane 2.243.0 : ce qui change pour les captures",
+      description: "fastlane 2.243.0 modifie deliver, supply, snapshot et frameit : synchronisation des captures par ensemble avec suppression des surplus, envoi vers les pages produit personnalisées, etc.",
+      date: "2026-12-14",
+      readTime: "Lecture de 6 min",
+      category: "Guide",
+      keywords: ["fastlane 2.243.0", "fastlane deliver sync_screenshots", "fastlane frameit iPad Pro M5"],
+    },
+    {
       slug: "app-store-screenshot-majority-rule",
       title: "Règle de la majorité des captures App Store (2.3.3)",
       description: "Apple exige que plus de la moitié des captures par appareil montrent l'app en usage. La règle de la directive 2.3.3, des exemples et comment auditer votre lot.",
@@ -2958,6 +3003,15 @@ export const LOCALIZED_BLOG_POSTS: Partial<Record<Exclude<LocaleCode, "en">, Blo
     },
   ],
   pt: [
+    {
+      slug: "fastlane-2-243-screenshot-changes",
+      title: "fastlane 2.243.0: o que mudou nas capturas",
+      description: "O fastlane 2.243.0 altera deliver, supply, snapshot e frameit: sincronização de capturas por conjunto que apaga extras, envio para páginas de produto personalizadas e mais.",
+      date: "2026-12-14",
+      readTime: "Leitura de 6 min",
+      category: "Guide",
+      keywords: ["fastlane 2.243.0", "fastlane deliver sync_screenshots", "fastlane frameit iPad Pro M5"],
+    },
     {
       slug: "app-store-screenshot-majority-rule",
       title: "Regra da maioria nas capturas da App Store (2.3.3)",
@@ -3550,6 +3604,15 @@ export const LOCALIZED_BLOG_POSTS: Partial<Record<Exclude<LocaleCode, "en">, Blo
   ],
   it: [
     {
+      slug: "fastlane-2-243-screenshot-changes",
+      title: "fastlane 2.243.0: cosa cambia per gli screenshot",
+      description: "fastlane 2.243.0 cambia deliver, supply, snapshot e frameit: sincronizzazione per set che elimina gli extra, upload sulle pagine prodotto personalizzate e altro.",
+      date: "2026-12-14",
+      readTime: "Lettura di 6 min",
+      category: "Guide",
+      keywords: ["fastlane 2.243.0", "fastlane deliver sync_screenshots", "fastlane frameit iPad Pro M5"],
+    },
+    {
       slug: "app-store-screenshot-majority-rule",
       title: "Regola della maggioranza negli screenshot App Store (2.3.3)",
       description: "Apple richiede che oltre la metà degli screenshot per dispositivo mostri l'app in uso. La regola della linea guida 2.3.3, esempi e come verificare il tuo set.",
@@ -4140,6 +4203,15 @@ export const LOCALIZED_BLOG_POSTS: Partial<Record<Exclude<LocaleCode, "en">, Blo
     },
   ],
   ko: [
+    {
+      slug: "fastlane-2-243-screenshot-changes",
+      title: "fastlane 2.243.0: 스크린샷 관련 변경 사항",
+      description: "fastlane 2.243.0은 deliver, supply, snapshot, frameit을 변경합니다. 세트별 동기화와 초과분 삭제, 맞춤 제품 페이지 업로드 등.",
+      date: "2026-12-14",
+      readTime: "읽는 시간 6분",
+      category: "Guide",
+      keywords: ["fastlane 2.243.0", "fastlane deliver sync_screenshots", "fastlane frameit iPad Pro M5"],
+    },
     {
       slug: "app-store-screenshot-majority-rule",
       title: "App Store 스크린샷 과반수 규칙 (2.3.3)",
@@ -4732,6 +4804,15 @@ export const LOCALIZED_BLOG_POSTS: Partial<Record<Exclude<LocaleCode, "en">, Blo
   ],
   ar: [
     {
+      slug: "fastlane-2-243-screenshot-changes",
+      title: "fastlane 2.243.0: ما الذي تغيّر في لقطات الشاشة",
+      description: "يغيّر fastlane 2.243.0 أدوات deliver وsupply وsnapshot وframeit: مزامنة اللقطات لكل مجموعة مع حذف الزائد، والرفع إلى صفحات المنتج المخصصة وغير ذلك.",
+      date: "2026-12-14",
+      readTime: "قراءة 6 دقائق",
+      category: "Guide",
+      keywords: ["fastlane 2.243.0", "fastlane deliver sync_screenshots", "fastlane frameit iPad Pro M5"],
+    },
+    {
       slug: "app-store-screenshot-majority-rule",
       title: "قاعدة الأغلبية للقطات App Store (البند 2.3.3)",
       description: "تشترط Apple أن تعرض أكثر من نصف لقطات كل جهاز التطبيق قيد الاستخدام. قاعدة البند 2.3.3 مع أمثلة وطريقة مراجعة مجموعتك.",
@@ -5322,6 +5403,15 @@ export const LOCALIZED_BLOG_POSTS: Partial<Record<Exclude<LocaleCode, "en">, Blo
     },
   ],
   hi: [
+    {
+      slug: "fastlane-2-243-screenshot-changes",
+      title: "fastlane 2.243.0: स्क्रीनशॉट में क्या बदला",
+      description: "fastlane 2.243.0 में deliver, supply, snapshot और frameit बदले हैं: सेट-वार सिंक जो अतिरिक्त हटाता है, कस्टम प्रोडक्ट पेज पर अपलोड और बहुत कुछ।",
+      date: "2026-12-14",
+      readTime: "6 मिनट पढ़ें",
+      category: "Guide",
+      keywords: ["fastlane 2.243.0", "fastlane deliver sync_screenshots", "fastlane frameit iPad Pro M5"],
+    },
     {
       slug: "app-store-screenshot-majority-rule",
       title: "App Store स्क्रीनशॉट का बहुमत नियम (2.3.3)",

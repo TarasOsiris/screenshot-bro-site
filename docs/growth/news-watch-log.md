@@ -378,3 +378,13 @@ run missed, and it caught one item (Apple's Sep 18 iPhone Duo resources).
 - **Published:** none
 - **Updated:** none
 - **Watching:** Asset Library / product page headers going live; April 2027 Duo screenshot requirement; Play 3,840 vs 7,680 px inconsistency; age rating deadline Jan 12, 2027 (not screenshots).
+
+## 2026-12-14
+- **Scanned:** developer.apple.com/news, App Store Connect release notes, screenshot specifications, fastlane releases (2.243.0 tag page), Google Play screenshot requirements page.
+- **Findings:**
+  - fastlane 2.243.0 (Dec 11; follows 2.242.0 Nov 16): deliver per-set sync_screenshots that deletes extra copies, custom product page uploads, App Store header/search images; supply clear_missing_screenshot_types and framed-copy-only upload; snapshot retry-failed-devices, report_only, macOS capture; frameit iPad Pro 13" (M5), concurrent_workers. Substantive, so published a post. <https://github.com/fastlane/fastlane/releases/tag/2.243.0>
+  - Apple news: nothing new since Dec 3 (App Store Awards). ASC release notes Dec 7 (Xcode 27.3 RC uploads), Dec 9 (App Review Help link), Dec 10 (geographic coverage files deprecated): none screenshot-related. <https://developer.apple.com/news/>, <https://developer.apple.com/help/app-store-connect/release-notes/>
+  - Screenshot spec page unchanged (Duo 1398x2034 / 2007x2853; 13" iPad required; April 2027 Duo requirement for iOS 27.1 SDK+). Google Play requirements page unchanged. <https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/>, <https://support.google.com/googleplay/android-developer/answer/9866151>
+- **Published:** fastlane-2-243-screenshot-changes (only the plain route added to routes.ts: locale URLs redirect via blog.locale-redirect, so no :locale route; cover comes from COVER_TEMPLATES in blog-images.ts, no Unsplash thumb or BLOG_THUMB_ALT exists any more; OG image not generated, needs `npm run og` with Chrome)
+- **Updated:** none. The existing fastlane guide does not mention sync_screenshots/supply options; consider a short note on a later run.
+- **Watching:** the fastlane post describes behavior from release-note titles only (option names for custom product page upload not confirmed); Asset Library / header images; April 2027 Duo requirement; Play 3,840 vs 7,680 px inconsistency; age rating deadline Jan 12, 2027 (not screenshots).

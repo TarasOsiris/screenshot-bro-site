@@ -10,6 +10,7 @@ import { STARTER_TEMPLATES, templatePreview } from "~/config/templates";
 // public/blog-thumbs/ (the old Unsplash photos) is still read by
 // scripts/generate-og-images.mjs for the social cards, so it stays.
 const COVER_TEMPLATES: Record<string, string> = {
+  "fastlane-2-243-screenshot-changes": "noir-cobalt",
   "app-store-screenshot-majority-rule": "aurora",
   "iphone-duo-app-store-screenshots": "emerald",
   "googlebook-google-play-screenshots": "sapphire",

@@ -36,6 +36,7 @@ export default [
   // Unknown /blog/<slug> only (every post has its own static route below, which
   // wins): legacy and Medium-style slugs 301 to their post, the rest 404.
   route("blog/:slug", "routes/blog.locale-redirect.tsx", { id: "blog-legacy-redirect" }),
+  route("blog/fastlane-2-243-screenshot-changes", "routes/blog.fastlane-2-243-screenshot-changes.tsx"),
   route("blog/app-store-screenshot-majority-rule", "routes/blog.app-store-screenshot-majority-rule.tsx"),
   route("blog/iphone-duo-app-store-screenshots", "routes/blog.iphone-duo-app-store-screenshots.tsx"),
   route("blog/googlebook-google-play-screenshots", "routes/blog.googlebook-google-play-screenshots.tsx"),

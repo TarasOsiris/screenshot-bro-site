@@ -16,6 +16,22 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "fastlane-2-243-screenshot-changes",
+    title: "fastlane 2.243.0: What Changed for Screenshots",
+    description:
+      "fastlane 2.243.0 changes deliver, supply, snapshot and frameit: per-set screenshot sync that deletes extras, custom product page uploads, and more.",
+    date: "2026-12-14",
+    readTime: "6 min read",
+    category: "Guide",
+    keywords: [
+      "fastlane 2.243.0",
+      "fastlane deliver sync_screenshots",
+      "fastlane frameit iPad Pro M5",
+      "fastlane supply clear_missing_screenshot_types",
+      "fastlane snapshot report_only",
+    ],
+  },
+  {
     slug: "app-store-screenshot-majority-rule",
     title: "App Store Screenshot Majority Rule (Guideline 2.3.3)",
     description:
