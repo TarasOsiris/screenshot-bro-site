@@ -388,3 +388,14 @@ run missed, and it caught one item (Apple's Sep 18 iPhone Duo resources).
 - **Published:** fastlane-2-243-screenshot-changes (only the plain route added to routes.ts: locale URLs redirect via blog.locale-redirect, so no :locale route; cover comes from COVER_TEMPLATES in blog-images.ts, no Unsplash thumb or BLOG_THUMB_ALT exists any more; OG image not generated, needs `npm run og` with Chrome)
 - **Updated:** none. The existing fastlane guide does not mention sync_screenshots/supply options; consider a short note on a later run.
 - **Watching:** the fastlane post describes behavior from release-note titles only (option names for custom product page upload not confirmed); Asset Library / header images; April 2027 Duo requirement; Play 3,840 vs 7,680 px inconsistency; age rating deadline Jan 12, 2027 (not screenshots).
+
+## 2026-12-21
+- **Scanned:** developer.apple.com/news, screenshot specifications, fastlane releases, Google Play screenshot requirements page. App Store Connect release notes fetch aborted (not re-checked this run).
+- **Findings:** nothing material this week.
+  - Apple news Dec 14-15: Group Purchases, App Replacement, beta 27.4 release (titles only; none screenshot-related). <https://developer.apple.com/news/>
+  - Screenshot spec page unchanged (Duo 1398x2034 / 2007x2853; 13" iPad required; April 2027 requirement for iOS 27.1 SDK+). <https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/>
+  - fastlane: still 2.243.0 (Dec 11). <https://github.com/fastlane/fastlane/releases>
+  - Google Play requirements page: phones 2-8, large screens 4 min, XR 8:5 4-8; foldables 3-8 (1:1 inner required, 960-3,840 px) — not compared against our posts this run. <https://support.google.com/googleplay/android-developer/answer/9866151>
+- **Published:** none
+- **Updated:** none
+- **Watching:** ASC release notes (re-check, fetch failed); beta 27.4 for simulator/spec changes; Asset Library / header images; April 2027 Duo requirement; Play 3,840 vs 7,680 px inconsistency; verify foldable requirements against our Play posts; age rating deadline Jan 12, 2027.
