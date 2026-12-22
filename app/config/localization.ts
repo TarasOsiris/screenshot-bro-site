@@ -304,7 +304,7 @@ export const EN_HOME_COPY: HomeCopy = {
     descriptionStrong: "Translate into 81 languages and upload directly to",
     descriptionTail: "the App Store and Google Play.",
     videoLabel:
-      "Screenshot Bro app demo - designing App Store and Google Play screenshots with device frames, gradients, and batch export",
+      "Screenshot Bro adds frames, captions, and artwork to app screenshots, then previews the design in three languages.",
   },
   sections: {
     showcases: {

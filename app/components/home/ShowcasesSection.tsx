@@ -23,17 +23,12 @@ function ShowcaseMedia({
     return <McpSessionVisual label={showcase.mediaAlt} />;
   }
 
-  // Every clip shares one box so switching tabs never moves the page; the one
-  // recording much taller than the box is letterboxed instead of cropped.
-  const fit =
-    showcase.mediaWidth / showcase.mediaHeight < 1.4
-      ? "object-contain"
-      : "object-cover object-top";
-  const className = `w-full h-full block bg-surface-overlay ${fit}`;
+  const className = "w-full h-full block bg-surface-overlay object-contain";
 
   return isVideo ? (
     <video
       ref={videoRef}
+      controls
       muted
       playsInline
       preload="none"
@@ -155,7 +150,7 @@ export function ShowcasesSection({
           {showcases.map((showcase, index) => {
             const active = index === activeIndex;
             return (
-              <article
+              <div
                 key={showcase.id}
                 id={showcase.id}
                 role="tabpanel"
@@ -174,12 +169,12 @@ export function ShowcasesSection({
 
                 <div
                   className={`order-first lg:order-none min-w-0 ${
-                    showcase.visual === "mcp" ? "lg:aspect-[3/2]" : "aspect-[3/2]"
+                    showcase.visual === "mcp" ? "lg:aspect-[8/5]" : "aspect-[8/5]"
                   }`}
                 >
                   <ShowcaseMedia showcase={showcase} active={active} />
                 </div>
-              </article>
+              </div>
             );
           })}
         </div>

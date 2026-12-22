@@ -429,11 +429,10 @@ export const FEATURE_SHOWCASES: FeatureShowcase[] = [
     title: "Drag, drop, done.",
     description:
       "Drag and drop multiple screenshots at once — Screenshot Bro imports them all and automatically wraps each one in the device frame. No manual placement, no tedious one-by-one workflow.",
-    media: "/showcases/batch-export.mp4",
+    media: "/demos/batch-import.mp4",
     mediaWidth: 1280,
-    mediaHeight: 818,
-    mediaAlt:
-      "Dragging and dropping multiple screenshots that automatically get wrapped in device frames",
+    mediaHeight: 800,
+    mediaAlt: "Screenshot Bro places multiple screenshots in device frames in one drop.",
   },
   {
     id: "auto-upload",
@@ -441,11 +440,10 @@ export const FEATURE_SHOWCASES: FeatureShowcase[] = [
     title: "Upload to App Store Connect and Google Play in one click.",
     description:
       "Connect your App Store Connect API key or Google Play service account once, then push rendered screenshots straight to the right app, version, display type, and locale. Auto-detected sizes, locale matching, preflight checks, and one-pass replace — no drag-and-drop in the browser.",
-    media: "/showcases/autoupload.mp4",
+    media: "/demos/auto-upload.mp4",
     mediaWidth: 1280,
-    mediaHeight: 988,
-    mediaAlt:
-      "Uploading screenshots directly from Screenshot Bro to App Store Connect with auto-detected display types and matched locales",
+    mediaHeight: 800,
+    mediaAlt: "Screenshot Bro simulates an App Store Connect upload for six locales in Demo Mode.",
   },
   {
     id: "shapes",
@@ -453,11 +451,10 @@ export const FEATURE_SHOWCASES: FeatureShowcase[] = [
     title: "Build it up, layer by layer.",
     description:
       "Add rectangles, circles, stars, text, images, and SVGs — then resize, rotate, and style each one. Set fill colors, gradients, opacity, outlines, and corner radius right from the inspector. Stack layers, Shift-drag to lock aspect ratio, and snap to pixel-perfect alignment.",
-    media: "/showcases/shapes.mp4",
-    mediaWidth: 1620,
-    mediaHeight: 1080,
-    mediaAlt:
-      "Adding and manipulating shapes on the screenshot canvas with resize handles and style controls",
+    media: "/demos/shapes.mp4",
+    mediaWidth: 1280,
+    mediaHeight: 800,
+    mediaAlt: "Move, resize, and rotate an image layer over an app screenshot.",
   },
   {
     id: "backgrounds",
@@ -465,11 +462,10 @@ export const FEATURE_SHOWCASES: FeatureShowcase[] = [
     title: "Make cool backgrounds.",
     description:
       "Choose from 16 gradient presets, build your own with the multi-stop editor, or drop in images with fill, fit, stretch, and tile modes. Backgrounds can span across multiple templates in a row for seamless, edge-to-edge designs. Adjust angle, opacity, and color stops — everything updates live.",
-    media: "/showcases/backgrounds.mp4",
+    media: "/demos/backgrounds.mp4",
     mediaWidth: 1280,
-    mediaHeight: 804,
-    mediaAlt:
-      "Switching between gradient presets, solid colors, and spanning backgrounds across multiple screenshot templates",
+    mediaHeight: 800,
+    mediaAlt: "Choose a gradient and extend it across a row of screenshots.",
   },
   {
     id: "device-frames",
@@ -477,11 +473,10 @@ export const FEATURE_SHOWCASES: FeatureShowcase[] = [
     title: "Customize device frames.",
     description:
       "Pick from a library of device bezels — iPhone, iPad, MacBook, iMac, and Android phones & tablets. Swap frames, choose body colors, and match your brand without re-importing screenshots.",
-    media: "/showcases/frames.mp4",
+    media: "/demos/device-frames.mp4",
     mediaWidth: 1280,
-    mediaHeight: 794,
-    mediaAlt:
-      "Selecting and customizing device frames around app screenshots",
+    mediaHeight: 800,
+    mediaAlt: "Change the iPhone model and frame color with the same screenshot in place.",
   },
   {
     id: "ai-agents",

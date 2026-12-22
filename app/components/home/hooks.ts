@@ -1,76 +1,55 @@
 import { useEffect, useRef } from "react";
 
-// React doesn't reliably reflect the `muted` prop onto the DOM after SSR +
-// hydration, and mobile browsers reject play() on a video they consider
-// unmuted. Force muted/inline state before starting playback.
-function playMuted(el: HTMLVideoElement) {
-  el.muted = true;
-  el.defaultMuted = true;
-  el.setAttribute("muted", "");
-  el.playsInline = true;
-  void el.play().catch(() => {});
-}
-
-/**
- * Loops a video only while `active` and on screen: the src is set the first
- * time both hold, and playback pauses when either stops holding, so inactive
- * tabs never download or decode anything.
- */
-export function useActiveLoopVideo(
-  src: string,
-  active: boolean,
-  delayMs = 2000,
-  rootMargin = "300px",
-) {
+// Load only the active demo near the viewport. Keep playback manual when
+// the visitor requests reduced motion.
+export function useActiveLoopVideo(src: string, active: boolean) {
   const ref = useRef<HTMLVideoElement>(null);
-  const playing = useRef(false);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el || !src) return;
+    const video = ref.current;
+    if (!video || !src || !active) return;
 
-    const onEnded = () => {
-      window.setTimeout(() => {
-        if (!playing.current) return;
-        el.currentTime = 0;
-        void el.play().catch(() => {});
-      }, delayMs);
-    };
-    el.addEventListener("ended", onEnded);
-    return () => el.removeEventListener("ended", onEnded);
-  }, [src, delayMs]);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    const syncPlayback = () => {
+      video.loop = !motion.matches;
+      if (!visible) {
+        video.pause();
+        return;
+      }
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !src || !active) return;
+      if (!video.src) video.src = src;
+      if (motion.matches) {
+        video.pause();
+        return;
+      }
 
-    // Assigning `src` after mount does not re-run the browser's autoplay
-    // algorithm, so mobile Safari/Chrome leave the video paused. Kick off
-    // playback explicitly.
-    const play = () => {
-      playing.current = true;
-      if (!el.src) el.src = src;
-      playMuted(el);
-    };
-    const pause = () => {
-      playing.current = false;
-      el.pause();
+      // Safari requires the muted property after hydration for inline autoplay.
+      video.muted = true;
+      void video.play().catch(() => {});
     };
 
+    let observer: IntersectionObserver | undefined;
     if (typeof IntersectionObserver === "undefined") {
-      play();
-      return pause;
+      visible = true;
+      syncPlayback();
+    } else {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          visible = entry.isIntersecting;
+          syncPlayback();
+        },
+        { rootMargin: "300px" },
+      );
+      observer.observe(video);
     }
-    const io = new IntersectionObserver(
-      ([entry]) => (entry?.isIntersecting ? play() : pause()),
-      { rootMargin },
-    );
-    io.observe(el);
+    motion.addEventListener("change", syncPlayback);
     return () => {
-      io.disconnect();
-      pause();
+      observer?.disconnect();
+      motion.removeEventListener("change", syncPlayback);
+      video.pause();
     };
-  }, [src, active, rootMargin]);
+  }, [src, active]);
 
   return ref;
 }

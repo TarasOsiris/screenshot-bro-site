@@ -2,8 +2,8 @@ import { SectionIntro } from "~/components/home/SectionIntro";
 import type { HomeCopy } from "~/config/localization";
 
 const demo = {
-  src: "/demo-main.mp4",
-  poster: "/demo-main-poster.webp",
+  src: "/demos/overview.mp4",
+  poster: "/demos/overview-poster.webp",
   loading: "lazy",
   preload: "none",
 } as const;
@@ -34,10 +34,10 @@ export function WorkflowSection({ copy }: { copy: HomeCopy }) {
             controls
             muted
             playsInline
-            width={1660}
-            height={1080}
+            width={1280}
+            height={800}
             aria-label={copy.hero.videoLabel}
-            className="block w-full h-auto aspect-[1660/1080] rounded-xl shadow-2xl"
+            className="block w-full h-auto rounded-xl shadow-2xl"
           />
         </div>
       </div>
