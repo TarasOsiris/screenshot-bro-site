@@ -179,6 +179,8 @@ export type HomeCopy = {
     download: string;
     noWatermark: string;
     noAccount: string;
+    localProjects: string;
+    optionalSync: string;
     close: string;
     titleLead: string;
     titleAccent: string;
@@ -297,6 +299,8 @@ export const EN_HOME_COPY: HomeCopy = {
     download: "Download for free",
     noWatermark: "No watermark",
     noAccount: "No account required",
+    localProjects: "Projects saved locally",
+    optionalSync: "Optional iCloud sync",
     close: "Close",
     titleLead: "App screenshot",
     titleAccent: "maker",
@@ -344,9 +348,9 @@ export const EN_HOME_COPY: HomeCopy = {
     },
   },
   download: {
-    title: "Ready to ship better screenshots?",
+    title: "Your data stays yours.",
     description:
-      "Start for free on Mac, iPad, or iPhone, or try the Windows beta. Export your first set without a watermark.",
+      "Save projects on your device and work offline without an account. Turn on iCloud Drive to sync across Mac, iPad, and iPhone.",
   },
   footer: {
     note:

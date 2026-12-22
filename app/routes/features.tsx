@@ -138,7 +138,7 @@ const GROUPS: { id: string; title: string; description: string; keys: string[]; 
   {
     id: "app",
     title: "The app",
-    description: "Native, private and free to start.",
+    description: "Your projects live on your device. Work offline without an account or sync through your own iCloud Drive.",
     keys: ["native", "cloud", "free", "format"],
     visual: {
       images: [{ src: "/docs-help/welcome.webp", width: 1660, height: 1080 }],

@@ -1,6 +1,6 @@
 export const SITE_NAME = "Screenshot Bro";
 export const SITE_DESCRIPTION =
-  "Native App Store and Google Play screenshot tool for Mac, iPad, and iPhone. Device frames, localization, batch export, and upload to both stores.";
+  "Make App Store and Google Play screenshots on Mac, iPad, and iPhone. Save projects locally without an account or sync them with iCloud Drive.";
 export const SITE_TAGLINE =
   "Design and upload App Store and Google Play screenshots in minutes.";
 export const SITE_URL =
@@ -212,7 +212,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "How is this different from a web-based App Store screenshot generator?",
     answer:
-      "Screenshot Bro is a native Mac, iPad, and iPhone app rather than a browser tool, so projects, screenshots, and fonts stay on disk and everyday editing needs no account and no internet connection. Rendering and batch export run on your own hardware instead of a server. If you are on Linux, want to collaborate in a shared browser session, or only need one or two images, a web-based App Store screenshot tool is the better fit — the alternatives page covers those cases.",
+      "You can design and export screenshots offline without a Screenshot Bro account. The app saves projects, images, and fonts on your disk. Your device renders each screenshot, even when you export a whole set in 81 languages.",
   },
   {
     question: "What do I need to run it?",
@@ -222,7 +222,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "Does my data leave my device?",
     answer:
-      "Your work doesn't. Projects, screenshots, and fonts stay on disk. Auto-translation runs through Apple's on-device Translation framework — no API keys, no third-party servers. Optional iCloud Drive sync uses your personal iCloud account; we don't operate any intermediate servers. What does get sent is an anonymous crash report when something breaks, plus anonymous counts of milestones like 'an export finished' so we know what to improve — never your projects, images, or the text you write.",
+      "Your project files stay on your device by default. You choose when to sync through your own iCloud Drive, share files, or upload to a store. If you connect an automation tool, it can access your projects. Crash reports and usage statistics exclude your screenshots and project text.",
   },
   {
     question: "How does localization work?",
@@ -252,7 +252,7 @@ export const FAQS: FaqItem[] = [
   {
     question: "Does it sync between devices?",
     answer:
-      "Yes — opt-in iCloud Drive sync keeps projects, screenshots, and fonts available on every Mac, iPad and iPhone signed into your Apple Account. Conflicts merge field-by-field with last-writer-wins, so editing the same project on multiple devices converges cleanly.",
+      "Yes. Enable iCloud sync in Screenshot Bro settings on each Mac, iPad, or iPhone that uses the same Apple Account. Your projects, screenshots, and fonts sync through your own iCloud Drive. You can also keep everything local.",
   },
   {
     question: "Where do I get support?",
@@ -360,9 +360,9 @@ export const FEATURES: FeatureItem[] = [
   },
   {
     icon: "cloud",
-    title: "iCloud Sync",
+    title: "Optional iCloud Sync",
     description:
-      "Opt-in iCloud Drive sync keeps projects available across your Macs, iPads and iPhones. Last-writer-wins merge with tombstone-aware conflict resolution.",
+      "Start on your Mac and finish on your iPad or iPhone. Turn on sync to keep projects, screenshots, and fonts in your own iCloud Drive.",
     accent: "var(--color-mint)",
   },
   {
@@ -388,9 +388,9 @@ export const FEATURES: FeatureItem[] = [
   },
   {
     icon: "privacy",
-    title: "Privacy-First",
+    title: "Your Projects, Your Files",
     description:
-      "Auto-translate runs on-device through Apple's Translation framework. No API keys, no accounts, no ad tracking — projects, fonts, and screenshots stay on your device.",
+      "Screenshot Bro saves your work on disk. Edit offline without an account. Even automatic translation runs on your Apple device.",
     accent: "var(--color-warm-light)",
   },
   {

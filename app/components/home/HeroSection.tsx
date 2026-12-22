@@ -37,7 +37,7 @@ export function HeroSection({ copy, href }: { copy: HomeCopy; href?: string }) {
         <p>{hero.descriptionLead} {hero.descriptionStrong} {hero.descriptionTail}</p>
         <HomeActions copy={copy} href={href} />
         <ul>
-          {[hero.noWatermark, hero.noAccount].map((benefit) => (
+          {[hero.localProjects, hero.optionalSync, hero.noAccount, hero.noWatermark].map((benefit) => (
             <li key={benefit}>
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

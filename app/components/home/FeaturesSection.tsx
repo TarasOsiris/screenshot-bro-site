@@ -7,13 +7,13 @@ import type { HomeCopy } from "~/config/localization";
 // frames and MCP, so the grid only carries what they don't — eight cards, two
 // even rows. Picked by key so every locale's translated list still lines up.
 const HOME_FEATURES: FeatureIconKey[] = [
+  "privacy",
+  "cloud",
   "templates",
   "project",
   "export",
-  "cloud",
   "native",
   "fonts",
-  "privacy",
   "free",
 ];
 

@@ -117,6 +117,7 @@ const INSTALLERS: Record<InstallTab, { label: string; command?: string; steps: {
 const HIGHLIGHTS = [
   "App Store and Google Play sizes",
   "Upload to App Store Connect and Google Play",
+  "Free exports without a watermark",
   "Free tier with no time limit",
 ];
 
@@ -133,7 +134,7 @@ const FAQ = [
   },
   {
     question: "Can I switch between the App Store and direct versions?",
-    answer: `Yes. Projects sync through iCloud, so either version opens them. Keep just one copy in Applications — macOS treats them as the same app. A Pro purchase stays with the version it was bought in; write to ${WEB_PURCHASE_EMAIL} if you need to move a web purchase.`,
+    answer: `Yes. If you enable iCloud Drive sync, both Mac versions can open your projects. Keep just one copy in Applications — macOS treats them as the same app. A Pro purchase stays with the version it was bought in; write to ${WEB_PURCHASE_EMAIL} if you need to move a web purchase.`,
   },
   {
     question: "How do updates work in the direct version?",
@@ -319,7 +320,7 @@ export default function Download() {
             Get {SITE_NAME}
           </h1>
           <p className="mt-4 text-lg text-ink/60 leading-relaxed text-balance">
-            Choose a version for your device. Each one includes free exports without a watermark.
+            Your projects stay on your device by default. Create and export screenshots without a Screenshot Bro account.
           </p>
           <ul className="mt-6 flex flex-wrap justify-center gap-2" aria-label="In every version">
             {HIGHLIGHTS.map((item) => (
@@ -342,7 +343,7 @@ export default function Download() {
             rows={[
               "Updates through the App Store",
               "Buy Pro in the app with your Apple Account — lifetime or subscription",
-              "iCloud sync between your Mac, iPad and iPhone",
+              "Optional iCloud sync across Mac, iPad, and iPhone",
             ]}
             footer={<>macOS {MINIMUM_MACOS_VERSION}+ · iOS and iPadOS {MINIMUM_IPADOS_VERSION}+</>}
           >
@@ -357,7 +358,7 @@ export default function Download() {
             platforms="Mac"
             recommended={badgeFor("mac")}
             rows={[
-              "Updates itself, right inside the app",
+              "Automatic updates and optional iCloud sync",
               "Buy Pro once on our site — card, Apple Pay or Google Pay, no account",
               "Signed with our Developer ID and notarized by Apple",
             ]}

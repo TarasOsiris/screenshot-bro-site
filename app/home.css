@@ -182,14 +182,26 @@ body:has(.storefront) {
 }
 
 .store-hero ul {
-  margin-top: 1rem;
-  gap: .5rem 1.6rem;
-  font-size: .8125rem;
+  margin-top: 1.25rem;
+  gap: .625rem 1.5rem;
+  font-size: .875rem;
   font-weight: 500;
   color: var(--muted);
 }
 
 .store-hero li { gap: .4rem; }
+.store-hero li svg { color: var(--selection); flex-shrink: 0; }
+
+@media (max-width: 960px) {
+  .store-hero ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  .store-hero li { justify-content: start; text-align: start; }
+}
 
 .project-fan {
   --card: min(14.7vw, 17rem);

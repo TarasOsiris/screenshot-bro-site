@@ -679,6 +679,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Descargar gratis",
       noWatermark: "Sin marca de agua",
       noAccount: "Sin cuenta",
+      localProjects: "Proyectos guardados en tu dispositivo",
+      optionalSync: "Sincronización opcional con iCloud",
       close: "Cerrar",
       titleLead: "Creador de capturas de pantalla para",
       titleAccent: "App Store y Google Play",
@@ -726,9 +728,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       },
     },
     download: {
-      title: "Listo para publicar mejores capturas?",
+      title: "Tus datos son tuyos.",
       description:
-        "Descárgalo desde la App Store para Mac, iPad y iPhone, bájalo directo para Mac o prueba la beta para Windows. El flujo completo está ahí: diseño, traducción automática, localización, exportación y subida a App Store y Google Play.",
+        "Screenshot Bro guarda tus proyectos en tu dispositivo. No necesitas una cuenta. Activa la sincronización con iCloud Drive si quieres trabajar en tu Mac, iPad y iPhone.",
     },
     footer: {
       note:
@@ -830,6 +832,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "免费下载",
       noWatermark: "无水印",
       noAccount: "无需注册",
+      localProjects: "项目保存在本机",
+      optionalSync: "可选 iCloud 同步",
       close: "关闭",
       titleLead: "App Store 与 Google Play",
       titleAccent: "截图制作工具",
@@ -874,9 +878,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       },
     },
     download: {
-      title: "准备发布更好的截图？",
+      title: "你的数据，归你所有。",
       description:
-        "在 App Store 下载 Mac、iPad 和 iPhone 版，直接下载 Mac 版，或试用 Windows 测试版。完整流程都在其中：设计、自动翻译、本地化、导出，以及上传到 App Store 和 Google Play。",
+        "Screenshot Bro 将项目保存在你的设备上，无需注册账号。想在 Mac、iPad 和 iPhone 之间切换？开启 iCloud 云盘同步即可。",
     },
     footer: {
       note: "使用 SwiftUI 构建。为在 App Store 和 Google Play 上发布应用的开发者设计。",
@@ -981,6 +985,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "मुफ़्त डाउनलोड करें",
       noWatermark: "बिना वॉटरमार्क",
       noAccount: "खाते की ज़रूरत नहीं",
+      localProjects: "प्रोजेक्ट डिवाइस पर सेव होते हैं",
+      optionalSync: "वैकल्पिक iCloud सिंक",
       close: "बंद करें",
       titleLead: "App Store और Google Play के लिए",
       titleAccent: "स्क्रीनशॉट मेकर",
@@ -1025,9 +1031,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       },
     },
     download: {
-      title: "बेहतर screenshots ship करने के लिए तैयार?",
+      title: "आपका डेटा आपका है।",
       description:
-        "Mac, iPad और iPhone के लिए App Store से डाउनलोड करें, Mac के लिए सीधा डाउनलोड लें, या Windows बीटा आज़माएँ। पूरा workflow मौजूद है: design, auto-translation, localization, export और App Store व Google Play पर upload।",
+        "Screenshot Bro आपके प्रोजेक्ट आपके डिवाइस पर सेव करता है। खाते की ज़रूरत नहीं है। Mac, iPad और iPhone पर एक ही प्रोजेक्ट पर काम करने के लिए iCloud Drive सिंक चालू करें।",
     },
     footer: {
       note: "SwiftUI से बनाया गया। App Store और Google Play पर ship करने वाले developers के लिए।",
@@ -1130,6 +1136,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Télécharger gratuitement",
       noWatermark: "Sans filigrane",
       noAccount: "Sans compte",
+      localProjects: "Projets enregistrés en local",
+      optionalSync: "Synchro iCloud facultative",
       close: "Fermer",
       titleLead: "Outil de création de captures pour",
       titleAccent: "l’App Store et Google Play",
@@ -1177,9 +1185,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       },
     },
     download: {
-      title: "Prêt à publier de meilleures captures?",
+      title: "Vos données vous appartiennent.",
       description:
-        "Téléchargez-le sur l'App Store pour Mac, iPad et iPhone, en téléchargement direct pour Mac, ou essayez la bêta Windows. Tout le flux est là : design, traduction automatique, localisation, export et envoi vers l'App Store et Google Play.",
+        "Screenshot Bro enregistre vos projets sur votre appareil, sans compte. Pour passer du Mac à l’iPad ou à l’iPhone, activez la synchronisation avec iCloud Drive.",
     },
     footer: {
       note:
@@ -1282,6 +1290,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "تنزيل مجاني",
       noWatermark: "بلا علامة مائية",
       noAccount: "لا حاجة إلى حساب",
+      localProjects: "حفظ المشاريع على جهازك",
+      optionalSync: "مزامنة اختيارية عبر iCloud",
       close: "إغلاق",
       titleLead: "أداة إنشاء لقطات الشاشة لـ",
       titleAccent: "App Store و Google Play",
@@ -1329,9 +1339,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       },
     },
     download: {
-      title: "جاهز لإطلاق لقطات أفضل؟",
+      title: "بياناتك ملكك.",
       description:
-        "نزّله من App Store لأجهزة Mac و iPad و iPhone، أو حمّله مباشرة لنظام Mac، أو جرّب النسخة التجريبية لنظام Windows. سير العمل الكامل متاح: التصميم، الترجمة التلقائية، التوطين، التصدير والرفع إلى App Store و Google Play.",
+        "يحفظ Screenshot Bro مشاريعك على جهازك بلا حاجة إلى حساب. للعمل على المشروع نفسه على أجهزة Mac وiPad وiPhone، فعّل المزامنة عبر iCloud Drive.",
     },
     footer: {
       note:
@@ -1435,6 +1445,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Kostenlos laden",
       noWatermark: "Ohne Wasserzeichen",
       noAccount: "Kein Konto nötig",
+      localProjects: "Projekte lokal gespeichert",
+      optionalSync: "Optionaler iCloud-Sync",
       close: "Schließen",
       titleLead: "Screenshot-Generator für",
       titleAccent: "App Store und Google Play",
@@ -1482,9 +1494,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       },
     },
     download: {
-      title: "Bereit für bessere Screenshots?",
+      title: "Deine Daten gehören dir.",
       description:
-        "Hol dir die App im App Store für Mac, iPad und iPhone, lade sie direkt für den Mac herunter oder teste die Windows-Beta. Der gesamte Workflow ist dabei: Design, automatische Übersetzung, Lokalisierung, Export und Upload zu App Store und Google Play.",
+        "Screenshot Bro speichert deine Projekte auf deinem Gerät. Du brauchst kein Konto. Aktiviere die Synchronisierung über iCloud Drive, um auf Mac, iPad und iPhone weiterzuarbeiten.",
     },
     footer: {
       note:
@@ -1587,6 +1599,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "無料ダウンロード",
       noWatermark: "透かしなし",
       noAccount: "アカウント不要",
+      localProjects: "プロジェクトは端末に保存",
+      optionalSync: "iCloud同期は任意",
       close: "閉じる",
       titleLead: "App Store・Google Play 向け",
       titleAccent: "スクリーンショット作成ツール",
@@ -1634,9 +1648,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       },
     },
     download: {
-      title: "より魅力的なスクリーンショットを配信しませんか？",
+      title: "データはあなたのものです。",
       description:
-        "Mac、iPad、iPhone版はApp Storeから、Mac版は直接ダウンロードでも入手でき、Windowsベータ版も試せます。デザイン、自動翻訳、ローカライズ、書き出し、App StoreとGoogle Playへのアップロードまで、フルワークフローがそろっています。",
+        "Screenshot Bro はプロジェクトをデバイスに保存します。アカウント登録は不要です。Mac、iPad、iPhone で同じプロジェクトを編集するには、iCloud Drive の同期をオンにしてください。",
     },
     footer: {
       note:
@@ -1740,6 +1754,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Baixar grátis",
       noWatermark: "Sem marca d’água",
       noAccount: "Sem cadastro",
+      localProjects: "Projetos salvos no dispositivo",
+      optionalSync: "Sincronização opcional via iCloud",
       close: "Fechar",
       titleLead: "Criador de capturas de tela para",
       titleAccent: "App Store e Google Play",
@@ -1787,9 +1803,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       },
     },
     download: {
-      title: "Pronto para publicar capturas de tela melhores?",
+      title: "Seus dados são seus.",
       description:
-        "Baixe na App Store para Mac, iPad e iPhone, faça o download direto para Mac ou experimente a versão beta para Windows. O fluxo completo está lá: design, tradução automática, localização, exportação e envio para a App Store e o Google Play.",
+        "O Screenshot Bro salva seus projetos no dispositivo. Você não precisa de uma conta. Para trabalhar no Mac, iPad e iPhone, ative a sincronização pelo iCloud Drive.",
     },
     footer: {
       note:
@@ -1893,6 +1909,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Scarica gratis",
       noWatermark: "Senza filigrana",
       noAccount: "Nessun account richiesto",
+      localProjects: "Progetti salvati in locale",
+      optionalSync: "Sincronizzazione iCloud facoltativa",
       close: "Chiudi",
       titleLead: "Creatore di screenshot per",
       titleAccent: "App Store e Google Play",
@@ -1940,9 +1958,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       },
     },
     download: {
-      title: "Pronto a pubblicare screenshot migliori?",
+      title: "I tuoi dati restano tuoi.",
       description:
-        "Scaricalo dall'App Store per Mac, iPad e iPhone, in download diretto per Mac, oppure prova la beta per Windows. C'è tutto il flusso di lavoro: design, traduzione automatica, localizzazione, esportazione e caricamento su App Store e Google Play.",
+        "Screenshot Bro salva i progetti sul tuo dispositivo. Non serve un account. Per lavorare allo stesso progetto su Mac, iPad e iPhone, attiva la sincronizzazione con iCloud Drive.",
     },
     footer: {
       note:
@@ -2045,6 +2063,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "무료 다운로드",
       noWatermark: "워터마크 없음",
       noAccount: "계정 불필요",
+      localProjects: "기기에 프로젝트 저장",
+      optionalSync: "iCloud 동기화 선택 가능",
       close: "닫기",
       titleLead: "App Store 및 Google Play용",
       titleAccent: "스크린샷 제작 도구",
@@ -2092,9 +2112,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       },
     },
     download: {
-      title: "더 매력적인 스크린샷을 배포할 준비가 되셨나요?",
+      title: "내 데이터는 내 것입니다.",
       description:
-        "Mac, iPad, iPhone용은 App Store에서 받고, Mac용은 직접 다운로드할 수 있으며, Windows 베타도 사용해 볼 수 있습니다. 디자인, 자동 번역, 현지화, 내보내기, App Store와 Google Play 업로드까지 모든 워크플로우를 지금 경험해보세요.",
+        "Screenshot Bro는 프로젝트를 기기에 저장합니다. 계정이 필요 없습니다. Mac, iPad, iPhone에서 같은 프로젝트를 편집하려면 iCloud Drive 동기화를 켜세요.",
     },
     footer: {
       note:
@@ -2198,6 +2218,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Завантажити безкоштовно",
       noWatermark: "Без водяних знаків",
       noAccount: "Без реєстрації",
+      localProjects: "Проєкти на вашому пристрої",
+      optionalSync: "Синхронізація з iCloud за бажанням",
       close: "Закрити",
       titleLead: "Конструктор скриншотів для",
       titleAccent: "App Store і Google Play",
@@ -2245,9 +2267,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       },
     },
     download: {
-      title: "Готові публікувати кращі скриншоти?",
+      title: "Ваші дані належать вам.",
       description:
-        "Завантажте з App Store для Mac, iPad та iPhone, напряму для Mac або спробуйте бета-версію для Windows. Повний робочий процес уже тут: дизайн, автопереклад, локалізація, експорт і завантаження в App Store та Google Play.",
+        "Screenshot Bro зберігає проєкти на вашому пристрої. Реєстрація не потрібна. Щоб працювати над одним проєктом на Mac, iPad та iPhone, увімкніть синхронізацію з iCloud Drive.",
     },
     footer: {
       note:
@@ -2351,6 +2373,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Pobierz za darmo",
       noWatermark: "Bez znaku wodnego",
       noAccount: "Bez konta",
+      localProjects: "Projekty zapisane lokalnie",
+      optionalSync: "Opcjonalna synchronizacja z iCloud",
       close: "Zamknij",
       titleLead: "Kreator zrzutów ekranu do",
       titleAccent: "App Store i Google Play",
@@ -2398,9 +2422,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       },
     },
     download: {
-      title: "Gotowy na publikację lepszych zrzutów ekranu?",
+      title: "Twoje dane należą do Ciebie.",
       description:
-        "Pobierz z App Store na Maca, iPada i iPhone'a, pobierz bezpośrednio na Maca lub wypróbuj wersję beta na Windows. Masz cały przepływ pracy: projektowanie, automatyczne tłumaczenie, lokalizację, eksport i przesyłanie do App Store i Google Play.",
+        "Screenshot Bro zapisuje projekty na Twoim urządzeniu. Nie potrzebujesz konta. Aby pracować nad tym samym projektem na Macu, iPadzie i iPhonie, włącz synchronizację z iCloud Drive.",
     },
     footer: {
       note:
@@ -2503,6 +2527,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Ücretsiz indir",
       noWatermark: "Filigran yok",
       noAccount: "Hesap gerekmez",
+      localProjects: "Projeler cihazınıza kaydedilir",
+      optionalSync: "İsteğe bağlı iCloud eşzamanlama",
       close: "Kapat",
       titleLead: "App Store ve Google Play için",
       titleAccent: "ekran görüntüsü oluşturucu",
@@ -2519,8 +2545,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       appShowcase: { eyebrow: "Screenshot Bro ile Yayınlandı", title: "Harika bir topluluktassınız.", description: "Ekran görüntüleri için Screenshot Bro'yu kullanan bağımsız uygulamalar." },
     },
     download: {
-      title: "Daha iyi ekran görüntüleri yayınlamaya hazır mısınız?",
-      description: "Mac, iPad ve iPhone için App Store'dan edinin, Mac için doğrudan indirin ya da Windows beta sürümünü deneyin. Tam iş akışı hazır: tasarım, otomatik çeviri, yerelleştirme, dışa aktarma ve App Store ile Google Play'e yükleme.",
+      title: "Verileriniz size ait.",
+      description:
+        "Screenshot Bro projelerinizi cihazınıza kaydeder. Hesap gerekmez. Mac, iPad ve iPhone’da aynı proje üzerinde çalışmak için iCloud Drive eşzamanlamasını açın.",
     },
     footer: {
       note: "SwiftUI ile geliştirildi. App Store ve Google Play'de uygulama yayınlayan geliştiriciler için tasarlandı.",
@@ -2622,6 +2649,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Gratis downloaden",
       noWatermark: "Geen watermerk",
       noAccount: "Geen account nodig",
+      localProjects: "Projecten lokaal opgeslagen",
+      optionalSync: "Optionele iCloud-synchronisatie",
       close: "Sluiten",
       titleLead: "Screenshotmaker voor",
       titleAccent: "App Store en Google Play",
@@ -2638,8 +2667,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       appShowcase: { eyebrow: "Gemaakt met Screenshot Bro", title: "In goed gezelschap.", description: "Indie-apps die Screenshot Bro al gebruiken." },
     },
     download: {
-      title: "Klaar om betere screenshots te publiceren?",
-      description: "Haal hem uit de App Store voor Mac, iPad en iPhone, download hem direct voor Mac of probeer de Windows-bèta. De complete workflow zit erin: ontwerpen, automatisch vertalen, lokaliseren, exporteren en uploaden naar de App Store en Google Play.",
+      title: "Je gegevens blijven van jou.",
+      description:
+        "Screenshot Bro bewaart je projecten op je apparaat. Je hebt geen account nodig. Schakel synchronisatie via iCloud Drive in om op je Mac, iPad en iPhone aan hetzelfde project te werken.",
     },
     footer: {
       note: "Gebouwd met SwiftUI. Ontworpen voor ontwikkelaars die publiceren in de App Store en op Google Play.",
@@ -2741,6 +2771,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Unduh gratis",
       noWatermark: "Tanpa tanda air",
       noAccount: "Tanpa akun",
+      localProjects: "Proyek tersimpan di perangkat",
+      optionalSync: "Sinkronisasi iCloud opsional",
       close: "Tutup",
       titleLead: "Pembuat tangkapan layar untuk",
       titleAccent: "App Store dan Google Play",
@@ -2757,8 +2789,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       appShowcase: { eyebrow: "Dibuat dengan Screenshot Bro", title: "Bersama aplikasi hebat lainnya.", description: "Aplikasi indie yang sudah menggunakan Screenshot Bro." },
     },
     download: {
-      title: "Siap merilis tangkapan layar yang lebih baik?",
-      description: "Dapatkan di App Store untuk Mac, iPad, dan iPhone, unduh langsung untuk Mac, atau coba versi beta Windows. Alur kerja lengkap tersedia: desain, terjemahan otomatis, lokalisasi, ekspor, dan unggah ke App Store serta Google Play.",
+      title: "Data Anda tetap milik Anda.",
+      description:
+        "Screenshot Bro menyimpan proyek di perangkat Anda tanpa perlu akun. Aktifkan sinkronisasi iCloud Drive untuk mengerjakan proyek yang sama di Mac, iPad, dan iPhone.",
     },
     footer: {
       note: "Dibuat dengan SwiftUI. Dirancang untuk pengembang yang merilis aplikasi di App Store dan Google Play.",
@@ -2860,6 +2893,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Tải miễn phí",
       noWatermark: "Không có hình mờ",
       noAccount: "Không cần tài khoản",
+      localProjects: "Lưu dự án trên thiết bị",
+      optionalSync: "Tùy chọn đồng bộ qua iCloud",
       close: "Đóng",
       titleLead: "Công cụ tạo ảnh chụp màn hình cho",
       titleAccent: "App Store và Google Play",
@@ -2876,8 +2911,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       appShowcase: { eyebrow: "Tạo bằng Screenshot Bro", title: "Đồng hành cùng các ứng dụng tuyệt vời.", description: "Các ứng dụng indie đã tin dùng Screenshot Bro." },
     },
     download: {
-      title: "Sẵn sàng phát hành ảnh chụp màn hình đẹp hơn?",
-      description: "Tải trên App Store cho Mac, iPad và iPhone, tải trực tiếp cho Mac hoặc dùng thử bản beta cho Windows. Quy trình đầy đủ đã có sẵn: thiết kế, tự động dịch, bản địa hóa, xuất file và tải lên App Store cùng Google Play.",
+      title: "Dữ liệu của bạn thuộc về bạn.",
+      description:
+        "Screenshot Bro lưu dự án trên thiết bị của bạn mà không cần tài khoản. Bật đồng bộ qua iCloud Drive để làm việc trên cùng một dự án trên Mac, iPad và iPhone.",
     },
     footer: {
       note: "Được xây dựng bằng SwiftUI. Dành cho các nhà phát triển phát hành ứng dụng trên App Store và Google Play.",
@@ -2979,6 +3015,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "ดาวน์โหลดฟรี",
       noWatermark: "ไม่มีลายน้ำ",
       noAccount: "ไม่ต้องมีบัญชี",
+      localProjects: "เก็บโปรเจกต์ไว้ในเครื่อง",
+      optionalSync: "เลือกซิงค์ผ่าน iCloud ได้",
       close: "ปิด",
       titleLead: "โปรแกรมสร้างสกรีนช็อตสำหรับ",
       titleAccent: "App Store และ Google Play",
@@ -2995,8 +3033,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       appShowcase: { eyebrow: "สร้างด้วย Screenshot Bro", title: "ร่วมเป็นส่วนหนึ่งกับแอปชั้นนำ", description: "แอปอินดี้ที่ใช้ Screenshot Bro ในการทำสกรีนช็อต" },
     },
     download: {
-      title: "พร้อมปล่อยสกรีนช็อตที่ดูดียิ่งขึ้นหรือยัง?",
-      description: "ดาวน์โหลดจาก App Store สำหรับ Mac, iPad และ iPhone ดาวน์โหลดโดยตรงสำหรับ Mac หรือลองเวอร์ชันเบต้าสำหรับ Windows ครบทุกขั้นตอน ทั้งออกแบบ แปลภาษาอัตโนมัติ ส่งออก และอัปโหลดไปยัง App Store และ Google Play",
+      title: "ข้อมูลของคุณเป็นของคุณ",
+      description:
+        "Screenshot Bro บันทึกโปรเจกต์ไว้ในอุปกรณ์ของคุณโดยไม่ต้องสมัครบัญชี หากต้องการทำงานกับโปรเจกต์เดียวกันบน Mac, iPad และ iPhone ให้เปิดการซิงค์ผ่าน iCloud Drive",
     },
     footer: {
       note: "สร้างด้วย SwiftUI ออกแบบมาเพื่อนักพัฒนาที่ปล่อยแอปบน App Store และ Google Play",
@@ -3098,6 +3137,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Hämta gratis",
       noWatermark: "Ingen vattenstämpel",
       noAccount: "Inget konto krävs",
+      localProjects: "Projekt sparas lokalt",
+      optionalSync: "Valfri iCloud-synkronisering",
       close: "Stäng",
       titleLead: "Verktyg för att skapa skärmdumpar till",
       titleAccent: "App Store och Google Play",
@@ -3114,8 +3155,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       appShowcase: { eyebrow: "Skapad med Screenshot Bro", title: "I gott sällskap.", description: "Indieappar som redan använder Screenshot Bro." },
     },
     download: {
-      title: "Redo att publicera bättre skärmdumpar?",
-      description: "Hämta den i App Store för Mac, iPad och iPhone, ladda ner den direkt till Mac eller testa Windows-betan. Hela arbetsflödet finns där: design, automatisk översättning, lokalisering, export och uppladdning till App Store och Google Play.",
+      title: "Dina data tillhör dig.",
+      description:
+        "Screenshot Bro sparar dina projekt på din enhet. Du behöver inget konto. Aktivera synkronisering via iCloud Drive för att arbeta med samma projekt på Mac, iPad och iPhone.",
     },
     footer: {
       note: "Byggd med SwiftUI. Designad för utvecklare som publicerar i App Store och på Google Play.",
@@ -3206,6 +3248,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Hent gratis",
       noWatermark: "Intet vandmærke",
       noAccount: "Kræver ingen konto",
+      localProjects: "Projekter gemmes lokalt",
+      optionalSync: "Valgfri iCloud-synkronisering",
       close: "Luk",
       titleLead: "Værktøj til skærmbilleder til",
       titleAccent: "App Store og Google Play",
@@ -3222,8 +3266,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       appShowcase: { eyebrow: "Lavet med Screenshot Bro", title: "I godt selskab.", description: "Indie-apps, der allerede bruger Screenshot Bro." },
     },
     download: {
-      title: "Klar til at udgive bedre skærmbilleder?",
-      description: "Hent den i App Store til Mac, iPad og iPhone, download den til Mac, eller prøv Windows-betaen. Hele arbejdsgangen er med: design, automatisk oversættelse, lokalisering, eksport og upload til App Store og Google Play.",
+      title: "Dine data tilhører dig.",
+      description:
+        "Screenshot Bro gemmer dine projekter på din enhed. Du behøver ingen konto. Slå synkronisering via iCloud Drive til for at arbejde på samme projekt på Mac, iPad og iPhone.",
     },
     footer: {
       note: "Bygget med SwiftUI. Designet til udviklere, der udgiver i App Store og Google Play.",
@@ -3314,6 +3359,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Lataa ilmaiseksi",
       noWatermark: "Ei vesileimaa",
       noAccount: "Ei vaadi tiliä",
+      localProjects: "Projektit tallentuvat laitteelle",
+      optionalSync: "Valinnainen iCloud-synkronointi",
       close: "Sulje",
       titleLead: "Työkalu kuvakaappausten luomiseen",
       titleAccent: "App Storeen ja Google Playhin",
@@ -3330,8 +3377,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       appShowcase: { eyebrow: "Luotu Screenshot Brolla", title: "Hyvässä seurassa.", description: "Indie-sovellukset, jotka käyttävät jo Screenshot Brota." },
     },
     download: {
-      title: "Valmiina julkaisemaan parempia kuvakaappauksia?",
-      description: "Hanki se App Storesta Macille, iPadille ja iPhonelle, lataa se suoraan Macille tai kokeile Windows-beetaa. Koko työnkulku on mukana: suunnittelu, automaattinen käännös, lokalisointi, vienti ja lataus App Storeen ja Google Playhin.",
+      title: "Tietosi kuuluvat sinulle.",
+      description:
+        "Screenshot Bro tallentaa projektit laitteellesi. Et tarvitse tiliä. Ota iCloud Drive ‑synkronointi käyttöön, jos haluat muokata samaa projektia Macilla, iPadilla ja iPhonella.",
     },
     footer: {
       note: "Rakennettu SwiftUI:lla. Suunniteltu kehittäjille, jotka julkaisevat App Storeen ja Google Playhin.",
@@ -3422,6 +3470,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Last ned gratis",
       noWatermark: "Uten vannmerke",
       noAccount: "Ingen konto kreves",
+      localProjects: "Prosjekter lagres lokalt",
+      optionalSync: "Valgfri iCloud-synkronisering",
       close: "Lukk",
       titleLead: "Verktøy for skjermbilder til",
       titleAccent: "App Store og Google Play",
@@ -3438,8 +3488,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       appShowcase: { eyebrow: "Laget med Screenshot Bro", title: "I godt selskap.", description: "Indie-apper som allerede bruker Screenshot Bro." },
     },
     download: {
-      title: "Klar til å publisere bedre skjermbilder?",
-      description: "Hent den i App Store for Mac, iPad og iPhone, last den ned for Mac, eller prøv Windows-betaen. Hele arbeidsflyten er med: design, automatisk oversettelse, lokalisering, eksport og opplasting til App Store og Google Play.",
+      title: "Dataene dine tilhører deg.",
+      description:
+        "Screenshot Bro lagrer prosjektene dine på enheten din. Du trenger ingen konto. Slå på synkronisering via iCloud Drive for å jobbe med samme prosjekt på Mac, iPad og iPhone.",
     },
     footer: {
       note: "Bygget med SwiftUI. Designet for utviklere som publiserer i App Store og Google Play.",
@@ -3530,6 +3581,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Stáhnout zdarma",
       noWatermark: "Bez vodoznaku",
       noAccount: "Bez účtu",
+      localProjects: "Projekty uložené v zařízení",
+      optionalSync: "Volitelná synchronizace přes iCloud",
       close: "Zavřít",
       titleLead: "Nástroj na tvorbu snímků obrazovky pro",
       titleAccent: "App Store a Google Play",
@@ -3546,8 +3599,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       appShowcase: { eyebrow: "Vytvořeno v Screenshot Bro", title: "V dobré společnosti.", description: "Indie aplikace, které již používají Screenshot Bro." },
     },
     download: {
-      title: "Připraveni publikovat lepší snímky obrazovky?",
-      description: "Získejte aplikaci v App Store pro Mac, iPad a iPhone, stáhněte si ji přímo pro Mac, nebo vyzkoušejte betu pro Windows. Celý pracovní postup je k dispozici: návrh, automatický překlad, lokalizace, export a nahrání do App Store a Google Play.",
+      title: "Vaše data patří vám.",
+      description:
+        "Screenshot Bro ukládá projekty do vašeho zařízení. Nepotřebujete účet. Chcete pracovat na stejném projektu na Macu, iPadu a iPhonu? Zapněte synchronizaci přes iCloud Drive.",
     },
     footer: {
       note: "Vytvořeno v SwiftUI. Navrženo pro vývojáře, kteří vydávají aplikace v App Store a Google Play.",
@@ -3638,6 +3692,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Descarcă gratuit",
       noWatermark: "Fără filigran",
       noAccount: "Fără cont",
+      localProjects: "Proiecte salvate local",
+      optionalSync: "Sincronizare opțională prin iCloud",
       close: "Închide",
       titleLead: "Generator de capturi de ecran pentru",
       titleAccent: "App Store și Google Play",
@@ -3654,8 +3710,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       appShowcase: { eyebrow: "Creat cu Screenshot Bro", title: "În companie bună.", description: "Aplicații indie care folosesc deja Screenshot Bro." },
     },
     download: {
-      title: "Gata să publici capturi de ecran mai bune?",
-      description: "Ia-o din App Store pentru Mac, iPad și iPhone, descarc-o direct pentru Mac sau încearcă versiunea beta pentru Windows. Întregul flux de lucru este acolo: design, traducere automată, localizare, export și încărcare în App Store și Google Play.",
+      title: "Datele tale îți aparțin.",
+      description:
+        "Screenshot Bro salvează proiectele pe dispozitivul tău. Nu ai nevoie de cont. Activează sincronizarea prin iCloud Drive pentru a lucra la același proiect pe Mac, iPad și iPhone.",
     },
     footer: {
       note: "Construit cu SwiftUI. Creat pentru dezvoltatorii care publică în App Store și Google Play.",
@@ -3746,6 +3803,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       download: "Muat turun percuma",
       noWatermark: "Tanpa tera air",
       noAccount: "Tanpa akaun",
+      localProjects: "Projek disimpan pada peranti",
+      optionalSync: "Penyegerakan iCloud pilihan",
       close: "Tutup",
       titleLead: "Alat pencipta tangkapan skrin untuk",
       titleAccent: "App Store dan Google Play",
@@ -3762,8 +3821,9 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       appShowcase: { eyebrow: "Dicipta dengan Screenshot Bro", title: "Bersama rakan hebat.", description: "Aplikasi indie yang sudah menggunakan Screenshot Bro." },
     },
     download: {
-      title: "Sedia untuk terbitkan tangkapan skrin yang lebih baik?",
-      description: "Dapatkan di App Store untuk Mac, iPad dan iPhone, muat turun terus untuk Mac, atau cuba versi beta Windows. Seluruh aliran kerja tersedia: reka bentuk, terjemahan automatik, penyetempatan, eksport dan muat naik ke App Store dan Google Play.",
+      title: "Data anda tetap milik anda.",
+      description:
+        "Screenshot Bro menyimpan projek pada peranti anda tanpa memerlukan akaun. Aktifkan penyegerakan iCloud Drive untuk mengedit projek yang sama pada Mac, iPad dan iPhone.",
     },
     footer: {
       note: "Dibina dengan SwiftUI. Direka untuk pembangun yang menerbitkan aplikasi di App Store dan Google Play.",
