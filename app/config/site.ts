@@ -88,7 +88,7 @@ export const MORE_APPS: {
 }[] = [
   { slug: "captions-bro", uiKey: "moreAppsCaptionsBro", name: "Captions Bro", url: "https://captionsbro.app/", color: "#a855f7", platforms: "iPhone · iPad · Mac · Android" },
   { slug: "checklist-routines", uiKey: "moreAppsRoutines", name: "Checklist Routines", url: "https://routines.smashyapps.com/", color: "#2f9e44", platforms: "iPhone · iPad · Android" },
-  { slug: "menagerie", uiKey: "moreAppsMenagerie", name: "Menagerie", url: "https://pet.smashyapps.com/", color: "#d9733a", platforms: "iPhone · Android", comingSoon: true },
+  { slug: "menagerie", uiKey: "moreAppsMenagerie", name: "Menagerie", url: "https://pet.smashyapps.com/", color: "#d9733a", platforms: "Android" },
   { slug: "table-tennis-tracker", uiKey: "moreAppsTableTennis", name: "Table Tennis Tracker", url: "https://ttapp.smashyapps.com/", color: "#ef4444", platforms: "iPhone · iPad · Android" },
   { slug: "tennis-tracker", uiKey: "moreAppsTennis", name: "Tennis Tracker", url: "https://tennisapp.smashyapps.com/", color: "#a3b818", platforms: "iPhone · iPad · Android" },
   { slug: "smashy-apps", uiKey: "moreAppsSmashy", name: "Smashy Apps", url: "https://smashyapps.com/", color: "#0b6be0" },
