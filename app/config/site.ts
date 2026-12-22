@@ -198,12 +198,6 @@ export const LEGAL_LINKS: SecondaryLink[] = [
   { uiKey: "terms", href: "/terms" },
 ];
 
-export const DOWNLOAD_BENEFITS = [
-  "Mac, iPad and iPhone on the App Store, a direct download for Mac, and a Windows beta",
-  "Full workflow: import, design, auto-translate, localize, export",
-  "Upload straight to App Store Connect and Google Play — no more drag-and-drop in a browser tab",
-];
-
 export type FaqItem = {
   question: string;
   answer: string;
@@ -676,26 +670,22 @@ export type WorkflowStep = {
 export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     step: "01",
-    title: "Set Up Rows",
-    description:
-      'Pick your device sizes — iPhone, iPad, Mac, or Android phone and tablet, each preset to the pixels its store expects. Add as many rows as you need.',
+    title: "Choose your devices",
+    description: "Add a row for each device. Presets give you the exact dimensions for each store.",
   },
   {
     step: "02",
-    title: "Design & Localize",
-    description:
-      "Drop in device frames, add text and shapes, choose a background. Add locales, auto-translate missing copy, and tune per-shape text overrides so every language stays pixel-perfect.",
+    title: "Design and translate",
+    description: "Drop in screenshots, align frames with guides, and translate headlines. Adjust the layout for any language.",
   },
   {
     step: "03",
-    title: "Export All",
-    description:
-      "Hit export. Get organized folders by locale and row, every screenshot at the exact size the store expects. One click.",
+    title: "Export every size",
+    description: "Export PNG or JPEG files in folders for each language and device.",
   },
   {
     step: "04",
-    title: "Upload to App Store Connect and Google Play",
-    description:
-      "Connect your App Store Connect API key or Google Play service account once, then push screenshots straight to the right app, version, display type, and locale — no manual drag-and-drop into the browser.",
+    title: "Upload to the stores",
+    description: "Send screenshots to App Store Connect or Google Play. On the App Store, you can also test a new set in a product page experiment.",
   },
 ];

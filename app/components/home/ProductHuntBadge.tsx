@@ -1,5 +1,7 @@
+import { useState } from "react";
+
 // The Product Hunt "featured" badge, in the light or dark variant to match the
-// theme. Shared by the hero and the footer.
+// theme. Keep the link if the remote image fails.
 const PH_URL =
   "https://www.producthunt.com/products/screenshotbro-mac-app?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-screenshotbro-mac-app";
 const BADGE = (theme: "neutral" | "dark") =>
@@ -14,12 +16,17 @@ export function ProductHuntBadge({
   lazy?: boolean;
   className?: string;
 }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return <a className="text-sm underline" href={PH_URL} target="_blank" rel="noopener noreferrer">Product Hunt ↗</a>;
+  }
   const imgClass = `opacity-80 hover:opacity-100 transition-opacity ${className}`.trim();
   return (
     <a href={PH_URL} target="_blank" rel="noopener noreferrer" className="inline-block">
       <img
         src={BADGE("neutral")}
         alt={alt}
+        onError={() => setFailed(true)}
         width="200"
         height="43"
         loading={lazy ? "lazy" : undefined}
@@ -28,6 +35,7 @@ export function ProductHuntBadge({
       <img
         src={BADGE("dark")}
         alt={alt}
+        onError={() => setFailed(true)}
         width="200"
         height="43"
         loading={lazy ? "lazy" : undefined}

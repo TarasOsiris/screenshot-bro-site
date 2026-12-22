@@ -51,9 +51,15 @@ export function SiteNav({
 
   useEffect(() => {
     if (!menuOpen) return;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
       document.body.style.overflow = previous;
     };
   }, [menuOpen]);
@@ -72,21 +78,21 @@ export function SiteNav({
   return (
     <nav
       aria-label="Main navigation"
-      className="fixed top-0 inset-x-0 z-40 border-b border-border-subtle bg-surface/78 backdrop-blur-2xl"
+      className="site-nav fixed top-0 inset-x-0 z-40 border-b border-border-subtle bg-surface-raised/90 backdrop-blur-2xl"
     >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <div className="nav-bar max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-18 flex items-center justify-between gap-2">
         <a
           href={homeHref}
           aria-label={copy.ui.homeLabel}
-          className="flex items-center shrink-0 rounded-md"
+          className="flex items-center min-w-0 rounded-md"
         >
-          <SiteLogo />
+          <SiteLogo className="h-5 min-[375px]:h-6 sm:h-7 w-auto object-contain" />
         </a>
 
         {/* Section anchors stay out of the bar and live in the drawer instead —
             five product links plus the language picker and the CTA is already
             as much as this row can carry without the CTA getting lost. */}
-        <div className="hidden lg:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-7">
           {NAV_BAR_LINKS.map((link) => (
             <NavLink
               key={link.uiKey}
@@ -98,15 +104,15 @@ export function SiteNav({
           ))}
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <ThemeToggle locale={copy.locale.code} className="h-9 w-9" />
+        <div className="flex items-center gap-1 sm:gap-3">
+          <ThemeToggle locale={copy.locale.code} className="size-[44px]" />
 
           {showLocaleSwitcher ? (
             <>
               <label className="sr-only" htmlFor="locale-switcher">
                 {copy.ui.language}
               </label>
-              <div className="relative hidden sm:block h-9 w-11 rounded-xl border border-ink/10 bg-ink/[0.06] transition-all hover:border-ink/20 hover:bg-ink/10 focus-within:border-accent/60">
+              <div className="locale-picker relative hidden sm:block h-11 w-11 rounded-xl border border-ink/10 bg-ink/[0.06] transition-all hover:border-ink/20 hover:bg-ink/10 focus-within:border-accent/60">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 flex items-center justify-center text-xs font-semibold uppercase tracking-wide text-ink/70"
@@ -135,10 +141,10 @@ export function SiteNav({
 
           <a
             href={ctaHref}
-            className="hidden sm:inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-accent to-accent-end px-4 py-2 text-sm font-semibold text-white transition-all hover:shadow-[0_0_32px_var(--color-accent-glow)]"
+            className="nav-cta inline-flex min-h-[44px] min-w-[44px] shrink-0 justify-center items-center gap-2 md:px-5 text-sm transition-opacity hover:opacity-85"
           >
             <DownloadIcon />
-            <span>{copy.primaryCtaLabel}</span>
+            <span className="sr-only md:not-sr-only">{copy.primaryCtaLabel}</span>
           </a>
 
           <button
@@ -147,7 +153,7 @@ export function SiteNav({
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             onClick={() => setMenuOpen((open) => !open)}
-            className="lg:hidden flex items-center justify-center w-9 h-9 rounded-xl border border-ink/10 bg-ink/[0.06] text-ink/80 hover:text-ink hover:border-ink/20 hover:bg-ink/10 transition-all"
+            className="lg:hidden flex items-center justify-center size-[44px] rounded-xl border border-ink/10 bg-ink/[0.06] text-ink/80 hover:text-ink hover:border-ink/20 hover:bg-ink/10 transition-all"
           >
             {menuOpen ? <CloseIcon /> : <MenuIcon />}
           </button>
@@ -185,7 +191,7 @@ function MobileMenu({
     <div
       id="mobile-nav"
       hidden={!open}
-      className="lg:hidden fixed inset-x-0 top-16 z-30 overflow-y-auto bg-surface border-t border-border-subtle h-[calc(100dvh-4rem)]"
+      className="lg:hidden fixed inset-x-0 top-16 sm:top-18 z-30 overflow-y-auto bg-surface border-t border-border-subtle h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-4.5rem)]"
     >
       <div className="px-6 py-8 flex flex-col gap-8">
         {sectionAnchors.length > 0 ? (

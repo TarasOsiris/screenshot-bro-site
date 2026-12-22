@@ -37,13 +37,13 @@ export function SiteFooter({ copy: copyProp }: { copy?: HomeCopy }) {
   return (
     <footer className="border-t border-border-subtle bg-surface/40">
       <div className="max-w-6xl mx-auto px-6 py-14">
-        <div className="grid gap-10 sm:grid-cols-3 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
-          <div className="flex flex-col items-start gap-5 max-w-sm sm:col-span-3 md:col-span-1">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr] [overflow-wrap:anywhere]">
+          <div className="flex flex-col items-start gap-5 min-w-0 max-w-sm sm:col-span-3 lg:col-span-1">
             <SiteLogo className="h-6 w-auto opacity-80" />
             <p className="text-sm text-ink/55 leading-relaxed">
               {copy.footer.note}
             </p>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <SocialButton
                 href={DISCORD_INVITE_URL}
                 label={copy.ui.joinDiscord}
@@ -101,7 +101,7 @@ export function SiteFooter({ copy: copyProp }: { copy?: HomeCopy }) {
                 href={NINEVA_STUDIOS_URL}
                 target="_blank"
                 rel="noopener"
-                className="text-ink/65 hover:text-ink/95 transition-colors"
+                className="text-ink/65 hover:text-ink/95 underline underline-offset-4 transition-colors"
               >
                 {NINEVA_STUDIOS_NAME}
               </a>

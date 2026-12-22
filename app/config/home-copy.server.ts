@@ -16,11 +16,10 @@ import {
 // downloads the other 24 translations. English stays in config/localization.ts
 // as the client-side fallback.
 
-type HomeCopyOverrides = Partial<Omit<HomeCopy, "locale" | "ui" | "sections" | "hero" | "problem" | "download" | "footer">> & {
+type HomeCopyOverrides = Partial<Omit<HomeCopy, "locale" | "ui" | "sections" | "hero" | "download" | "footer">> & {
   ui?: Partial<HomeCopy["ui"]>;
   sections?: Partial<HomeCopy["sections"]>;
   hero?: Partial<HomeCopy["hero"]>;
-  problem?: Partial<HomeCopy["problem"]>;
   download?: Partial<HomeCopy["download"]>;
   footer?: Partial<HomeCopy["footer"]>;
 };
@@ -593,11 +592,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       { label: "Ejemplos", href: "#showcases" },
       { label: "FAQ", href: "#faq" },
     ],
-    benefits: [
-      "Para Mac, iPad y iPhone en la App Store, descarga directa para Mac y beta para Windows",
-      "Flujo completo: importar, diseñar, traducir, localizar y exportar",
-      "Subida directa a App Store Connect y Google Play sin arrastrar archivos en el navegador",
-    ],
     faqs: [
       {
         question: "¿Screenshot Bro es gratis?",
@@ -679,12 +673,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       submitApp: "Envía tu app",
       backToTop: "Volver arriba",
       availabilityNote:
-        "App para macOS 15+ y iOS/iPadOS 18+ | Swift y SwiftUI | En la App Store o descarga directa para Mac | Beta para Windows",
+        "App para macOS 15+ y iOS/iPadOS 18+ · Beta para Windows",
     },
     hero: {
-      titleLead: "Diseña y publica capturas de",
-      titleAccent: "App Store & Google Play",
-      titleRest: ".",
+      download: "Descargar gratis",
+      noWatermark: "Sin marca de agua",
+      noAccount: "Sin cuenta",
+      close: "Cerrar",
+      titleLead: "Creador de capturas de pantalla para",
+      titleAccent: "App Store y Google Play",
       descriptionLead:
         "Importa tus capturas, añade marcos de dispositivo, localiza el texto, traduce lo que falte y",
       descriptionStrong: "sube todo directo a App Store Connect y Google Play",
@@ -728,13 +725,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
           "Apps indie que ya usan Screenshot Bro para sus capturas de App Store y Google Play.",
       },
     },
-    problem: {
-      story:
-        "Lo construí después de pasar demasiado tiempo en Figma rehaciendo capturas cada vez que cambiaba el texto, los degradados o los idiomas. La idea es simple: diseña el sistema una vez y deja que la app haga lo repetitivo.",
-    },
     download: {
-      titleLine1: "Listo para publicar",
-      titleLine2: "mejores capturas?",
+      title: "Listo para publicar mejores capturas?",
       description:
         "Descárgalo desde la App Store para Mac, iPad y iPhone, bájalo directo para Mac o prueba la beta para Windows. El flujo completo está ahí: diseño, traducción automática, localización, exportación y subida a App Store y Google Play.",
     },
@@ -748,11 +740,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     siteDescription:
       "用原生 Mac、iPad 和 iPhone 应用设计 App Store 和 Google Play 截图。设备边框、本地化、自动翻译、批量导出，并可直接上传到 App Store Connect 和 Google Play。",
     primaryCtaLabel: "下载 Screenshot Bro",
-    benefits: [
-      "Mac、iPad 和 iPhone 版已在 App Store 上架，另提供 Mac 直接下载版和 Windows 测试版",
-      "完整流程：导入、设计、自动翻译、本地化和导出",
-      "直接上传到 App Store Connect 和 Google Play，不再在浏览器里拖放文件",
-    ],
     faqs: [
       {
         question: "Screenshot Bro 是免费的吗？",
@@ -837,12 +824,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       browseGuides: "浏览所有指南",
       submitApp: "提交你的 App",
       backToTop: "返回顶部",
-      availabilityNote: "macOS 15+ 和 iOS/iPadOS 18+ 应用 | Swift 和 SwiftUI | App Store 或 Mac 直接下载 | Windows 测试版",
+      availabilityNote: "macOS 15+ 和 iOS/iPadOS 18+ 应用 · Windows 测试版",
     },
     hero: {
-      titleLead: "设计并发布",
-      titleAccent: "App Store 与 Google Play",
-      titleRest: " 截图。",
+      download: "免费下载",
+      noWatermark: "无水印",
+      noAccount: "无需注册",
+      close: "关闭",
+      titleLead: "App Store 与 Google Play",
+      titleAccent: "截图制作工具",
       descriptionLead:
         "导入截图，套用设备边框，本地化文案，自动翻译缺失文本，并",
       descriptionStrong: "直接上传到 App Store Connect 和 Google Play",
@@ -883,13 +873,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
         description: "已有独立应用使用 Screenshot Bro 制作商店截图。",
       },
     },
-    problem: {
-      story:
-        "我做它，是因为每次文案、渐变或语言变化，都要在 Figma 里重新处理 App Store 截图太浪费时间。目标很简单：系统设计一次，重复工作交给应用。",
-    },
     download: {
-      titleLine1: "准备发布",
-      titleLine2: "更好的截图？",
+      title: "准备发布更好的截图？",
       description:
         "在 App Store 下载 Mac、iPad 和 iPhone 版，直接下载 Mac 版，或试用 Windows 测试版。完整流程都在其中：设计、自动翻译、本地化、导出，以及上传到 App Store 和 Google Play。",
     },
@@ -902,11 +887,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     siteDescription:
       "नेटिव Mac, iPad और iPhone ऐप में App Store और Google Play स्क्रीनशॉट डिजाइन करें। डिवाइस फ्रेम, लोकलाइजेशन, और App Store Connect व Google Play पर सीधा अपलोड।",
     primaryCtaLabel: "Screenshot Bro डाउनलोड करें",
-    benefits: [
-      "Mac, iPad और iPhone के लिए App Store पर, Mac के लिए सीधा डाउनलोड, और Windows बीटा",
-      "पूरा workflow: import, design, auto-translate, localize और export",
-      "App Store Connect और Google Play पर सीधा upload, browser में drag-and-drop नहीं",
-    ],
     faqs: [
       {
         question: "क्या Screenshot Bro मुफ़्त है?",
@@ -995,12 +975,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       submitApp: "अपना ऐप भेजें",
       backToTop: "ऊपर जाएं",
       availabilityNote:
-        "macOS 15+ और iOS/iPadOS 18+ ऐप | Swift और SwiftUI | App Store या Mac के लिए सीधा डाउनलोड | Windows बीटा",
+        "macOS 15+ और iOS/iPadOS 18+ ऐप · Windows बीटा",
     },
     hero: {
-      titleLead: "डिजाइन करें और शिप करें",
-      titleAccent: "App Store & Google Play",
-      titleRest: " स्क्रीनशॉट।",
+      download: "मुफ़्त डाउनलोड करें",
+      noWatermark: "बिना वॉटरमार्क",
+      noAccount: "खाते की ज़रूरत नहीं",
+      close: "बंद करें",
+      titleLead: "App Store और Google Play के लिए",
+      titleAccent: "स्क्रीनशॉट मेकर",
       descriptionLead:
         "अपने शॉट्स इंपोर्ट करें, डिवाइस फ्रेम लगाएं, कॉपी लोकलाइज करें, छूटा टेक्स्ट ऑटो-ट्रांसलेट करें और",
       descriptionStrong: "सीधे App Store Connect और Google Play पर अपलोड करें",
@@ -1041,13 +1024,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
         description: "Indie apps जो App Store और Google Play screenshots के लिए Screenshot Bro इस्तेमाल कर रहे हैं।",
       },
     },
-    problem: {
-      story:
-        "मैंने इसे इसलिए बनाया क्योंकि हर copy, gradient या language change पर Figma में App Store screenshots दोबारा बनाना बहुत समय लेता था। लक्ष्य सरल है: system एक बार design करें और repetitive काम app को करने दें।",
-    },
     download: {
-      titleLine1: "बेहतर screenshots",
-      titleLine2: "ship करने के लिए तैयार?",
+      title: "बेहतर screenshots ship करने के लिए तैयार?",
       description:
         "Mac, iPad और iPhone के लिए App Store से डाउनलोड करें, Mac के लिए सीधा डाउनलोड लें, या Windows बीटा आज़माएँ। पूरा workflow मौजूद है: design, auto-translation, localization, export और App Store व Google Play पर upload।",
     },
@@ -1060,11 +1038,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     siteDescription:
       "Créez des captures App Store et Google Play dans une app native pour Mac, iPad et iPhone. Cadres d'appareils, localisation et envoi vers App Store Connect et Google Play.",
     primaryCtaLabel: "Télécharger Screenshot Bro",
-    benefits: [
-      "Pour Mac, iPad et iPhone sur l'App Store, un téléchargement direct pour Mac et une bêta Windows",
-      "Flux complet : import, design, traduction automatique, localisation et export",
-      "Envoi direct vers App Store Connect et Google Play sans glisser-déposer dans le navigateur",
-    ],
     faqs: [
       {
         question: "Screenshot Bro est-il gratuit ?",
@@ -1151,12 +1124,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       submitApp: "Proposer votre app",
       backToTop: "Retour en haut",
       availabilityNote:
-        "App macOS 15+ et iOS/iPadOS 18+ | Swift et SwiftUI | Sur l'App Store ou en téléchargement direct pour Mac | Bêta Windows",
+        "App macOS 15+ et iOS/iPadOS 18+ · Bêta Windows",
     },
     hero: {
-      titleLead: "Créez et publiez vos captures",
-      titleAccent: "App Store & Google Play",
-      titleRest: ".",
+      download: "Télécharger gratuitement",
+      noWatermark: "Sans filigrane",
+      noAccount: "Sans compte",
+      close: "Fermer",
+      titleLead: "Outil de création de captures pour",
+      titleAccent: "l’App Store et Google Play",
       descriptionLead:
         "Importez vos captures, ajoutez des cadres d'appareils, localisez le texte, traduisez automatiquement ce qui manque et",
       descriptionStrong: "envoyez directement vers App Store Connect et Google Play",
@@ -1200,13 +1176,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
           "Des apps indépendantes utilisent déjà Screenshot Bro pour leurs captures App Store et Google Play.",
       },
     },
-    problem: {
-      story:
-        "Je l'ai créé après avoir passé trop de temps dans Figma à refaire des captures App Store à chaque changement de texte, de dégradé ou de langue. L'objectif est simple: concevoir le système une fois, puis laisser l'app gérer le répétitif.",
-    },
     download: {
-      titleLine1: "Prêt à publier",
-      titleLine2: "de meilleures captures?",
+      title: "Prêt à publier de meilleures captures?",
       description:
         "Téléchargez-le sur l'App Store pour Mac, iPad et iPhone, en téléchargement direct pour Mac, ou essayez la bêta Windows. Tout le flux est là : design, traduction automatique, localisation, export et envoi vers l'App Store et Google Play.",
     },
@@ -1220,11 +1191,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     siteDescription:
       "صمّم لقطات App Store و Google Play داخل تطبيق أصلي على Mac و iPad و iPhone. إطارات أجهزة، توطين، ترجمة تلقائية، تصدير جماعي ورفع مباشر إلى App Store Connect و Google Play.",
     primaryCtaLabel: "نزّل Screenshot Bro",
-    benefits: [
-      "لأجهزة Mac وiPad وiPhone على App Store، مع تنزيل مباشر لنظام Mac ونسخة تجريبية لنظام Windows",
-      "سير كامل: استيراد، تصميم، ترجمة تلقائية، توطين وتصدير",
-      "رفع مباشر إلى App Store Connect و Google Play بدون السحب والإفلات في المتصفح",
-    ],
     faqs: [
       {
         question: "هل Screenshot Bro مجاني؟",
@@ -1310,12 +1276,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       submitApp: "أرسل تطبيقك",
       backToTop: "العودة للأعلى",
       availabilityNote:
-        "تطبيق macOS 15+ و iOS/iPadOS 18+ | Swift و SwiftUI | على App Store أو تنزيل مباشر لنظام Mac | نسخة تجريبية لنظام Windows",
+        "تطبيق macOS 15+ و iOS/iPadOS 18+ · نسخة تجريبية لنظام Windows",
     },
     hero: {
-      titleLead: "صمّم وانشر لقطات",
+      download: "تنزيل مجاني",
+      noWatermark: "بلا علامة مائية",
+      noAccount: "لا حاجة إلى حساب",
+      close: "إغلاق",
+      titleLead: "أداة إنشاء لقطات الشاشة لـ",
       titleAccent: "App Store و Google Play",
-      titleRest: ".",
       descriptionLead:
         "استورد لقطاتك، أضف إطارات الأجهزة، وطّن النصوص، ترجم النص المفقود تلقائياً، ثم",
       descriptionStrong: "ارفع مباشرة إلى App Store Connect و Google Play",
@@ -1359,13 +1328,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
           "تطبيقات مستقلة تستخدم Screenshot Bro للقطات App Store و Google Play.",
       },
     },
-    problem: {
-      story:
-        "بنيته بعد وقت طويل ضاع في Figma لإعادة لقطات App Store كلما تغير النص أو التدرج أو اللغة. الهدف بسيط: صمّم النظام مرة واحدة، ودع التطبيق يتولى الأجزاء المتكررة.",
-    },
     download: {
-      titleLine1: "جاهز لإطلاق",
-      titleLine2: "لقطات أفضل؟",
+      title: "جاهز لإطلاق لقطات أفضل؟",
       description:
         "نزّله من App Store لأجهزة Mac و iPad و iPhone، أو حمّله مباشرة لنظام Mac، أو جرّب النسخة التجريبية لنظام Windows. سير العمل الكامل متاح: التصميم، الترجمة التلقائية، التوطين، التصدير والرفع إلى App Store و Google Play.",
     },
@@ -1382,11 +1346,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "Beispiele", href: "#showcases" },
       { label: "FAQ", href: "#faq" },
-    ],
-    benefits: [
-      "Für Mac, iPad und iPhone im App Store, als direkter Download für den Mac und als Windows-Beta",
-      "Vollständiger Workflow: Importieren, Gestalten, Übersetzen, Lokalisieren und Exportieren",
-      "Direkter Upload zu App Store Connect und Google Play ohne lästiges Drag-and-Drop im Browser",
     ],
     faqs: [
       {
@@ -1470,12 +1429,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       submitApp: "App einreichen",
       backToTop: "Zurück nach oben",
       availabilityNote:
-        "macOS 15+ und iOS/iPadOS 18+ App | Swift & SwiftUI | Im App Store oder als direkter Download für den Mac | Windows-Beta",
+        "macOS 15+ und iOS/iPadOS 18+ App · Windows-Beta",
     },
     hero: {
-      titleLead: "Gestalte und veröffentliche Screenshots für",
-      titleAccent: "App Store & Google Play",
-      titleRest: ".",
+      download: "Kostenlos laden",
+      noWatermark: "Ohne Wasserzeichen",
+      noAccount: "Kein Konto nötig",
+      close: "Schließen",
+      titleLead: "Screenshot-Generator für",
+      titleAccent: "App Store und Google Play",
       descriptionLead:
         "Importiere deine Screenshots, passe sie in Geräterahmen ein, lokalisiere den Text, übersetze fehlende Texte automatisch und",
       descriptionStrong: "lade sie direkt zu App Store Connect und Google Play hoch",
@@ -1519,13 +1481,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
           "Indie-Apps, die Screenshot Bro bereits für ihre App Store & Google Play Screenshots nutzen.",
       },
     },
-    problem: {
-      story:
-        "Ich habe die App entwickelt, nachdem ich zu viel Zeit in Figma damit verbracht habe, App-Store-Screenshots bei jeder Änderung von Texten, Verläufen oder Sprachen neu zu erstellen. Das Ziel ist einfach: Gestalte das System einmal und lass die App die lästige Arbeit machen.",
-    },
     download: {
-      titleLine1: "Bereit für",
-      titleLine2: "bessere Screenshots?",
+      title: "Bereit für bessere Screenshots?",
       description:
         "Hol dir die App im App Store für Mac, iPad und iPhone, lade sie direkt für den Mac herunter oder teste die Windows-Beta. Der gesamte Workflow ist dabei: Design, automatische Übersetzung, Lokalisierung, Export und Upload zu App Store und Google Play.",
     },
@@ -1542,11 +1499,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "デモ", href: "#showcases" },
       { label: "よくある質問", href: "#faq" },
-    ],
-    benefits: [
-      "Mac・iPad・iPhone 版を App Store で配信中。Mac 向け直接ダウンロード版と Windows ベータ版もあり",
-      "インポート、デザイン、翻訳、ローカライズ、書き出しまでの完全なワークフロー",
-      "ブラウザへのドラッグ＆ドロップ不要で、App Store ConnectとGoogle Playに直接アップロード",
     ],
     faqs: [
       {
@@ -1629,12 +1581,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       submitApp: "アプリを掲載する",
       backToTop: "トップへ戻る",
       availabilityNote:
-        "macOS 15以降・iOS/iPadOS 18以降のアプリ | Swift & SwiftUI | App Store または Mac 向け直接ダウンロード | Windows ベータ版",
+        "macOS 15以降・iOS/iPadOS 18以降のアプリ · Windows ベータ版",
     },
     hero: {
-      titleLead: "デザインから",
-      titleAccent: "App Store・Google Play",
-      titleRest: " への公開までをスムーズに。",
+      download: "無料ダウンロード",
+      noWatermark: "透かしなし",
+      noAccount: "アカウント不要",
+      close: "閉じる",
+      titleLead: "App Store・Google Play 向け",
+      titleAccent: "スクリーンショット作成ツール",
       descriptionLead:
         "ショットをインポートし、デバイスフレームを重ね、テキストをローカライズ。不足しているテキストは自動翻訳し、",
       descriptionStrong: "App Store ConnectとGoogle Playに直接アップロード",
@@ -1678,13 +1633,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
           "App StoreやGoogle Playのスクリーンショット作成にScreenshot Broを採用している個人開発アプリのご紹介。",
       },
     },
-    problem: {
-      story:
-        "テキストやグラデーション、言語が変わるたびに、FigmaでApp Store用のスクリーンショットを何度も作り直す手間に疲れてこのアプリを作りました。目的はシンプルです。システムを一度デザインすれば、あとはアプリが繰り返しの作業を自動で処理します。",
-    },
     download: {
-      titleLine1: "より魅力的なスクリーンショットを",
-      titleLine2: "配信しませんか？",
+      title: "より魅力的なスクリーンショットを配信しませんか？",
       description:
         "Mac、iPad、iPhone版はApp Storeから、Mac版は直接ダウンロードでも入手でき、Windowsベータ版も試せます。デザイン、自動翻訳、ローカライズ、書き出し、App StoreとGoogle Playへのアップロードまで、フルワークフローがそろっています。",
     },
@@ -1701,11 +1651,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "Exemplos", href: "#showcases" },
       { label: "FAQ", href: "#faq" },
-    ],
-    benefits: [
-      "Para Mac, iPad e iPhone na App Store, além de download direto para Mac e uma versão beta para Windows",
-      "Fluxo completo: importar, projetar, traduzir, localizar e exportar",
-      "Envio direto para o App Store Connect e o Google Play sem arrastar arquivos no navegador",
     ],
     faqs: [
       {
@@ -1789,12 +1734,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       submitApp: "Enviar seu app",
       backToTop: "Voltar ao topo",
       availabilityNote:
-        "App para macOS 15+ e iOS/iPadOS 18+ | Swift & SwiftUI | Na App Store ou download direto para Mac | Beta para Windows",
+        "App para macOS 15+ e iOS/iPadOS 18+ · Beta para Windows",
     },
     hero: {
-      titleLead: "Crie capturas para",
-      titleAccent: "App Store & Google Play",
-      titleRest: " em minutos.",
+      download: "Baixar grátis",
+      noWatermark: "Sem marca d’água",
+      noAccount: "Sem cadastro",
+      close: "Fechar",
+      titleLead: "Criador de capturas de tela para",
+      titleAccent: "App Store e Google Play",
       descriptionLead:
         "Importe suas capturas, coloque-as em molduras de dispositivos, localize os textos, auto-traduza o que faltar e",
       descriptionStrong: "envie direto para o App Store Connect e o Google Play",
@@ -1838,13 +1786,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
           "Apps independentes que já usam o Screenshot Bro para suas capturas de tela na App Store e Google Play.",
       },
     },
-    problem: {
-      story:
-        "Eu o criei depois de passar tempo demais no Figma refazendo capturas de tela para a App Store sempre que mudávamos textos, gradientes ou idiomas. O objetivo é simples: projete o sistema uma vez e deixe o app cuidar da parte repetitiva.",
-    },
     download: {
-      titleLine1: "Pronto para publicar",
-      titleLine2: "capturas de tela melhores?",
+      title: "Pronto para publicar capturas de tela melhores?",
       description:
         "Baixe na App Store para Mac, iPad e iPhone, faça o download direto para Mac ou experimente a versão beta para Windows. O fluxo completo está lá: design, tradução automática, localização, exportação e envio para a App Store e o Google Play.",
     },
@@ -1861,11 +1804,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "Esempi", href: "#showcases" },
       { label: "FAQ", href: "#faq" },
-    ],
-    benefits: [
-      "Per Mac, iPad e iPhone sull'App Store, più un download diretto per Mac e una beta per Windows",
-      "Flusso completo: importa, progetta, traduci, localizza ed esporta",
-      "Caricamento diretto su App Store Connect e Google Play senza trascinare file nel browser",
     ],
     faqs: [
       {
@@ -1949,12 +1887,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       submitApp: "Invia la tua app",
       backToTop: "Torna in alto",
       availabilityNote:
-        "App per macOS 15+ e iOS/iPadOS 18+ | Swift e SwiftUI | Sull'App Store o in download diretto per Mac | Beta per Windows",
+        "App per macOS 15+ e iOS/iPadOS 18+ · Beta per Windows",
     },
     hero: {
-      titleLead: "Crea screenshot per",
-      titleAccent: "App Store & Google Play",
-      titleRest: " in pochi minuti.",
+      download: "Scarica gratis",
+      noWatermark: "Senza filigrana",
+      noAccount: "Nessun account richiesto",
+      close: "Chiudi",
+      titleLead: "Creatore di screenshot per",
+      titleAccent: "App Store e Google Play",
       descriptionLead:
         "Importa i tuoi screenshot, inseriscili in cornici per dispositivi, localizza i testi, traduci automaticamente i testi mancanti e",
       descriptionStrong: "carica tutto direttamente su App Store Connect e Google Play",
@@ -1998,13 +1939,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
           "App indipendenti che già utilizzano Screenshot Bro per i loro screenshot su App Store e Google Play.",
       },
     },
-    problem: {
-      story:
-        "L'ho creato dopo aver passato troppo tempo su Figma a rifare gli screenshot dell'App Store ogni volta che cambiavano testi, sfumature o lingue. L'obiettivo è semplice: progetta il sistema una volta e lascia che l'app gestisca le parti ripetitive.",
-    },
     download: {
-      titleLine1: "Pronto a pubblicare",
-      titleLine2: "screenshot migliori?",
+      title: "Pronto a pubblicare screenshot migliori?",
       description:
         "Scaricalo dall'App Store per Mac, iPad e iPhone, in download diretto per Mac, oppure prova la beta per Windows. C'è tutto il flusso di lavoro: design, traduzione automatica, localizzazione, esportazione e caricamento su App Store e Google Play.",
     },
@@ -2021,11 +1957,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "쇼케이스", href: "#showcases" },
       { label: "FAQ", href: "#faq" },
-    ],
-    benefits: [
-      "Mac, iPad, iPhone용 App Store 버전, Mac용 직접 다운로드 버전, Windows 베타 제공",
-      "가져오기, 디자인, 자동 번역, 현지화, 내보내기까지 완벽한 워크플로우",
-      "브라우저 드래그 앤 드롭 없이 App Store Connect와 Google Play에 직접 업로드",
     ],
     faqs: [
       {
@@ -2108,12 +2039,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       submitApp: "앱 등록 신청",
       backToTop: "맨 위로 이동",
       availabilityNote:
-        "macOS 15+ 및 iOS/iPadOS 18+ 앱 | Swift 및 SwiftUI | App Store 또는 Mac용 직접 다운로드 | Windows 베타",
+        "macOS 15+ 및 iOS/iPadOS 18+ 앱 · Windows 베타",
     },
     hero: {
-      titleLead: "스크린샷 디자인부터",
-      titleAccent: "App Store·Google Play",
-      titleRest: " 등록까지 간편하게.",
+      download: "무료 다운로드",
+      noWatermark: "워터마크 없음",
+      noAccount: "계정 불필요",
+      close: "닫기",
+      titleLead: "App Store 및 Google Play용",
+      titleAccent: "스크린샷 제작 도구",
       descriptionLead:
         "스크린샷을 가져오고, 디바이스 프레임을 씌우고, 문구를 현지화하며, 누락된 텍스트는 자동으로 번역하여",
       descriptionStrong: "App Store Connect와 Google Play에 바로 업로드하세요",
@@ -2157,13 +2091,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
           "App Store와 Google Play 스크린샷 제작에 이미 Screenshot Bro를 사용하고 있는 인디 앱들을 소개합니다.",
       },
     },
-    problem: {
-      story:
-        "텍스트나 그라데이션, 언어가 바뀔 때마다 Figma에서 매번 App Store 스크린샷을 새로 디자인하는 데 너무 많은 시간을 낭비한 끝에 이 앱을 개발하게 되었습니다. 목표는 간단합니다. 템플릿 시스템을 한 번 구축해두면 반복적인 작업은 앱이 알아서 처리하는 것입니다.",
-    },
     download: {
-      titleLine1: "더 매력적인 스크린샷을",
-      titleLine2: "배포할 준비가 되셨나요?",
+      title: "더 매력적인 스크린샷을 배포할 준비가 되셨나요?",
       description:
         "Mac, iPad, iPhone용은 App Store에서 받고, Mac용은 직접 다운로드할 수 있으며, Windows 베타도 사용해 볼 수 있습니다. 디자인, 자동 번역, 현지화, 내보내기, App Store와 Google Play 업로드까지 모든 워크플로우를 지금 경험해보세요.",
     },
@@ -2180,11 +2109,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "Показ", href: "#showcases" },
       { label: "FAQ", href: "#faq" },
-    ],
-    benefits: [
-      "Для Mac, iPad і iPhone в App Store, пряме завантаження для Mac і бета-версія для Windows",
-      "Повний робочий процес: імпорт, дизайн, автопереклад, локалізація та експорт",
-      "Пряме завантаження в App Store Connect і Google Play без ручного перетягування у браузері",
     ],
     faqs: [
       {
@@ -2268,12 +2192,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       submitApp: "Запропонувати додаток",
       backToTop: "Вгору",
       availabilityNote:
-        "Додаток для macOS 15+ та iOS/iPadOS 18+ | Swift і SwiftUI | В App Store або пряме завантаження для Mac | Бета для Windows",
+        "Додаток для macOS 15+ та iOS/iPadOS 18+ · Бета для Windows",
     },
     hero: {
-      titleLead: "Створюйте скриншоти для",
-      titleAccent: "App Store & Google Play",
-      titleRest: " за лічені хвилини.",
+      download: "Завантажити безкоштовно",
+      noWatermark: "Без водяних знаків",
+      noAccount: "Без реєстрації",
+      close: "Закрити",
+      titleLead: "Конструктор скриншотів для",
+      titleAccent: "App Store і Google Play",
       descriptionLead:
         "Імпортуйте кадри, обрамляйте їх у рамки пристроїв, локалізуйте текст, автоматично перекладайте відсутні фрагменти та",
       descriptionStrong: "завантажуйте напряму в App Store Connect і Google Play",
@@ -2317,13 +2244,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
           "Інді-додатки, які вже використовують Screenshot Bro для скриншотів у App Store та Google Play.",
       },
     },
-    problem: {
-      story:
-        "Я створив його після того, як провів занадто багато часу у Figma, переробляючи скриншоти для App Store щоразу, коли змінювався текст, градієнти чи мови. Мета проста: налаштуйте систему один раз, а рутину довірте додатку.",
-    },
     download: {
-      titleLine1: "Готові публікувати",
-      titleLine2: "кращі скриншоти?",
+      title: "Готові публікувати кращі скриншоти?",
       description:
         "Завантажте з App Store для Mac, iPad та iPhone, напряму для Mac або спробуйте бета-версію для Windows. Повний робочий процес уже тут: дизайн, автопереклад, локалізація, експорт і завантаження в App Store та Google Play.",
     },
@@ -2340,11 +2262,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "Przykłady", href: "#showcases" },
       { label: "FAQ", href: "#faq" },
-    ],
-    benefits: [
-      "Na Maca, iPada i iPhone'a w App Store, do pobrania bezpośrednio na Maca oraz w wersji beta na Windows",
-      "Pełny przepływ pracy: import, projektowanie, automatyczne tłumaczenie, lokalizacja i eksport",
-      "Bezpośrednie przesyłanie do App Store Connect i Google Play bez ręcznego przeciągania plików w przeglądarce",
     ],
     faqs: [
       {
@@ -2428,12 +2345,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       submitApp: "Zgłoś aplikację",
       backToTop: "W górę",
       availabilityNote:
-        "Aplikacja na macOS 15+ i iOS/iPadOS 18+ | Swift i SwiftUI | W App Store lub do pobrania bezpośrednio na Maca | Wersja beta na Windows",
+        "Aplikacja na macOS 15+ i iOS/iPadOS 18+ · Wersja beta na Windows",
     },
     hero: {
-      titleLead: "Twórz zrzuty ekranu do",
-      titleAccent: "App Store & Google Play",
-      titleRest: " w kilka minut.",
+      download: "Pobierz za darmo",
+      noWatermark: "Bez znaku wodnego",
+      noAccount: "Bez konta",
+      close: "Zamknij",
+      titleLead: "Kreator zrzutów ekranu do",
+      titleAccent: "App Store i Google Play",
       descriptionLead:
         "Importuj zrzuty, oprawiaj je w ramki urządzeń, lokalizuj tekst, automatycznie tłumacz brakujące fragmenty i",
       descriptionStrong: "przesyłaj bezpośrednio do App Store Connect i Google Play",
@@ -2477,13 +2397,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
           "Aplikacje niezależnych twórców, które już używają Screenshot Bro do zrzutów w App Store i Google Play.",
       },
     },
-    problem: {
-      story:
-        "Stworzyłem go po spędzeniu zbyt wielu godzin w Figmie na poprawianiu zrzutów ekranu dla App Store za każdym razem, gdy zmieniał się tekst, gradienty lub języki. Cel jest prosty: zaprojektuj system raz, a powtarzalne czynności zostaw aplikacji.",
-    },
     download: {
-      titleLine1: "Gotowy na publikację",
-      titleLine2: "lepszych zrzutów ekranu?",
+      title: "Gotowy na publikację lepszych zrzutów ekranu?",
       description:
         "Pobierz z App Store na Maca, iPada i iPhone'a, pobierz bezpośrednio na Maca lub wypróbuj wersję beta na Windows. Masz cały przepływ pracy: projektowanie, automatyczne tłumaczenie, lokalizację, eksport i przesyłanie do App Store i Google Play.",
     },
@@ -2500,11 +2415,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "Örnekler", href: "#showcases" },
       { label: "SSS", href: "#faq" },
-    ],
-    benefits: [
-      "Mac, iPad ve iPhone için App Store'da, Mac için doğrudan indirme ve Windows beta sürümü",
-      "Tam iş akışı: içe aktarma, tasarım, otomatik çeviri, yerelleştirme ve dışa aktarma",
-      "Tarayıcıda sürükleyip bırakmadan doğrudan App Store Connect ve Google Play'e yükleme",
     ],
     faqs: [
       {
@@ -2587,12 +2497,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       browseGuides: "Tüm rehberlere göz atın",
       submitApp: "Uygulamanızı gönderin",
       backToTop: "Yukarı çık",
-      availabilityNote: "macOS 15+ ve iOS/iPadOS 18+ uygulaması | Swift ve SwiftUI | App Store'da veya Mac için doğrudan indirme | Windows beta",
+      availabilityNote: "macOS 15+ ve iOS/iPadOS 18+ uygulaması · Windows beta",
     },
     hero: {
-      titleLead: "Dakikalar İçinde",
-      titleAccent: "App Store & Google Play",
-      titleRest: " Ekran Görüntüleri Oluşturun",
+      download: "Ücretsiz indir",
+      noWatermark: "Filigran yok",
+      noAccount: "Hesap gerekmez",
+      close: "Kapat",
+      titleLead: "App Store ve Google Play için",
+      titleAccent: "ekran görüntüsü oluşturucu",
       descriptionLead: "Bir kez tasarlayın. 81 dile yerelleştirin, her cihaz boyutunu oluşturun ve",
       descriptionStrong: "doğrudan App Store Connect ve Google Play'e yükleyin",
       descriptionTail: " — hepsi tek bir yerel Mac, iPad ve iPhone uygulamasında.",
@@ -2605,12 +2518,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       faq: { eyebrow: "SSS", title: "Denemeden önce en çok sorulan sorular.", description: "Uyumluluk ve temel iş akışı hakkındaki yanıtlar." },
       appShowcase: { eyebrow: "Screenshot Bro ile Yayınlandı", title: "Harika bir topluluktassınız.", description: "Ekran görüntüleri için Screenshot Bro'yu kullanan bağımsız uygulamalar." },
     },
-    problem: {
-      story: "Metin veya diller her değiştiğinde Figma'da App Store ekran görüntülerini baştan yapmaktan yorulduğum için geliştirdim. Amaç basit: sistemi bir kez kurun, gerisini uygulamaya bırakın.",
-    },
     download: {
-      titleLine1: "Daha iyi ekran görüntüleri",
-      titleLine2: "yayınlamaya hazır mısınız?",
+      title: "Daha iyi ekran görüntüleri yayınlamaya hazır mısınız?",
       description: "Mac, iPad ve iPhone için App Store'dan edinin, Mac için doğrudan indirin ya da Windows beta sürümünü deneyin. Tam iş akışı hazır: tasarım, otomatik çeviri, yerelleştirme, dışa aktarma ve App Store ile Google Play'e yükleme.",
     },
     footer: {
@@ -2625,11 +2534,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "Voorbeelden", href: "#showcases" },
       { label: "FAQ", href: "#faq" },
-    ],
-    benefits: [
-      "Voor Mac, iPad en iPhone in de App Store, een directe download voor Mac en een Windows-bèta",
-      "Volledige workflow: importeren, ontwerpen, automatisch vertalen, lokaliseren en exporteren",
-      "Direct uploaden naar App Store Connect en Google Play zonder bestanden in de browser te slepen",
     ],
     faqs: [
       {
@@ -2712,12 +2616,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       browseGuides: "Bekijk alle gidsen",
       submitApp: "App aanmelden",
       backToTop: "Naar boven",
-      availabilityNote: "macOS 15+ en iOS/iPadOS 18+ app | Swift & SwiftUI | In de App Store of als directe download voor Mac | Windows-bèta",
+      availabilityNote: "macOS 15+ en iOS/iPadOS 18+ app · Windows-bèta",
     },
     hero: {
-      titleLead: "Maak en lokaliseer",
-      titleAccent: "App Store & Google Play",
-      titleRest: " screenshots in minuten",
+      download: "Gratis downloaden",
+      noWatermark: "Geen watermerk",
+      noAccount: "Geen account nodig",
+      close: "Sluiten",
+      titleLead: "Screenshotmaker voor",
+      titleAccent: "App Store en Google Play",
       descriptionLead: "Ontwerp één keer. Lokaliseer naar 81 talen, genereer elk apparaatformaat en",
       descriptionStrong: "upload direct naar App Store Connect en Google Play",
       descriptionTail: " zonder screenshots handmatig opnieuw te maken. Alles in één native app.",
@@ -2730,12 +2637,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       faq: { eyebrow: "FAQ", title: "Veelgestelde vragen voor het proberen.", description: "Antwoorden op de belangrijkste vragen." },
       appShowcase: { eyebrow: "Gemaakt met Screenshot Bro", title: "In goed gezelschap.", description: "Indie-apps die Screenshot Bro al gebruiken." },
     },
-    problem: {
-      story: "Gebouwd nadat ik te veel tijd in Figma doorbracht om screenshots opnieuw te maken bij elke tekstwijziging. Ontwerp het systeem één keer en laat de app de rest doen.",
-    },
     download: {
-      titleLine1: "Klaar om betere",
-      titleLine2: "screenshots te publiceren?",
+      title: "Klaar om betere screenshots te publiceren?",
       description: "Haal hem uit de App Store voor Mac, iPad en iPhone, download hem direct voor Mac of probeer de Windows-bèta. De complete workflow zit erin: ontwerpen, automatisch vertalen, lokaliseren, exporteren en uploaden naar de App Store en Google Play.",
     },
     footer: {
@@ -2750,11 +2653,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "Contoh", href: "#showcases" },
       { label: "FAQ", href: "#faq" },
-    ],
-    benefits: [
-      "Untuk Mac, iPad, dan iPhone di App Store, unduhan langsung untuk Mac, dan versi beta Windows",
-      "Alur kerja lengkap: impor, desain, terjemahan otomatis, lokalisasi, dan ekspor",
-      "Unggah langsung ke App Store Connect dan Google Play tanpa menyeret file di browser",
     ],
     faqs: [
       {
@@ -2837,12 +2735,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       browseGuides: "Jelajahi panduan",
       submitApp: "Kirim aplikasi",
       backToTop: "Kembali ke atas",
-      availabilityNote: "Aplikasi macOS 15+ dan iOS/iPadOS 18+ | Swift & SwiftUI | Di App Store atau unduh langsung untuk Mac | Beta Windows",
+      availabilityNote: "Aplikasi macOS 15+ dan iOS/iPadOS 18+ · Beta Windows",
     },
     hero: {
-      titleLead: "Buat & Lokalisasikan Tangkapan Layar",
-      titleAccent: "App Store & Google Play",
-      titleRest: " dalam Hitungan Menit",
+      download: "Unduh gratis",
+      noWatermark: "Tanpa tanda air",
+      noAccount: "Tanpa akun",
+      close: "Tutup",
+      titleLead: "Pembuat tangkapan layar untuk",
+      titleAccent: "App Store dan Google Play",
       descriptionLead: "Desain sekali. Lokalisasikan ke 81 bahasa, hasilkan setiap ukuran perangkat, dan",
       descriptionStrong: "unggah langsung ke App Store Connect dan Google Play",
       descriptionTail: " tanpa mendesain ulang secara manual. Semua dalam satu aplikasi native.",
@@ -2855,12 +2756,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       faq: { eyebrow: "FAQ", title: "Pertanyaan yang paling sering diajukan.", description: "Jawaban atas pertanyaan kompatibilitas dan ekspor." },
       appShowcase: { eyebrow: "Dibuat dengan Screenshot Bro", title: "Bersama aplikasi hebat lainnya.", description: "Aplikasi indie yang sudah menggunakan Screenshot Bro." },
     },
-    problem: {
-      story: "Saya membuatnya setelah terlalu banyak menghabiskan waktu di Figma mendesain ulang tangkapan layar setiap kali teks atau bahasa berubah. Desain sistemnya sekali, biarkan aplikasi menangani sisanya.",
-    },
     download: {
-      titleLine1: "Siap merilis tangkapan layar",
-      titleLine2: "yang lebih baik?",
+      title: "Siap merilis tangkapan layar yang lebih baik?",
       description: "Dapatkan di App Store untuk Mac, iPad, dan iPhone, unduh langsung untuk Mac, atau coba versi beta Windows. Alur kerja lengkap tersedia: desain, terjemahan otomatis, lokalisasi, ekspor, dan unggah ke App Store serta Google Play.",
     },
     footer: {
@@ -2875,11 +2772,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "Trình diễn", href: "#showcases" },
       { label: "FAQ", href: "#faq" },
-    ],
-    benefits: [
-      "Cho Mac, iPad và iPhone trên App Store, bản tải trực tiếp cho Mac và bản beta cho Windows",
-      "Quy trình hoàn chỉnh: nhập, thiết kế, tự động dịch, bản địa hóa và xuất file",
-      "Tải trực tiếp lên App Store Connect và Google Play không cần kéo thả trong trình duyệt",
     ],
     faqs: [
       {
@@ -2962,12 +2854,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       browseGuides: "Xem tất cả hướng dẫn",
       submitApp: "Gửi ứng dụng",
       backToTop: "Lên đầu trang",
-      availabilityNote: "Ứng dụng macOS 15+ và iOS/iPadOS 18+ | Swift & SwiftUI | Trên App Store hoặc tải trực tiếp cho Mac | Bản beta cho Windows",
+      availabilityNote: "Ứng dụng macOS 15+ và iOS/iPadOS 18+ · Bản beta cho Windows",
     },
     hero: {
-      titleLead: "Tạo & Bản địa hóa ảnh chụp màn hình",
-      titleAccent: "App Store & Google Play",
-      titleRest: " trong tích tắc",
+      download: "Tải miễn phí",
+      noWatermark: "Không có hình mờ",
+      noAccount: "Không cần tài khoản",
+      close: "Đóng",
+      titleLead: "Công cụ tạo ảnh chụp màn hình cho",
+      titleAccent: "App Store và Google Play",
       descriptionLead: "Thiết kế một lần. Bản địa hóa sang 81 ngôn ngữ, tạo mọi kích thước thiết bị và",
       descriptionStrong: "tải trực tiếp lên App Store Connect và Google Play",
       descriptionTail: " mà không cần làm lại từng ảnh thủ công. Tất cả trong một ứng dụng native.",
@@ -2980,12 +2875,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       faq: { eyebrow: "FAQ", title: "Các câu hỏi thường gặp trước khi dùng thử.", description: "Giải đáp về tính tương thích và quy trình xuất file." },
       appShowcase: { eyebrow: "Tạo bằng Screenshot Bro", title: "Đồng hành cùng các ứng dụng tuyệt vời.", description: "Các ứng dụng indie đã tin dùng Screenshot Bro." },
     },
-    problem: {
-      story: "Tôi tạo ra công cụ này sau khi mất quá nhiều thời gian trong Figma để làm lại ảnh chụp mỗi khi thay đổi văn bản hay màu sắc. Thiết kế hệ thống một lần và để ứng dụng lo phần còn lại.",
-    },
     download: {
-      titleLine1: "Sẵn sàng phát hành",
-      titleLine2: "ảnh chụp màn hình đẹp hơn?",
+      title: "Sẵn sàng phát hành ảnh chụp màn hình đẹp hơn?",
       description: "Tải trên App Store cho Mac, iPad và iPhone, tải trực tiếp cho Mac hoặc dùng thử bản beta cho Windows. Quy trình đầy đủ đã có sẵn: thiết kế, tự động dịch, bản địa hóa, xuất file và tải lên App Store cùng Google Play.",
     },
     footer: {
@@ -3000,11 +2891,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "ตัวอย่าง", href: "#showcases" },
       { label: "FAQ", href: "#faq" },
-    ],
-    benefits: [
-      "สำหรับ Mac, iPad และ iPhone บน App Store พร้อมเวอร์ชันดาวน์โหลดโดยตรงสำหรับ Mac และเวอร์ชันเบต้าสำหรับ Windows",
-      "ครบทุกขั้นตอน: นำเข้า ออกแบบ แปลภาษาอัตโนมัติ และส่งออก",
-      "อัปโหลดไปยัง App Store Connect และ Google Play ได้โดยตรงโดยไม่ต้องลากไฟล์ในเบราว์เซอร์",
     ],
     faqs: [
       {
@@ -3087,12 +2973,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       browseGuides: "ดูคู่มือทั้งหมด",
       submitApp: "ส่งแอปของคุณ",
       backToTop: "กลับขึ้นด้านบน",
-      availabilityNote: "แอป macOS 15+ และ iOS/iPadOS 18+ | Swift & SwiftUI | บน App Store หรือดาวน์โหลดโดยตรงสำหรับ Mac | Windows เวอร์ชันเบต้า",
+      availabilityNote: "แอป macOS 15+ และ iOS/iPadOS 18+ · Windows เวอร์ชันเบต้า",
     },
     hero: {
-      titleLead: "สร้างและแปลภาษาสกรีนช็อต",
-      titleAccent: "App Store & Google Play",
-      titleRest: " ได้ในไม่กี่นาที",
+      download: "ดาวน์โหลดฟรี",
+      noWatermark: "ไม่มีลายน้ำ",
+      noAccount: "ไม่ต้องมีบัญชี",
+      close: "ปิด",
+      titleLead: "โปรแกรมสร้างสกรีนช็อตสำหรับ",
+      titleAccent: "App Store และ Google Play",
       descriptionLead: "ออกแบบครั้งเดียว แปลได้ 81 ภาษา สร้างได้ทุกขนาดอุปกรณ์ และ",
       descriptionStrong: "อัปโหลดไปยัง App Store Connect และ Google Play โดยตรง",
       descriptionTail: " โดยไม่ต้องทำใหม่ทีละภาพ ทั้งหมดในแอปเนทีฟเดียว",
@@ -3105,12 +2994,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       faq: { eyebrow: "FAQ", title: "คำถามที่พบบ่อยก่อนลองใช้", description: "คำตอบเกี่ยวกับความเข้ากันได้และการส่งออกไฟล์" },
       appShowcase: { eyebrow: "สร้างด้วย Screenshot Bro", title: "ร่วมเป็นส่วนหนึ่งกับแอปชั้นนำ", description: "แอปอินดี้ที่ใช้ Screenshot Bro ในการทำสกรีนช็อต" },
     },
-    problem: {
-      story: "ผมสร้างแอปนี้หลังจากเสียเวลาใน Figma ไปมากกับการแก้สกรีนช็อตทุกครั้งที่เปลี่ยนข้อความหรือภาษา ออกแบบระบบครั้งเดียวแล้วปล่อยให้แอปจัดการส่วนที่ซ้ำซ้อน",
-    },
     download: {
-      titleLine1: "พร้อมปล่อยสกรีนช็อต",
-      titleLine2: "ที่ดูดียิ่งขึ้นหรือยัง?",
+      title: "พร้อมปล่อยสกรีนช็อตที่ดูดียิ่งขึ้นหรือยัง?",
       description: "ดาวน์โหลดจาก App Store สำหรับ Mac, iPad และ iPhone ดาวน์โหลดโดยตรงสำหรับ Mac หรือลองเวอร์ชันเบต้าสำหรับ Windows ครบทุกขั้นตอน ทั้งออกแบบ แปลภาษาอัตโนมัติ ส่งออก และอัปโหลดไปยัง App Store และ Google Play",
     },
     footer: {
@@ -3125,11 +3010,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "Exempel", href: "#showcases" },
       { label: "FAQ", href: "#faq" },
-    ],
-    benefits: [
-      "För Mac, iPad och iPhone i App Store, direkt nedladdning för Mac och en Windows-beta",
-      "Komplett arbetsflöde: import, design, automatisk översättning, lokalisering och export",
-      "Direkt uppladdning till App Store Connect och Google Play utan att dra filer i webbläsaren",
     ],
     faqs: [
       {
@@ -3212,12 +3092,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       browseGuides: "Bläddra bland guider",
       submitApp: "Skicka in app",
       backToTop: "Till toppen",
-      availabilityNote: "macOS 15+ och iOS/iPadOS 18+ app | Swift & SwiftUI | I App Store eller som direkt nedladdning för Mac | Windows-beta",
+      availabilityNote: "macOS 15+ och iOS/iPadOS 18+ app · Windows-beta",
     },
     hero: {
-      titleLead: "Skapa och lokalisera",
-      titleAccent: "App Store & Google Play",
-      titleRest: "-skärmdumpar på några minuter",
+      download: "Hämta gratis",
+      noWatermark: "Ingen vattenstämpel",
+      noAccount: "Inget konto krävs",
+      close: "Stäng",
+      titleLead: "Verktyg för att skapa skärmdumpar till",
+      titleAccent: "App Store och Google Play",
       descriptionLead: "Designa en gång. Lokalisera till 81 språk, generera alla enhetsstorlekar och",
       descriptionStrong: "ladda upp direkt till App Store Connect och Google Play",
       descriptionTail: " utan att bygga om skärmdumpar för hand. Allt i en nativ app.",
@@ -3230,12 +3113,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       faq: { eyebrow: "FAQ", title: "Vanliga frågor innan du testar.", description: "Svar om kompatibilitet och export." },
       appShowcase: { eyebrow: "Skapad med Screenshot Bro", title: "I gott sällskap.", description: "Indieappar som redan använder Screenshot Bro." },
     },
-    problem: {
-      story: "Jag byggde appen efter att ha lagt för mycket tid i Figma på att göra om skärmdumpar varje gång text eller färger ändrades. Bygg systemet en gång och låt appen göra resten.",
-    },
     download: {
-      titleLine1: "Redo att publicera",
-      titleLine2: "bättre skärmdumpar?",
+      title: "Redo att publicera bättre skärmdumpar?",
       description: "Hämta den i App Store för Mac, iPad och iPhone, ladda ner den direkt till Mac eller testa Windows-betan. Hela arbetsflödet finns där: design, automatisk översättning, lokalisering, export och uppladdning till App Store och Google Play.",
     },
     footer: {
@@ -3249,11 +3128,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "Eksempler", href: "#showcases" },
       { label: "FAQ", href: "#faq" },
-    ],
-    benefits: [
-      "Til Mac, iPad og iPhone i App Store, direkte download til Mac og en Windows-beta",
-      "Hele arbejdsgangen: importér, design, oversæt automatisk, lokaliser, eksportér",
-      "Upload direkte til App Store Connect og Google Play — slut med træk-og-slip i en browserfane",
     ],
     faqs: [
       {
@@ -3326,12 +3200,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       browseGuides: "Gennemse guides",
       submitApp: "Indsend app",
       backToTop: "Til toppen",
-      availabilityNote: "macOS 15+ og iOS/iPadOS 18+ app | Swift & SwiftUI | I App Store eller som direkte download til Mac | Windows-beta",
+      availabilityNote: "macOS 15+ og iOS/iPadOS 18+ app · Windows-beta",
     },
     hero: {
-      titleLead: "Opret & lokaliser skærmbilleder til",
-      titleAccent: "App Store & Google Play",
-      titleRest: " på få minutter",
+      download: "Hent gratis",
+      noWatermark: "Intet vandmærke",
+      noAccount: "Kræver ingen konto",
+      close: "Luk",
+      titleLead: "Værktøj til skærmbilleder til",
+      titleAccent: "App Store og Google Play",
       descriptionLead: "Design én gang. Lokaliser til 81 sprog, generer alle enhedsstørrelser og",
       descriptionStrong: "upload direkte til App Store Connect og Google Play",
       descriptionTail: " uden at genopbygge skærmbilleder manuelt. Alt i en nativ app.",
@@ -3344,12 +3221,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       faq: { eyebrow: "FAQ", title: "Ofte stillede spørgsmål før du prøver.", description: "Svar om kompatibilitet og eksport." }      ,
       appShowcase: { eyebrow: "Lavet med Screenshot Bro", title: "I godt selskab.", description: "Indie-apps, der allerede bruger Screenshot Bro." },
     },
-    problem: {
-      story: "Jeg byggede appen efter at have brugt for meget tid i Figma på at lave skærmbilleder om, hver gang tekst eller farver ændrede sig. Byg systemet én gang og lad appen klare resten.",
-    },
     download: {
-      titleLine1: "Klar til at udgive",
-      titleLine2: "bedre skærmbilleder?",
+      title: "Klar til at udgive bedre skærmbilleder?",
       description: "Hent den i App Store til Mac, iPad og iPhone, download den til Mac, eller prøv Windows-betaen. Hele arbejdsgangen er med: design, automatisk oversættelse, lokalisering, eksport og upload til App Store og Google Play.",
     },
     footer: {
@@ -3363,11 +3236,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "Esimerkit", href: "#showcases" },
       { label: "UKK", href: "#faq" },
-    ],
-    benefits: [
-      "Macille, iPadille ja iPhonelle App Storessa, suorana latauksena Macille sekä Windows-beetana",
-      "Koko työnkulku: tuonti, suunnittelu, automaattinen käännös, lokalisointi, vienti",
-      "Lataa suoraan App Store Connectiin ja Google Playhin — ei enää vetämistä ja pudottamista selainvälilehdessä",
     ],
     faqs: [
       {
@@ -3440,12 +3308,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       browseGuides: "Selaa oppaita",
       submitApp: "Lähetä sovellus",
       backToTop: "Takaisin alkuun",
-      availabilityNote: "macOS 15+ ja iOS/iPadOS 18+ sovellus | Swift & SwiftUI | App Storessa tai suorana latauksena Macille | Windows-beeta",
+      availabilityNote: "macOS 15+ ja iOS/iPadOS 18+ sovellus · Windows-beeta",
     },
     hero: {
-      titleLead: "Luo & lokalisoi",
-      titleAccent: "App Store & Google Play",
-      titleRest: " -kuvakaappaukset minuuteissa",
+      download: "Lataa ilmaiseksi",
+      noWatermark: "Ei vesileimaa",
+      noAccount: "Ei vaadi tiliä",
+      close: "Sulje",
+      titleLead: "Työkalu kuvakaappausten luomiseen",
+      titleAccent: "App Storeen ja Google Playhin",
       descriptionLead: "Suunnittele kerran. Lokalisoi 81 kielelle, luo kaikki laitekoot ja",
       descriptionStrong: "lataa suoraan App Store Connectiin ja Google Playhin",
       descriptionTail: " rakentamatta kuvakaappauksia uudelleen käsin. Kaikki yhdessä natiivisovelluksessa.",
@@ -3458,12 +3329,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       faq: { eyebrow: "UKK", title: "Usein kysytyt kysymykset ennen kokeilua.", description: "Vastauksia yhteensopivuudesta ja viennistä." },
       appShowcase: { eyebrow: "Luotu Screenshot Brolla", title: "Hyvässä seurassa.", description: "Indie-sovellukset, jotka käyttävät jo Screenshot Brota." },
     },
-    problem: {
-      story: "Rakensin sovelluksen käytettyäni liikaa aikaa Figmassa kuvakaappausten tekemiseen alusta aina, kun teksti tai värit muuttuivat. Rakenna järjestelmä kerran ja anna sovelluksen hoitaa loput.",
-    },
     download: {
-      titleLine1: "Valmiina julkaisemaan",
-      titleLine2: "parempia kuvakaappauksia?",
+      title: "Valmiina julkaisemaan parempia kuvakaappauksia?",
       description: "Hanki se App Storesta Macille, iPadille ja iPhonelle, lataa se suoraan Macille tai kokeile Windows-beetaa. Koko työnkulku on mukana: suunnittelu, automaattinen käännös, lokalisointi, vienti ja lataus App Storeen ja Google Playhin.",
     },
     footer: {
@@ -3477,11 +3344,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "Eksempler", href: "#showcases" },
       { label: "FAQ", href: "#faq" },
-    ],
-    benefits: [
-      "For Mac, iPad og iPhone i App Store, direkte nedlasting for Mac og en Windows-beta",
-      "Hele arbeidsflyten: importer, design, oversett automatisk, lokaliser, eksporter",
-      "Last opp direkte til App Store Connect og Google Play — slutt på dra-og-slipp i en nettleserfane",
     ],
     faqs: [
       {
@@ -3554,12 +3416,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       browseGuides: "Bla gjennom guider",
       submitApp: "Send inn app",
       backToTop: "Til toppen",
-      availabilityNote: "macOS 15+ og iOS/iPadOS 18+ app | Swift & SwiftUI | I App Store eller som direkte nedlasting for Mac | Windows-beta",
+      availabilityNote: "macOS 15+ og iOS/iPadOS 18+ app · Windows-beta",
     },
     hero: {
-      titleLead: "Opprett & lokaliser skjermbilder for",
-      titleAccent: "App Store & Google Play",
-      titleRest: " på minutter",
+      download: "Last ned gratis",
+      noWatermark: "Uten vannmerke",
+      noAccount: "Ingen konto kreves",
+      close: "Lukk",
+      titleLead: "Verktøy for skjermbilder til",
+      titleAccent: "App Store og Google Play",
       descriptionLead: "Design én gang. Lokaliser til 81 språk, generer alle enhetsstørrelser og",
       descriptionStrong: "last opp direkte til App Store Connect og Google Play",
       descriptionTail: " uten å bygge om skjermbilder manuelt. Alt i en nativ app.",
@@ -3572,12 +3437,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       faq: { eyebrow: "FAQ", title: "Ofte stilte spørsmål før du prøver.", description: "Svar om kompatibilitet og eksport." },
       appShowcase: { eyebrow: "Laget med Screenshot Bro", title: "I godt selskap.", description: "Indie-apper som allerede bruker Screenshot Bro." },
     },
-    problem: {
-      story: "Jeg bygde appen etter å ha brukt for mye tid i Figma på å gjøre om skjermbilder hver gang tekst eller farger ble endret. Bygg systemet én gang og la appen gjøre resten.",
-    },
     download: {
-      titleLine1: "Klar til å publisere",
-      titleLine2: "bedre skjermbilder?",
+      title: "Klar til å publisere bedre skjermbilder?",
       description: "Hent den i App Store for Mac, iPad og iPhone, last den ned for Mac, eller prøv Windows-betaen. Hele arbeidsflyten er med: design, automatisk oversettelse, lokalisering, eksport og opplasting til App Store og Google Play.",
     },
     footer: {
@@ -3591,11 +3452,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "Příklady", href: "#showcases" },
       { label: "FAQ", href: "#faq" },
-    ],
-    benefits: [
-      "Pro Mac, iPad a iPhone v App Store, přímé stažení pro Mac a beta pro Windows",
-      "Celý pracovní postup: import, návrh, automatický překlad, lokalizace, export",
-      "Nahrávání přímo do App Store Connect a Google Play — konec přetahování v záložce prohlížeče",
     ],
     faqs: [
       {
@@ -3668,12 +3524,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       browseGuides: "Procházet průvodce",
       submitApp: "Odeslat aplikaci",
       backToTop: "Zpět nahoru",
-      availabilityNote: "Aplikace pro macOS 15+ a iOS/iPadOS 18+ | Swift & SwiftUI | V App Store nebo jako přímé stažení pro Mac | Beta pro Windows",
+      availabilityNote: "Aplikace pro macOS 15+ a iOS/iPadOS 18+ · Beta pro Windows",
     },
     hero: {
-      titleLead: "Vytvářejte & lokalizujte snímky pro",
-      titleAccent: "App Store & Google Play",
-      titleRest: " během několika minut",
+      download: "Stáhnout zdarma",
+      noWatermark: "Bez vodoznaku",
+      noAccount: "Bez účtu",
+      close: "Zavřít",
+      titleLead: "Nástroj na tvorbu snímků obrazovky pro",
+      titleAccent: "App Store a Google Play",
       descriptionLead: "Navrhněte jednou. Lokalizujte do 81 jazyků, generujte všechny velikosti zařízení a",
       descriptionStrong: "nahrávejte přímo do App Store Connect a Google Play",
       descriptionTail: " bez nutnosti ručně předělávat snímky. Vše v nativní aplikaci.",
@@ -3686,12 +3545,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       faq: { eyebrow: "FAQ", title: "Často kladené otázky před vyzkoušením.", description: "Odpovědi ohledně kompatibility a exportu." },
       appShowcase: { eyebrow: "Vytvořeno v Screenshot Bro", title: "V dobré společnosti.", description: "Indie aplikace, které již používají Screenshot Bro." },
     },
-    problem: {
-      story: "Aplikaci jsem vytvořil poté, co jsem strávil příliš mnoho času ve Figmě předěláváním snímků při každé změně textu nebo barev. Nastavte systém jednou a nechte aplikaci udělat zbytek.",
-    },
     download: {
-      titleLine1: "Připraveni publikovat",
-      titleLine2: "lepší snímky obrazovky?",
+      title: "Připraveni publikovat lepší snímky obrazovky?",
       description: "Získejte aplikaci v App Store pro Mac, iPad a iPhone, stáhněte si ji přímo pro Mac, nebo vyzkoušejte betu pro Windows. Celý pracovní postup je k dispozici: návrh, automatický překlad, lokalizace, export a nahrání do App Store a Google Play.",
     },
     footer: {
@@ -3705,11 +3560,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "Exemple", href: "#showcases" },
       { label: "FAQ", href: "#faq" },
-    ],
-    benefits: [
-      "Pentru Mac, iPad și iPhone pe App Store, descărcare directă pentru Mac și o versiune beta pentru Windows",
-      "Flux de lucru complet: import, design, traducere automată, localizare, export",
-      "Încărcare direct în App Store Connect și Google Play — gata cu drag-and-drop într-o filă de browser",
     ],
     faqs: [
       {
@@ -3782,12 +3632,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       browseGuides: "Răsfoiește ghidurile",
       submitApp: "Trimite aplicația",
       backToTop: "Înapoi sus",
-      availabilityNote: "Aplicație pentru macOS 15+ și iOS/iPadOS 18+ | Swift & SwiftUI | Pe App Store sau descărcare directă pentru Mac | Beta pentru Windows",
+      availabilityNote: "Aplicație pentru macOS 15+ și iOS/iPadOS 18+ · Beta pentru Windows",
     },
     hero: {
-      titleLead: "Creează & localizează capturi pentru",
-      titleAccent: "App Store & Google Play",
-      titleRest: " în câteva minute",
+      download: "Descarcă gratuit",
+      noWatermark: "Fără filigran",
+      noAccount: "Fără cont",
+      close: "Închide",
+      titleLead: "Generator de capturi de ecran pentru",
+      titleAccent: "App Store și Google Play",
       descriptionLead: "Proiectează o dată. Localizează în 81 de limbi, generează toate dimensiunile de dispozitive și",
       descriptionStrong: "încarcă direct în App Store Connect și Google Play",
       descriptionTail: " fără a reface manual capturile. Totul într-o aplicație nativă.",
@@ -3800,12 +3653,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       faq: { eyebrow: "FAQ", title: "Întrebări frecvente înainte de testare.", description: "Răspunsuri despre compatibilitate și export." },
       appShowcase: { eyebrow: "Creat cu Screenshot Bro", title: "În companie bună.", description: "Aplicații indie care folosesc deja Screenshot Bro." },
     },
-    problem: {
-      story: "Am creat aplicația după ce am petrecut prea mult timp în Figma refăcând capturile de fiecare dată când se modificau textele sau culorile. Configurează sistemul o dată și lasă aplicația să facă restul.",
-    },
     download: {
-      titleLine1: "Gata să publici",
-      titleLine2: "capturi de ecran mai bune?",
+      title: "Gata să publici capturi de ecran mai bune?",
       description: "Ia-o din App Store pentru Mac, iPad și iPhone, descarc-o direct pentru Mac sau încearcă versiunea beta pentru Windows. Întregul flux de lucru este acolo: design, traducere automată, localizare, export și încărcare în App Store și Google Play.",
     },
     footer: {
@@ -3819,11 +3668,6 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
     navItems: [
       { label: "Contoh", href: "#showcases" },
       { label: "Soalan Lazim", href: "#faq" },
-    ],
-    benefits: [
-      "Untuk Mac, iPad dan iPhone di App Store, muat turun terus untuk Mac dan versi beta Windows",
-      "Aliran kerja penuh: import, reka, terjemah automatik, setempatkan, eksport",
-      "Muat naik terus ke App Store Connect dan Google Play — tiada lagi tarik dan lepas dalam tab pelayar",
     ],
     faqs: [
       {
@@ -3896,12 +3740,15 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       browseGuides: "Semak panduan",
       submitApp: "Hantar aplikasi",
       backToTop: "Kembali ke atas",
-      availabilityNote: "Aplikasi macOS 15+ dan iOS/iPadOS 18+ | Swift & SwiftUI | Di App Store atau muat turun terus untuk Mac | Beta Windows",
+      availabilityNote: "Aplikasi macOS 15+ dan iOS/iPadOS 18+ · Beta Windows",
     },
     hero: {
-      titleLead: "Cipta & setempatkan tangkapan skrin",
-      titleAccent: "App Store & Google Play",
-      titleRest: " dalam beberapa minit",
+      download: "Muat turun percuma",
+      noWatermark: "Tanpa tera air",
+      noAccount: "Tanpa akaun",
+      close: "Tutup",
+      titleLead: "Alat pencipta tangkapan skrin untuk",
+      titleAccent: "App Store dan Google Play",
       descriptionLead: "Reka sekali. Setempatkan ke 81 bahasa, jana semua saiz peranti dan",
       descriptionStrong: "muat naik terus ke App Store Connect dan Google Play",
       descriptionTail: " tanpa membina semula tangkapan skrin secara manual. Segalanya dalam satu aplikasi natif.",
@@ -3914,12 +3761,8 @@ const LOCALIZED_OVERRIDES: Record<Exclude<LocaleCode, "en">, HomeCopyOverrides> 
       faq: { eyebrow: "Soalan Lazim", title: "Soalan lazim sebelum anda mencuba.", description: "Jawapan mengenai keserasian dan eksport." },
       appShowcase: { eyebrow: "Dicipta dengan Screenshot Bro", title: "Bersama rakan hebat.", description: "Aplikasi indie yang sudah menggunakan Screenshot Bro." },
     },
-    problem: {
-      story: "Saya membina aplikasi ini selepas menghabiskan terlalu banyak masa dalam Figma membuat semula tangkapan skrin setiap kali teks atau warna berubah. Bina sistem sekali dan biarkan aplikasi selesaikan bakinya.",
-    },
     download: {
-      titleLine1: "Sedia untuk terbitkan",
-      titleLine2: "tangkapan skrin yang lebih baik?",
+      title: "Sedia untuk terbitkan tangkapan skrin yang lebih baik?",
       description: "Dapatkan di App Store untuk Mac, iPad dan iPhone, muat turun terus untuk Mac, atau cuba versi beta Windows. Seluruh aliran kerja tersedia: reka bentuk, terjemahan automatik, penyetempatan, eksport dan muat naik ke App Store dan Google Play.",
     },
     footer: {
@@ -5093,11 +4936,6 @@ export function getHomeCopy(locale: LocaleCode): HomeCopy {
       ...landingContent.sections,
       ...overrides.sections,
       templates: templates.section,
-    },
-    problem: {
-      ...EN_HOME_COPY.problem,
-      ...landingContent.problem,
-      ...overrides.problem,
     },
     download: {
       ...EN_HOME_COPY.download,

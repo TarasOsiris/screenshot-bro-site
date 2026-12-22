@@ -220,7 +220,7 @@ function OptionCard({
   footer: React.ReactNode;
 }) {
   return (
-    <Panel className={`relative flex flex-col text-left ${recommended ? "ring-2 ring-accent/60" : ""}`}>
+    <Panel className={`relative min-w-0 flex flex-col text-left [overflow-wrap:anywhere] ${recommended ? "ring-2 ring-accent/60" : ""}`}>
       {recommended ? (
         <span className="absolute -top-3 left-6 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white shadow-[0_6px_20px_-6px_var(--color-accent-glow)]">
           {recommended}
@@ -235,17 +235,17 @@ function OptionCard({
           <p className="text-sm text-ink/60">{platforms}</p>
         </div>
       </div>
-      <ul className="mt-6 space-y-3 flex-1">
+      <div className="mt-5 flex flex-col">{children}</div>
+      <div className="mt-3 min-h-10 text-center text-xs text-ink/55 leading-relaxed" aria-live="polite">
+        {footer}
+      </div>
+      <ul className="mt-4 border-t border-border-subtle pt-4 space-y-3">
         {rows.map((row) => (
           <li key={row} className="flex gap-2.5 text-sm text-ink/70 leading-relaxed">
             <Check /> {row}
           </li>
         ))}
       </ul>
-      <div className="mt-7 flex flex-col">{children}</div>
-      <div className="mt-4 min-h-10 text-center text-xs text-ink/55 leading-relaxed" aria-live="polite">
-        {footer}
-      </div>
     </Panel>
   );
 }
@@ -293,7 +293,7 @@ export default function Download() {
 
   const showHomebrew = () => {
     setInstaller("homebrew");
-    document.getElementById("install-heading")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("install-heading")?.scrollIntoView({ block: "start" });
   };
 
   // Until the platform is known every option keeps a primary button; once it
@@ -301,7 +301,7 @@ export default function Download() {
   const recommendation = platform ? RECOMMENDED[platform] : undefined;
   const leads = (option: Option) => recommendation?.options.includes(option) ?? false;
   const buttonFor = (option: Option) =>
-    buttonClass(!recommendation || leads(option) ? "primary" : "secondary", "lg", "w-full");
+    buttonClass(!recommendation || leads(option) ? "primary" : "secondary", "md", "w-full whitespace-normal! text-center rounded-full! px-3!");
   const badgeFor = (option: Option) => (leads(option) ? recommendation?.label : undefined);
 
   return (
@@ -313,14 +313,13 @@ export default function Download() {
             alt=""
             width={112}
             height={112}
-            className="mx-auto h-24 w-24 sm:h-28 sm:w-28 rounded-[26px] shadow-[0_20px_60px_-20px_var(--color-accent-glow)]"
+            className="mx-auto size-16 rounded-2xl shadow-[0_20px_60px_-20px_var(--color-accent-glow)]"
           />
-          <h1 className="mt-8 font-display font-extrabold text-4xl sm:text-5xl text-ink tracking-tight">
+          <h1 className="mt-5 font-display font-extrabold text-4xl sm:text-5xl text-ink tracking-tight">
             Get {SITE_NAME}
           </h1>
           <p className="mt-4 text-lg text-ink/60 leading-relaxed text-balance">
-            Design, localize and upload App Store and Google Play screenshots on Mac, iPad, iPhone or
-            Windows. Every version is free to start — pick the one for your device.
+            Choose a version for your device. Each one includes free exports without a watermark.
           </p>
           <ul className="mt-6 flex flex-wrap justify-center gap-2" aria-label="In every version">
             {HIGHLIGHTS.map((item) => (
@@ -334,7 +333,7 @@ export default function Download() {
           </ul>
         </section>
 
-        <section aria-label="Ways to get it" className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <section aria-label="Ways to get it" className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-5">
           <OptionCard
             icon={<AppleLogo />}
             title="App Store"
@@ -489,7 +488,7 @@ export default function Download() {
           }`}
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h2 id="install-heading" className="text-lg font-semibold text-ink">
+            <h2 id="install-heading" className="scroll-mt-24 text-lg font-semibold text-ink">
               {started ? "While it downloads" : "Installing takes a few seconds"}
             </h2>
             <div role="tablist" aria-label="Installer" className="inline-flex flex-wrap self-start rounded-xl bg-ink/[0.05] p-1">

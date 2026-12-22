@@ -1,52 +1,45 @@
 import { SectionIntro } from "~/components/home/SectionIntro";
-import { Panel } from "~/components/ui/Panel";
 import type { HomeCopy } from "~/config/localization";
 
-// "Why it exists" and "how it works" used to be two sections saying the same
-// thing; the founder's line now introduces the four steps.
+const demo = {
+  src: "/demo-main.mp4",
+  poster: "/demo-main-poster.webp",
+  loading: "lazy",
+  preload: "none",
+} as const;
+
 export function WorkflowSection({ copy }: { copy: HomeCopy }) {
   return (
-    <section
-      id="workflow"
-      className="py-24 px-6 border-t border-border-subtle scroll-mt-24"
-    >
-      <div className="max-w-6xl mx-auto">
-        <SectionIntro
-          eyebrow={copy.sections.workflow.eyebrow}
-          title={copy.sections.workflow.title}
-          description={copy.sections.workflow.description}
-        />
-
-        <Panel as="figure" padding="lg" className="max-w-4xl mx-auto mb-10 flex flex-col sm:flex-row gap-6 items-start">
-          <img
-            src="/web-app-manifest-192x192.png"
-            alt=""
-            width="56"
-            height="56"
-            loading="lazy"
-            decoding="async"
-            className="w-14 h-14 rounded-[22%] shrink-0"
+    <section id="workflow" className="px-6 scroll-mt-24">
+      <div className="max-w-6xl mx-auto grid items-center gap-10 lg:grid-cols-[2fr_3fr]">
+        <div>
+          <SectionIntro {...copy.sections.workflow} />
+          <ol>
+            {copy.workflowSteps.map((step) => (
+              <li key={step.step} className="flex items-start gap-4 mt-6">
+                <span className="text-accent-light bg-accent/10 text-sm font-semibold rounded-full size-9 shrink-0 grid place-items-center">
+                  {step.step}
+                </span>
+                <div>
+                  <h3 className="font-semibold text-ink text-lg tracking-tight">{step.title}</h3>
+                  <p className="text-sm text-ink/70 leading-relaxed mt-1">{step.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="editor-preview">
+          <video
+            {...demo}
+            controls
+            muted
+            playsInline
+            width={1660}
+            height={1080}
+            aria-label={copy.hero.videoLabel}
+            className="block w-full h-auto aspect-[1660/1080] rounded-xl shadow-2xl"
           />
-          <blockquote className="text-base sm:text-lg text-ink/[0.7] leading-relaxed">
-            {copy.problem.story}
-          </blockquote>
-        </Panel>
-
-        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {copy.workflowSteps.map((step) => (
-            <li key={step.step} className="workflow-card rounded-3xl p-6">
-              <div className="font-mono text-sm font-medium text-accent-light mb-5">
-                {step.step}
-              </div>
-              <h3 className="font-display font-semibold text-ink text-lg mb-2.5">
-                {step.title}
-              </h3>
-              <p className="text-sm text-ink/[0.6] leading-relaxed">
-                {step.description}
-              </p>
-            </li>
-          ))}
-        </ol>
+        </div>
       </div>
     </section>
   );

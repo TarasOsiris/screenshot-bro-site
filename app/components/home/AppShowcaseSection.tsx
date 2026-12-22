@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { SHOWCASE_APPS, X_PROFILE_URL, type ShowcaseApp } from "~/config/site";
 import { appStoreCtaUrl, type HomeCopy } from "~/config/localization";
-import { APP_STORE_REVIEWS, type AppStoreReview } from "~/config/app-store-proof";
+import { APP_STORE_RATING, APP_STORE_REVIEWS, type AppStoreReview } from "~/config/app-store-proof";
 import { fill } from "~/config/home-copy";
 
 const SHOWN_REVIEWS = 6;
@@ -9,7 +9,7 @@ const SHOWN_REVIEWS = 6;
 // A real App Store review, quoted as written (scripts/fetch-app-store-proof.mjs).
 function ReviewCard({ review }: { review: AppStoreReview }) {
   return (
-    <figure lang={review.lang} className="soft-panel rounded-3xl p-5 flex flex-col gap-3 text-left">
+    <figure lang={review.lang} className="soft-panel rounded-3xl p-5 flex flex-col gap-3 text-start w-full max-w-sm md:w-[31%] only:max-w-xl only:md:w-auto">
       <p className="text-warm-light text-sm tracking-[0.1em]" role="img" aria-label={`${review.rating}/5`}>
         {"★".repeat(review.rating)}
       </p>
@@ -54,7 +54,7 @@ export function AppShowcaseSection({ copy }: { copy: HomeCopy }) {
     <section
       id="app-showcase"
       aria-label={copy.sections.appShowcase.title}
-      className="pb-16 pt-4 scroll-mt-24"
+      className="pb-12 pt-2 scroll-mt-24"
     >
       <div className="max-w-6xl mx-auto px-6 flex flex-col items-center gap-2 text-center mb-6">
         <p className="text-xs uppercase tracking-[0.25em] text-accent-light font-mono">
@@ -95,6 +95,16 @@ export function AppShowcaseSection({ copy }: { copy: HomeCopy }) {
         </div>
       </div>
 
+      {APP_STORE_RATING && (
+        <p className="text-center mt-6 text-sm text-ink/75">
+          <span className="text-warm" aria-hidden="true">★ </span>
+          {fill(copy.ui.ratingSummary, {
+            rating: APP_STORE_RATING.value.toFixed(1),
+            count: APP_STORE_RATING.count,
+          })}
+        </p>
+      )}
+
       {APP_STORE_REVIEWS.length > 0 ? (
         <div className="max-w-6xl mx-auto px-6 mt-12">
           <h2 className="text-center text-xs uppercase tracking-[0.25em] text-ink/60 font-mono">
@@ -106,7 +116,7 @@ export function AppShowcaseSection({ copy }: { copy: HomeCopy }) {
               {copy.ui.reviewsHeading}
             </a>
           </h2>
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
             {APP_STORE_REVIEWS.slice(0, SHOWN_REVIEWS).map((review) => (
               <ReviewCard key={review.id} review={review} />
             ))}

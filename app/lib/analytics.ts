@@ -1,12 +1,14 @@
 import { useEffect } from "react";
 
-import { DIRECT_DOWNLOAD_URL } from "~/config/site";
+import { DIRECT_DOWNLOAD_URL, WEB_DEMO_URL } from "~/config/site";
 
-// GA4 events for the three links that matter commercially. One delegated
+// GA4 events for the demo, download page, store links and checkout. One delegated
 // listener covers every page, so a new button anywhere is tracked without
 // wiring. Consent Mode (lib/consent.ts) decides what Google may store; this
 // only describes the click.
 //
+//   download_page_click — opens the download options
+//   web_demo_click — opens the browser editor
 //   download_click   — the direct-download DMG, or the Windows beta installer (channel "windows")
 //   app_store_click  — any apps.apple.com link
 //   buy_click        — /buy, the web checkout for the direct version
@@ -18,6 +20,8 @@ type TrackedLink = { event: string; channel?: string };
 
 function classify(anchor: HTMLAnchorElement): TrackedLink | null {
   const href = anchor.getAttribute("href") ?? "";
+  if (href === "/download" || href.startsWith("/download?")) return { event: "download_page_click" };
+  if (href === WEB_DEMO_URL) return { event: "web_demo_click" };
   if (href.startsWith(DIRECT_DOWNLOAD_URL)) return { event: "download_click", channel: "direct" };
   if (/^https:\/\/downloads\.screenshotbro\.app\/ScreenshotBro-[^/]*\.exe$/.test(href))
     return { event: "download_click", channel: "windows" };

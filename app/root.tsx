@@ -54,8 +54,10 @@ import { APP_STORE_RATING } from "~/config/app-store-proof";
 // blocking third-party request). Familjen Grotesk ships upright only — the
 // handful of italic runs use the browser's synthetic oblique.
 import "@fontsource-variable/familjen-grotesk/wght.css";
+import "@fontsource-variable/inter/wght.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
+import interLatinUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import familjenLatinUrl from "@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url";
 import { serializeHomeCopy, type RootLoaderData } from "~/config/home-copy";
 import { getHomeCopy } from "~/config/home-copy.server";
@@ -300,15 +302,6 @@ export async function loader({ request }: Route.LoaderArgs) {
 }
 
 export const links: Route.LinksFunction = () => [
-  // The Latin subset of the variable body/display face covers every page's
-  // first paint; other subsets load on demand through unicode-range.
-  {
-    rel: "preload",
-    href: familjenLatinUrl,
-    as: "font",
-    type: "font/woff2",
-    crossOrigin: "anonymous",
-  },
   { rel: "preconnect", href: "https://apps.apple.com" },
   { rel: "dns-prefetch", href: "https://apps.apple.com" },
   { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
@@ -350,6 +343,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         />
         <meta name="application-name" content={SITE_NAME} />
         <meta name="apple-itunes-app" content={`app-id=${APP_STORE_APP_ID}`} />
+        <link
+          rel="preload"
+          href={isLocalizedHome(location.pathname) ? interLatinUrl : familjenLatinUrl}
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <Meta />
         <Links />
         {routeError ? null : hasTranslations(cleanPath) ? (

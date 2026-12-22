@@ -8,7 +8,6 @@ import type {
 import {
   appStoreProductUrl,
   DEFAULT_APP_STORE_COUNTRY,
-  DOWNLOAD_BENEFITS,
   FAQS,
   FEATURE_SHOWCASES,
   FEATURES,
@@ -103,7 +102,6 @@ export type HomeCopy = {
   socialImageAlt: string;
   primaryCtaLabel: string;
   navItems: NavItem[];
-  benefits: string[];
   faqs: FaqItem[];
   features: FeatureItem[];
   featureShowcases: FeatureShowcase[];
@@ -178,9 +176,12 @@ export type HomeCopy = {
     showcaseCount: string;
   };
   hero: {
+    download: string;
+    noWatermark: string;
+    noAccount: string;
+    close: string;
     titleLead: string;
     titleAccent: string;
-    titleRest: string;
     descriptionLead: string;
     descriptionStrong: string;
     descriptionTail: string;
@@ -195,12 +196,8 @@ export type HomeCopy = {
     faq: SectionCopy;
     appShowcase: SectionCopy;
   };
-  problem: {
-    story: string;
-  };
   download: {
-    titleLine1: string;
-    titleLine2: string;
+    title: string;
     description: string;
   };
   footer: {
@@ -218,7 +215,6 @@ export const EN_HOME_COPY: HomeCopy = {
     "Screenshot Bro — native Mac, iPad and iPhone app for designing App Store and Google Play screenshots with device frames, gradients, and localization",
   primaryCtaLabel: "Get Screenshot Bro",
   navItems: NAV_ITEMS,
-  benefits: DOWNLOAD_BENEFITS,
   faqs: FAQS,
   features: FEATURES,
   featureShowcases: FEATURE_SHOWCASES,
@@ -281,7 +277,7 @@ export const EN_HOME_COPY: HomeCopy = {
     productHuntAlt:
       "ScreenshotBro App - Design and export beautiful App Store screenshots. | Product Hunt",
     availabilityNote:
-      "macOS 15+ and iOS/iPadOS 18+ app | Swift & SwiftUI | App Store or direct download for Mac | Windows beta",
+      "macOS 15+ and iOS/iPadOS 18+ app · Windows beta",
     features: "Features",
     templates: "Templates",
     pricing: "Pricing",
@@ -298,71 +294,59 @@ export const EN_HOME_COPY: HomeCopy = {
     showcaseCount: "{count} apps and counting",
   },
   hero: {
-    titleLead: "Create & Localize",
-    titleAccent: "App Store & Google Play",
-    titleRest: " Screenshots in Minutes",
-    descriptionLead:
-      "Design once. Localize into 81 languages, generate every device size, and",
-    descriptionStrong: "upload directly to App Store Connect and Google Play",
-    descriptionTail:
-      "without rebuilding screenshots by hand. All in one native app.",
+    download: "Download for free",
+    noWatermark: "No watermark",
+    noAccount: "No account required",
+    close: "Close",
+    titleLead: "App screenshot",
+    titleAccent: "maker",
+    descriptionLead: "Add device frames and captions to your app screens.",
+    descriptionStrong: "Translate into 81 languages and upload directly to",
+    descriptionTail: "the App Store and Google Play.",
     videoLabel:
       "Screenshot Bro app demo - designing App Store and Google Play screenshots with device frames, gradients, and batch export",
   },
   sections: {
     showcases: {
-      eyebrow: "Showcases",
-      title: "See how the screenshot generator works before you install.",
-      description:
-        "Batch import, one-click App Store Connect and Google Play upload, layers, backgrounds, and device frames — the moments most people use to judge whether this saves them time.",
+      eyebrow: "Inside Screenshot Bro",
+      title: "See the editor in action.",
+      description: "Explore device frames, layers, store uploads, and AI automation on Mac.",
     },
     templates: {
       eyebrow: "Templates",
-      title: "{count} templates. Pick one, drop in your screenshots.",
-      description:
-        "Every project can start from a finished design: headlines, backgrounds, and device frames already laid out. Each preview below is a real export from the app, with only the screenshots swapped in. Change any color, font, or line of copy afterwards.",
+      title: "Start with one of {count} designs.",
+      description: "Pick a layout, add your screenshots, and change the colors, fonts, or device frames to match your app.",
     },
     workflow: {
-      eyebrow: "Workflow",
-      title: "A shorter path from raw screenshots to store-ready assets.",
-      description:
-        "The product is opinionated around one job: create polished screenshot sets without maintaining a pile of one-off design files.",
+      eyebrow: "How it works",
+      title: "App Store and Google Play screenshots in four steps.",
+      description: "See how the Mac app turns one design into a full set.",
     },
     features: {
       eyebrow: "Capabilities",
-      title:
-        "Everything an App Store & Google Play screenshot tool should do. Nothing it shouldn't.",
-      description:
-        "The feature set stays focused on layout speed, screenshot consistency, and export sanity. No browser tab, no general-purpose design suite, no repetitive resize work.",
+      title: "A toolkit for every release.",
+      description: "Keep your layouts, translations, and exports together on Mac, iPad, and iPhone.",
     },
     blog: {
-      eyebrow: "From the Blog",
-      title: "Guides for shipping better App Store and Google Play screenshots.",
-      description:
-        "References and playbooks for sizing, localizing, uploading, and designing App Store and Google Play screenshots that actually convert.",
+      eyebrow: "From the blog",
+      title: "Guides for your next launch.",
+      description: "Get the latest screenshot sizes, store requirements, and design tips.",
     },
     faq: {
       eyebrow: "FAQ",
-      title: "The questions most people ask before trying it.",
-      description:
-        "Pricing, requirements, privacy, and how the workflow fits with App Store Connect and Google Play.",
+      title: "Before you download.",
+      description: "Find out what the free plan includes, which devices you can use, and where your files stay.",
     },
     appShowcase: {
-      eyebrow: "Shipped with Screenshot Bro",
-      title: "You'd be in good company.",
-      description:
-        "Indie apps already using Screenshot Bro for their App Store and Google Play screenshots.",
+      eyebrow: "Made with Screenshot Bro",
+      title: "Apps made with Screenshot Bro",
+      description: "These apps use Screenshot Bro for their store pages.",
     },
   },
-  problem: {
-    story:
-      "I built it after spending too much time in Figma redoing App Store screenshots every time copy, gradients, or languages changed. The goal is simple: design the system once, then let the app handle the repetitive parts.",
-  },
   download: {
-    titleLine1: "Ready to ship",
-    titleLine2: "better screenshots?",
+    title: "Ready to ship better screenshots?",
     description:
-      "Get it on the App Store for Mac, iPad, and iPhone, download it for Mac, or try the Windows beta. The full workflow is there: design, auto-translate, localize, export, and upload to the App Store and Google Play.",
+      "Start for free on Mac, iPad, or iPhone, or try the Windows beta. Export your first set without a watermark.",
   },
   footer: {
     note:

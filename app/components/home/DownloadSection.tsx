@@ -1,71 +1,23 @@
-import { ArrowUpRightIcon, DownloadIcon } from "~/components/home/small-icons";
-import { ButtonLink } from "~/components/ui/Button";
-import { Panel } from "~/components/ui/Panel";
-import { WEB_DEMO_URL } from "~/config/site";
-import { downloadPageUrl, type HomeCopy } from "~/config/localization";
+import { HomeActions } from "~/components/home/HeroSection";
+import type { HomeCopy } from "~/config/localization";
 
-export function DownloadSection({
-  copy,
-  href,
-}: {
-  copy: HomeCopy;
-  href?: string;
-}) {
-  const ctaHref = href ?? downloadPageUrl(copy.locale.code);
-
+export function DownloadSection({ copy, href }: { copy: HomeCopy; href?: string }) {
   return (
-    <section
-      id="download"
-      className="relative py-28 px-6 overflow-hidden border-t border-border-subtle scroll-mt-24"
-    >
-      <div className="absolute inset-0" aria-hidden="true">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/8 rounded-full blur-[120px]" />
-      </div>
-
-      <div className="relative max-w-4xl mx-auto text-center">
-        <img
-          src="/web-app-manifest-192x192.png"
-          alt=""
-          width="88"
-          height="88"
-          loading="lazy"
-          decoding="async"
-          className="mx-auto mb-8 w-22 h-22 rounded-[22%] shadow-[var(--shadow-panel)]"
-        />
-        <h2 className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl text-ink tracking-tight leading-tight mb-6">
-          {copy.download.titleLine1}
-          <br />
-          {copy.download.titleLine2}
-        </h2>
-        <p className="text-base sm:text-lg text-ink/[0.6] mb-10 max-w-2xl mx-auto leading-relaxed">
-          {copy.download.description}
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 text-left">
-          {copy.benefits.map((item) => (
-            <Panel key={item} padding="sm" className="rounded-2xl">
-              <p className="text-sm text-ink/[0.66] leading-relaxed">{item}</p>
-            </Panel>
-          ))}
-        </div>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <ButtonLink href={ctaHref} size="lg">
-            <DownloadIcon className="opacity-80 group-hover:opacity-100 transition-opacity" />
-            {copy.primaryCtaLabel}
-          </ButtonLink>
-          <ButtonLink href={WEB_DEMO_URL} target="_blank" rel="noopener" variant="secondary" size="lg">
-            {copy.ui.tryWebDemo}
-            <ArrowUpRightIcon />
-          </ButtonLink>
-        </div>
-
-        <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-ink/55">
-          {copy.ui.availabilityNote.split(/\s*\|\s*/).map((part) => (
-            <li key={part}>{part}</li>
-          ))}
-        </ul>
-      </div>
+    <section id="download" className="text-center px-6 scroll-mt-24">
+      <img
+        src="/web-app-manifest-192x192.png"
+        alt=""
+        width="80"
+        height="80"
+        loading="lazy"
+        className="mx-auto mb-7 rounded-[22%] shadow-lg"
+      />
+      <h2 className="font-bold text-4xl sm:text-6xl leading-tight tracking-tight text-balance">
+        {copy.download.title}
+      </h2>
+      <p className="text-lg my-7 max-w-xl mx-auto text-balance">{copy.download.description}</p>
+      <HomeActions copy={copy} href={href} />
+      <p className="mt-6 text-sm text-white/90 text-balance">{copy.ui.availabilityNote}</p>
     </section>
   );
 }

@@ -8,7 +8,7 @@ export function SectionIntro({
   description?: string;
 }) {
   return (
-    <div className="text-center mb-16">
+    <div className="section-intro text-center mb-16">
       <p className="text-xs uppercase tracking-[0.25em] text-accent-light font-mono mb-3">
         {eyebrow}
       </p>
