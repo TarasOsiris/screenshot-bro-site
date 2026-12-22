@@ -7,7 +7,7 @@ import { ContentLayout } from "~/components/ContentLayout";
 import { AppleLogo, WindowsLogo } from "~/components/home/icons";
 import { ArrowUpRightIcon, DownloadIcon } from "~/components/home/small-icons";
 import { loadLatestRelease, loadLatestWindowsRelease } from "~/lib/latest-release.server";
-import { mergeMeta } from "~/config/meta";
+import { mergeMeta, socialImageMeta } from "~/config/meta";
 import { LOCALES } from "~/config/localization";
 import {
   appStoreProductUrl,
@@ -47,6 +47,7 @@ export const meta: Route.MetaFunction = ({ matches }) => {
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:url", content: `${SITE_URL}/download` },
+    ...socialImageMeta("download", title),
   ]);
 };
 

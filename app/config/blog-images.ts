@@ -6,9 +6,7 @@ import { STARTER_TEMPLATES, templatePreview } from "~/config/templates";
 // post's category. Every post has its own template, from the colour family of
 // its category; a post missing here falls back to a hashed pick from that
 // family, so add one when you add a post.
-//
-// public/blog-thumbs/ (the old Unsplash photos) is still read by
-// scripts/generate-og-images.mjs for the social cards, so it stays.
+// The social card generator uses the same template for each article.
 const COVER_TEMPLATES: Record<string, string> = {
   "fastlane-2-243-screenshot-changes": "noir-cobalt",
   "app-store-screenshot-majority-rule": "aurora",

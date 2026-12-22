@@ -1,3 +1,5 @@
+import { APP_SCREENSHOTS } from "~/config/site";
+import { OG_IMAGES } from "~/config/og-images";
 import { useLoaderData } from "react-router";
 import { type LocaleCode } from "~/config/localization";
 import type { Route } from "./+types/blog.app-store-screenshot-designers-creators-to-follow";
@@ -70,23 +72,7 @@ function ArticleImage({
 }
 
 function ScreenshotPreviewGrid() {
-  const previews = [
-    {
-      src: "/screenshots/01_screenshot-720.webp",
-      alt: "Screenshot Bro export showing a finished App Store screenshot layout with a device frame and large headline",
-      caption: "Start with a clear first-frame hook.",
-    },
-    {
-      src: "/screenshots/02_screenshot-720.webp",
-      alt: "Screenshot Bro export showing a polished app screenshot with a framed product screen and caption",
-      caption: "Keep the visual system consistent.",
-    },
-    {
-      src: "/screenshots/03_screenshot-720.webp?v=0e012af7",
-      alt: "The template picker in the New Project window on Mac",
-      caption: "Choose a template for the whole set.",
-    },
-  ];
+  const previews = [APP_SCREENSHOTS[0], APP_SCREENSHOTS[3], APP_SCREENSHOTS[2]];
 
   return (
     <figure className="my-8">
@@ -97,7 +83,7 @@ function ScreenshotPreviewGrid() {
             className="overflow-hidden rounded-lg border border-border-subtle bg-surface-raised"
           >
             <img
-              src={preview.src}
+              src={preview.src.replace(".webp", "-720.webp")}
               alt={preview.alt}
               width={720}
               height={450}
@@ -140,8 +126,8 @@ function ContentEn() {
       </p>
 
       <ArticleImage
-        src="/og-image.png"
-        alt="Screenshot Bro app preview with App Store screenshot designs on a dark background"
+        src={OG_IMAGES.home}
+        alt="Screenshot Bro with examples from Captions Bro, Menagerie, and Checklist Routines"
         width={1200}
         height={630}
         caption="Use creators and galleries for direction, then turn the idea into a reusable Screenshot Bro project."

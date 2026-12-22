@@ -5,7 +5,7 @@ import { ContentLayout } from "~/components/ContentLayout";
 import { DownloadIcon } from "~/components/home/small-icons";
 import { TemplateStoreSwitch } from "~/components/home/TemplatesSection";
 import { ButtonLink } from "~/components/ui/Button";
-import { buildBreadcrumbJsonLd, mergeMeta } from "~/config/meta";
+import { buildBreadcrumbJsonLd, mergeMeta, socialImageMeta } from "~/config/meta";
 import { SITE_NAME, SITE_URL } from "~/config/site";
 import {
   STARTER_TEMPLATES,
@@ -30,6 +30,7 @@ export const meta: Route.MetaFunction = ({ matches }) =>
     { property: "og:title", content: TITLE },
     { property: "og:description", content: DESCRIPTION },
     { property: "og:url", content: `${SITE_URL}/templates` },
+    ...socialImageMeta("templates", TITLE),
     { name: "twitter:title", content: TITLE },
     { name: "twitter:description", content: DESCRIPTION },
   ]);

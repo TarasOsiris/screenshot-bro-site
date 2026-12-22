@@ -1,7 +1,7 @@
 import type { Route } from "./+types/tutorials";
 import { ContentLayout } from "~/components/ContentLayout";
 import { VideoCard } from "~/components/VideoCard";
-import { buildBreadcrumbJsonLd, mergeMeta } from "~/config/meta";
+import { buildBreadcrumbJsonLd, mergeMeta, socialImageMeta } from "~/config/meta";
 import { SITE_NAME, SITE_URL } from "~/config/site";
 import {
   VIDEO_TUTORIALS,
@@ -89,6 +89,7 @@ export const meta: Route.MetaFunction = ({ matches, params }) => {
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:url", content: pageUrl },
+    ...socialImageMeta("tutorials", title),
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
   ]);

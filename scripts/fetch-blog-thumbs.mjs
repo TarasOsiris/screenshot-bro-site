@@ -10,10 +10,8 @@
 //   npm run blog:thumbs -- --force   # re-download everything
 //   npm run blog:thumbs -- --check   # report map/file drift, no downloads
 //
-// These photos now feed only the social images (scripts/generate-og-images.mjs);
-// blog cards use template exports (app/config/blog-images.ts). When adding a
-// post: pick a photo on unsplash.com, add its images.unsplash.com/photo-...
-// base URL here, then run this script.
+// Legacy photo archive only. The blog and social cards now use the app
+// templates in app/config/blog-images.ts. Run npm run og for new posts.
 
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";

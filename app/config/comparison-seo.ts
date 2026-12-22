@@ -1,7 +1,7 @@
 import type { MetaDescriptor } from "react-router";
-import { AUTHOR_NAME, AUTHOR_URL, ogImageFor, PUBLISHER_ORGANIZATION } from "~/config/blog-seo";
+import { AUTHOR_NAME, AUTHOR_URL, PUBLISHER_ORGANIZATION } from "~/config/blog-seo";
 import { comparisonPath, getComparisonPage } from "~/config/comparisons";
-import { mergeMeta, type MetaMatchLike } from "~/config/meta";
+import { mergeMeta, ogImageFor, socialImageMeta, type MetaMatchLike } from "~/config/meta";
 import { SITE_URL, TWITTER_HANDLE, SITE_NAME } from "~/config/site";
 import { type LocaleCode } from "~/config/localization";
 import { localeHref } from "~/config/localized-routes";
@@ -16,7 +16,6 @@ export function buildComparisonMeta(
   const url = `${SITE_URL}${localeHref(locale, comparisonPath(slug))}`;
   const title = page.title;
   const description = page.description;
-  const image = ogImageFor(`vs-${slug}`);
 
   return mergeMeta(matches, [
     { title },
@@ -25,8 +24,7 @@ export function buildComparisonMeta(
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:url", content: url },
-    { property: "og:image", content: image },
-    { property: "og:image:alt", content: page.heading },
+    ...socialImageMeta(`vs-${slug}`, page.heading),
     { property: "article:published_time", content: page.datePublished },
     { property: "article:modified_time", content: page.lastVerified },
     { property: "article:author", content: AUTHOR_NAME },
@@ -36,8 +34,6 @@ export function buildComparisonMeta(
     { name: "twitter:creator", content: TWITTER_HANDLE },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
-    { name: "twitter:image", content: image },
-    { name: "twitter:image:alt", content: page.heading },
   ]);
 }
 

@@ -4,10 +4,9 @@ import { SITE_NAME, SITE_URL } from "~/config/site";
 import { BLOG_CATEGORIES, type BlogCategory, type BlogPost } from "~/config/blog";
 import { getLocalizedBlogPosts } from "~/config/blog-localized.server";
 import { getBlogCover } from "~/config/blog-images";
-import { ogImageFor } from "~/config/blog-seo";
 import { BlogCover } from "~/components/BlogCover";
 import { ContentLayout } from "~/components/ContentLayout";
-import { mergeMeta } from "~/config/meta";
+import { mergeMeta, ogImageFor, socialImageMeta } from "~/config/meta";
 import { buildOgLocaleMeta, isLocaleCode, localizedPath, type LocaleCode } from "~/config/localization";
 import { formatBlogDate } from "~/lib/format-blog-date";
 import { data, useLoaderData } from "react-router";
@@ -241,6 +240,7 @@ export const meta: Route.MetaFunction = ({ matches, params }) => {
     { property: "og:title", content: title },
     { property: "og:description", content: copy.description },
     { property: "og:url", content: url },
+    ...socialImageMeta("blog", title),
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: copy.description },
   ]);

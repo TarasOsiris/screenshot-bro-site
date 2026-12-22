@@ -1,5 +1,23 @@
 import type { MetaDescriptor } from "react-router";
 import { SITE_NAME, SITE_URL } from "~/config/site";
+import { OG_IMAGES } from "~/config/og-images";
+
+// A new post can go live before the next run of npm run og.
+export function ogImageFor(name: string): string {
+  return SITE_URL + (OG_IMAGES[name] ?? OG_IMAGES.home);
+}
+
+export function socialImageMeta(name: string, alt: string): MetaDescriptor[] {
+  const image = ogImageFor(name);
+  return [
+    { property: "og:image", content: image },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: alt },
+    { name: "twitter:image", content: image },
+    { name: "twitter:image:alt", content: alt },
+  ];
+}
 
 export type MetaMatchLike = {
   meta?: readonly MetaDescriptor[];

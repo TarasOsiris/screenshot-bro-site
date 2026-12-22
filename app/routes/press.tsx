@@ -1,7 +1,8 @@
 import type { Route } from "./+types/press";
+import { OG_IMAGES } from "~/config/og-images";
 import { ContentLayout } from "~/components/ContentLayout";
 import { Panel } from "~/components/ui/Panel";
-import { buildBreadcrumbJsonLd, mergeMeta } from "~/config/meta";
+import { buildBreadcrumbJsonLd, mergeMeta, socialImageMeta } from "~/config/meta";
 import {
   APP_CATEGORY,
   APP_SCREENSHOTS,
@@ -29,6 +30,7 @@ export const meta: Route.MetaFunction = ({ matches }) =>
     { property: "og:title", content: TITLE },
     { property: "og:description", content: DESCRIPTION },
     { property: "og:url", content: `${SITE_URL}/press` },
+    ...socialImageMeta("press", TITLE),
     { name: "twitter:title", content: TITLE },
     { name: "twitter:description", content: DESCRIPTION },
   ]);
@@ -77,7 +79,7 @@ const LOGOS = [
   { label: "Logo (for dark backgrounds)", href: "/logo-dark.svg", meta: "SVG" },
   { label: "Logo mark", href: "/logo.svg", meta: "SVG" },
   { label: "App icon", href: "/web-app-manifest-512x512.png", meta: "PNG, 512×512" },
-  { label: "Social card", href: "/og-image.png", meta: "PNG, 1200×630" },
+  { label: "Social card", href: OG_IMAGES.home, meta: "PNG, 1200×630" },
 ];
 
 const BREADCRUMB_JSON_LD = buildBreadcrumbJsonLd([{ name: "Press kit", path: "/press" }]);

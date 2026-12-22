@@ -5,8 +5,9 @@ import { FeatureIcon } from "~/components/home/icons";
 import { DownloadIcon } from "~/components/home/small-icons";
 import { ButtonLink } from "~/components/ui/Button";
 import { Panel } from "~/components/ui/Panel";
-import { buildBreadcrumbJsonLd, mergeMeta } from "~/config/meta";
+import { buildBreadcrumbJsonLd, mergeMeta, socialImageMeta } from "~/config/meta";
 import {
+  APP_SCREENSHOTS,
   FEATURE_SHOWCASES,
   FEATURES,
   SITE_NAME,
@@ -29,6 +30,7 @@ export const meta: Route.MetaFunction = ({ matches }) =>
     { property: "og:title", content: TITLE },
     { property: "og:description", content: DESCRIPTION },
     { property: "og:url", content: `${SITE_URL}/features` },
+    ...socialImageMeta("features", TITLE),
     { name: "twitter:title", content: TITLE },
     { name: "twitter:description", content: DESCRIPTION },
   ]);
@@ -44,9 +46,10 @@ type Visual = {
 const SCREENSHOT_SIZES = "(min-width: 1024px) 560px, 100vw";
 
 function appStoreScreenshot(n: number) {
+  const { src } = APP_SCREENSHOTS[n - 1];
   return {
-    src: `/screenshots/0${n}_screenshot.webp`,
-    srcSet: `/screenshots/0${n}_screenshot-720.webp 720w, /screenshots/0${n}_screenshot.webp 1440w`,
+    src,
+    srcSet: `${src.replace(".webp", "-720.webp")} 720w, ${src} 1440w`,
     width: 1440,
     height: 900,
   };
@@ -120,8 +123,8 @@ const GROUPS: { id: string; title: string; description: string; keys: string[]; 
     keys: ["project", "privacy", "overrides", "overflow"],
     visual: {
       images: [appStoreScreenshot(4)],
-      alt: "The editor with a project switched to German: translated headlines over the same layout",
-      caption: "Editing the German version of a project: the layout stays shared, the copy changes.",
+      alt: "The Menagerie project with French headlines and app screens",
+      caption: "The French version uses the same layout as the English version.",
     },
   },
   {
@@ -131,8 +134,8 @@ const GROUPS: { id: string; title: string; description: string; keys: string[]; 
     keys: ["batch", "export", "upload", "automation"],
     visual: {
       images: [appStoreScreenshot(2)],
-      alt: "An iPhone row and an iPad row of finished screenshots, ready to export together",
-      caption: "Every row and language exports in one pass, sized for each store.",
+      alt: "Screenshot Bro uploads French iPhone screenshots to App Store Connect",
+      caption: "Track the progress of each screenshot upload.",
     },
   },
   {
@@ -141,7 +144,7 @@ const GROUPS: { id: string; title: string; description: string; keys: string[]; 
     description: "Your projects live on your device. Work offline without an account or sync through your own iCloud Drive.",
     keys: ["native", "cloud", "free", "format"],
     visual: {
-      images: [{ src: "/docs-help/welcome.webp", width: 1660, height: 1080 }],
+      images: [appStoreScreenshot(1)],
       alt: "The Screenshot Bro editor on a Mac: an iPhone row and an iPad row of screenshots with the inspector on the right",
       caption: "The editor on a Mac. With iCloud sync on, the same projects open on iPad and iPhone.",
     },

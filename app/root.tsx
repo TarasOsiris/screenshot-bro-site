@@ -11,6 +11,7 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+import { ogImageFor, socialImageMeta } from "~/config/meta";
 import { SiteNav } from "~/components/home/SiteNav";
 import { SiteFooter } from "~/components/home/SiteFooter";
 import { ButtonLink } from "~/components/ui/Button";
@@ -37,6 +38,7 @@ import {
   MINIMUM_WINDOWS_VERSION,
 } from "~/config/site";
 import {
+  EN_HOME_COPY,
   LOCALES,
   buildOgLocaleMeta,
   getLocaleFromPath,
@@ -66,7 +68,7 @@ import "./app.css";
 export const SITE_TITLE = `${SITE_NAME} — App Store & Google Play Screenshots`;
 // Kept in step with --color-surface in app.css; ThemeToggle carries the same pair.
 const THEME_COLORS = { light: "#fbfaf8", dark: "#08080c" } as const;
-export const SOCIAL_IMAGE = `${SITE_URL}/og-image.png`;
+const SOCIAL_IMAGE = ogImageFor("home");
 
 const SOFTWARE_APP_SCHEMA = {
   "@context": "https://schema.org",
@@ -212,9 +214,6 @@ const HOW_TO_SCHEMA_JSON = JSON.stringify({
   })),
 });
 
-const SOCIAL_IMAGE_ALT =
-  "Screenshot Bro — native Mac, iPad and iPhone app for designing App Store and Google Play screenshots with device frames, gradients, and localization";
-
 export const meta: Route.MetaFunction = ({ error }) => {
   // Error pages render the root ErrorBoundary, so only root meta applies. They
   // must not inherit the home page's title and description, nor be indexed.
@@ -243,17 +242,12 @@ const DEFAULT_META: Route.MetaDescriptors = [
   { property: "og:title", content: SITE_TITLE },
   { property: "og:description", content: SITE_DESCRIPTION },
   { property: "og:url", content: SITE_URL },
-  { property: "og:image", content: SOCIAL_IMAGE },
-  { property: "og:image:width", content: "1200" },
-  { property: "og:image:height", content: "630" },
-  { property: "og:image:alt", content: SOCIAL_IMAGE_ALT },
+  ...socialImageMeta("home", EN_HOME_COPY.socialImageAlt),
   { name: "twitter:card", content: "summary_large_image" },
   { name: "twitter:site", content: TWITTER_HANDLE },
   { name: "twitter:creator", content: TWITTER_HANDLE },
   { name: "twitter:title", content: SITE_TITLE },
   { name: "twitter:description", content: SITE_DESCRIPTION },
-  { name: "twitter:image", content: SOCIAL_IMAGE },
-  { name: "twitter:image:alt", content: SOCIAL_IMAGE_ALT },
 ];
 
 const CANONICAL_HOST = "screenshotbro.app";

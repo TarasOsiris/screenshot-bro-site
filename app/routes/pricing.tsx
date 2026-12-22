@@ -4,7 +4,7 @@ import { AppleLogo, WindowsLogo } from "~/components/home/icons";
 import { DownloadIcon } from "~/components/home/small-icons";
 import { ButtonLink } from "~/components/ui/Button";
 import { Panel } from "~/components/ui/Panel";
-import { buildBreadcrumbJsonLd, mergeMeta } from "~/config/meta";
+import { buildBreadcrumbJsonLd, mergeMeta, socialImageMeta } from "~/config/meta";
 import {
   APP_STORE_PRO,
   APP_STORE_PRO_PLANS,
@@ -33,6 +33,7 @@ export const meta: Route.MetaFunction = ({ matches }) =>
     { property: "og:title", content: TITLE },
     { property: "og:description", content: DESCRIPTION },
     { property: "og:url", content: `${SITE_URL}/pricing` },
+    ...socialImageMeta("pricing", TITLE),
     { name: "twitter:title", content: TITLE },
     { name: "twitter:description", content: DESCRIPTION },
   ]);

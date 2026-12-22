@@ -8,7 +8,7 @@ import {
   formatMonthYear,
   type HubRow,
 } from "~/config/comparisons";
-import { buildBreadcrumbJsonLd, mergeMeta } from "~/config/meta";
+import { buildBreadcrumbJsonLd, mergeMeta, socialImageMeta } from "~/config/meta";
 import { SITE_NAME, SITE_URL } from "~/config/site";
 import { isLocaleCode, type LocaleCode } from "~/config/localization";
 import { localeHref } from "~/config/localized-routes";
@@ -91,11 +91,10 @@ export const meta: Route.MetaFunction = ({ matches, params }) => {
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:url", content: pageUrl },
-    { property: "og:image", content: `${SITE_URL}/og-image.png` },
+    ...socialImageMeta("vs", title),
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
-    { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
   ]);
 };
 

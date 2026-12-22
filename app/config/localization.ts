@@ -214,7 +214,7 @@ export const EN_HOME_COPY: HomeCopy = {
   siteTitle: `${SITE_NAME}: App Store & Google Play Screenshot Tool`,
   siteDescription: SITE_DESCRIPTION,
   socialImageAlt:
-    "Screenshot Bro — native Mac, iPad and iPhone app for designing App Store and Google Play screenshots with device frames, gradients, and localization",
+    "Screenshot Bro app screenshot maker for the App Store and Google Play, with examples from Captions Bro, Menagerie, and Checklist Routines",
   primaryCtaLabel: "Get Screenshot Bro",
   navItems: NAV_ITEMS,
   faqs: FAQS,

@@ -620,39 +620,39 @@ export type AppScreenshot = {
 
 export const APP_SCREENSHOTS: AppScreenshot[] = [
   {
-    src: "/screenshots/01_screenshot.webp",
-    alt: "Screenshot Bro editor showing multi-template App Store screenshot design with device frames",
-    caption: "Design pretty App Store screenshots",
+    src: "/screenshots/01_screenshot.webp?v=19c176fa31",
+    alt: "Menagerie screenshots for iPhone and iPad in the Mac editor",
+    caption: "Design screenshots for multiple devices",
   },
   {
-    src: "/screenshots/02_screenshot.webp",
-    alt: "Batch export view with all project screenshots ready for App Store and Google Play upload",
-    caption: "Export the whole project at once",
+    src: "/screenshots/02_screenshot.webp?v=f990c70703",
+    alt: "Screenshot Bro uploads a French iPhone screenshot to App Store Connect",
+    caption: "Upload screenshots to App Store Connect",
   },
   {
-    src: "/screenshots/03_screenshot.webp?v=0e012af7",
+    src: "/screenshots/03_screenshot.webp?v=7a3c9b716a",
     alt: "The New Project window on Mac with the Minimal and Playful template collections",
-    caption: "Pick from built-in templates",
+    caption: "Choose a built-in template",
   },
   {
-    src: "/screenshots/04_screenshot.webp",
-    alt: "Localization editor with German locale showing per-shape text overrides",
-    caption: "Localize screenshots easily",
+    src: "/screenshots/04_screenshot.webp?v=9da51c08d1",
+    alt: "French headlines and app screens in the Menagerie project",
+    caption: "Localize your screenshots",
   },
   {
-    src: "/screenshots/05_screenshot.webp",
-    alt: "Device frame selection showing MacBook, iPad, and iPhone frames on canvas",
-    caption: "Add real device frames",
+    src: "/screenshots/05_screenshot.webp?v=4551b371d3",
+    alt: "The device inspector with an iPhone frame and color options",
+    caption: "Choose a device frame and color",
   },
   {
-    src: "/screenshots/06_screenshot.webp",
-    alt: "Background editor with gradient presets, color picker, and angle controls",
-    caption: "Make beautiful backgrounds",
+    src: "/screenshots/06_screenshot.webp?v=a838a23625",
+    alt: "The background inspector with gradient presets for the Menagerie project",
+    caption: "Customize the background",
   },
   {
-    src: "/screenshots/07_screenshot.webp",
-    alt: "Shape tools with SVGs, stars, and colorful vector elements on the canvas",
-    caption: "Add SVGs, shapes, and images",
+    src: "/screenshots/07_screenshot.webp?v=67de7fdc68",
+    alt: "A selected photo on the Menagerie canvas with resize handles",
+    caption: "Position and resize images",
   },
 ];
 
