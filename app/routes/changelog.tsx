@@ -102,6 +102,20 @@ function withPeriod(text: string) {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "4.31",
+    date: "December 22, 2026",
+    title: "Faster Export and Editing",
+    changes: [
+      { type: "improved", text: "Mac exports render screenshots on the GPU, which makes them faster, most of all when shapes have shadows" },
+      { type: "improved", text: "In large projects, typing, undo, switching languages, and adding, moving or deleting shapes take about half the work per change, and the editor uses less memory" },
+      { type: "improved", text: "Zooming and scrolling through a long project do less work for each row" },
+      { type: "fixed", text: "Creating a project from a template with iCloud storage on no longer freezes the New Project window" },
+      { type: "fixed", text: "A template that cannot be copied now shows an error and returns you to your previous project instead of opening an empty one" },
+      { type: "fixed", text: "Choosing a font in the Mac inspector no longer changes the previously selected text shape when both use the same font" },
+      { type: "fixed", text: "Row names that contain an apostrophe are now fully removed from crash reports" },
+    ],
+  },
+  {
     version: "4.30",
     date: "December 7, 2026",
     title: "Rulers, Guides and Safe Area",
