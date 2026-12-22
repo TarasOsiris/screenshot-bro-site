@@ -106,7 +106,7 @@ const GROUPS: { id: string; title: string; description: string; keys: string[]; 
           ["cosmic-bloom", 2],
         ] as const
       ).map(([id, shot]) => {
-        const preview = templatePreview(STARTER_TEMPLATES.find((t) => t.id === id)!, "appStore");
+        const preview = templatePreview(STARTER_TEMPLATES.find((t) => t.id === id)!);
         return { src: preview.shotUrls[shot], width: preview.shotWidth, height: preview.shotHeight };
       }),
       alt: "Three App Store screenshots from the Aurora, Sunset and Cosmic Bloom templates, each an iPhone frame with a headline",

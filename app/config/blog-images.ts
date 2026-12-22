@@ -98,7 +98,7 @@ function hash(value: string): number {
 
 function coverFromTemplate(templateId: string, count: number, tint = CATEGORY_TINTS.Guide): BlogCover {
   const template = STARTER_TEMPLATES.find((t) => t.id === templateId) ?? STARTER_TEMPLATES[0];
-  const { width, height, shotUrls } = templatePreview(template, "appStore");
+  const { width, height, shotUrls } = templatePreview(template);
   return { name: template.name, width, height, tint, shots: shotUrls.slice(0, count) };
 }
 

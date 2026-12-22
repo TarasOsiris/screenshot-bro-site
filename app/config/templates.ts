@@ -1,159 +1,129 @@
-// The starter templates bundled with the app (`Templates.bundle`), as the
-// home page's Templates section shows them. Each image in
-// public/template-gallery/ is an export of the real template, rendered through
-// the app's MCP server with TT Tracker screenshots in the device frames.
-// `<id>/<n>.webp` are the first phone row's first `shots` columns, one image
-// per App Store screenshot; the thumb joins its first three. `columns`, `width`
-// and `height` describe that row as the template ships it.
-//
-// `android` is the template's "Android Phone" row: `<id>/android-<n>.webp` and
-// `thumbs/<id>-android.webp`, exported through the Windows port's MCP server
-// with TT Tracker's Play Store screenshots (captured on a 1080×2160 emulator).
-// Google Play's own phone row is its first row, so its plain images are the
-// same Android export.
-//
-// Duo Showcase is left out: its folded/unfolded iPhone Duo frames only take a
-// screenshot in the first device of a column, so an export shows empty frames.
-// Sports has no Android preview: its Android row wraps the headline into the
-// pills below it.
+// Phone rows from Screenshot Bro's bundled templates. The app renders up to
+// six screenshots per row. Each thumbnail shows the first three screenshots.
 export type TemplateStore = "appStore" | "googlePlay";
 
-export type TemplateRowPreview = {
+type PhoneRow = {
   columns: number;
   width: number;
   height: number;
-  shots: number;
+};
+
+export type StarterTemplate = {
+  id: string;
+  name: string;
+} & ({ appStore: PhoneRow; googlePlay?: PhoneRow } | { appStore?: never; googlePlay: PhoneRow });
+
+export type TemplatePreview = PhoneRow & {
   shotWidth: number;
   shotHeight: number;
   thumbWidth: number;
   thumbHeight: number;
-};
-
-export type StarterTemplate = TemplateRowPreview & {
-  id: string;
-  name: string;
-  android?: { columns: number; height: number };
-};
-
-export type TemplatePreview = TemplateRowPreview & {
   shotUrls: string[];
   thumbUrl: string;
 };
 
-const MAX_SHOTS = 6;
-const ANDROID_WIDTH = 1080;
-
-export const STARTER_TEMPLATES: StarterTemplate[] = [
-  { id: "amethyst", name: "Amethyst", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 10, height: 2160 } },
-  { id: "aqua-motion", name: "Aqua Motion", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "arctic-glass", name: "Arctic Glass", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "atelier", name: "Atelier", columns: 3, width: 1242, height: 2688, shots: 3, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 3, height: 1920 } },
-  { id: "aurora", name: "Aurora", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "bauhaus-studio", name: "Bauhaus Studio", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "blueprint", name: "Blueprint", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "candy-pop", name: "Candy Pop", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "citrus-pop", name: "Citrus Pop", columns: 5, width: 1290, height: 2796, shots: 5, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 5, height: 2160 } },
-  { id: "clean", name: "Clean", columns: 5, width: 1206, height: 2622, shots: 5, shotWidth: 460, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 5, height: 2160 } },
-  { id: "clean-2", name: "Clean 2", columns: 5, width: 1206, height: 2622, shots: 5, shotWidth: 460, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 5, height: 2160 } },
-  { id: "copper-luxe", name: "Copper Luxe", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "cosmic-bloom", name: "Cosmic Bloom", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "crimson", name: "Crimson", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "cyber-grid", name: "Cyber Grid", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "dark-teal", name: "Dark Teal", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "deep-purple", name: "Deep Purple", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "dusk", name: "Dusk", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "editorial-red", name: "Editorial Red", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "emerald", name: "Emerald", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "emerald-navy", name: "Emerald Navy", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "forest", name: "Forest", columns: 6, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 6, height: 2160 } },
-  { id: "forma", name: "Forma", columns: 3, width: 1242, height: 2688, shots: 3, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 3, height: 1920 } },
-  { id: "golden", name: "Golden", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 10, height: 2160 } },
-  { id: "google-play", name: "Google Play", columns: 3, width: 1080, height: 1920, shots: 3, shotWidth: 562, shotHeight: 1000, thumbWidth: 336, thumbHeight: 200, android: { columns: 3, height: 1920 } },
-  { id: "graphite", name: "Graphite", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "green-pink", name: "Green Pink", columns: 6, width: 1206, height: 2622, shots: 6, shotWidth: 460, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 6, height: 2160 } },
-  { id: "ice-blue", name: "Ice Blue", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 10, height: 2160 } },
-  { id: "indigo", name: "Indigo", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 10, height: 2160 } },
-  { id: "indigo-noir", name: "Indigo Noir", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "iris", name: "Iris", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "lavender", name: "Lavender", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "lilac-haze", name: "Lilac Haze", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "midnight", name: "Midnight", columns: 6, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 6, height: 2160 } },
-  { id: "mint-fresh", name: "Mint Fresh", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "monochrome", name: "Monochrome", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "navy", name: "Navy", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "navy-plum", name: "Navy Plum", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "neon-nights", name: "Neon Nights", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "nightfall", name: "Nightfall", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "noir", name: "Noir", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "noir-cobalt", name: "Noir Cobalt", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "obsidian", name: "Obsidian", columns: 9, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "ocean-blue", name: "Ocean Blue", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "onyx", name: "Onyx", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "paper", name: "Paper", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "peach-sorbet", name: "Peach Sorbet", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "purple-gold", name: "Purple Gold", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "rainbow", name: "Rainbow", columns: 10, width: 1206, height: 2622, shots: 6, shotWidth: 460, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 10, height: 2160 } },
-  { id: "royal-blue", name: "Royal Blue", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "sapphire", name: "Sapphire", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "solar-flare", name: "Solar Flare", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "sorbet-split", name: "Sorbet Split", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "sports", name: "Sports", columns: 5, width: 1320, height: 2868, shots: 5, shotWidth: 460, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200 },
-  { id: "steel-blue", name: "Steel Blue", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "still", name: "Still", columns: 3, width: 1242, height: 2688, shots: 3, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 3, height: 1920 } },
-  { id: "sunset", name: "Sunset", columns: 6, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 6, height: 2160 } },
-  { id: "teal-amber", name: "Teal Amber", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "teal-noir", name: "Teal Noir", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "verdant-calm", name: "Verdant Calm", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "violet", name: "Violet", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-  { id: "volt", name: "Volt", columns: 4, width: 1290, height: 2796, shots: 4, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 4, height: 2160 } },
-  { id: "white-indigo", name: "White Indigo", columns: 10, width: 1290, height: 2796, shots: 6, shotWidth: 462, shotHeight: 1000, thumbWidth: 276, thumbHeight: 200, android: { columns: 8, height: 2160 } },
-];
-
+const GALLERY_VERSION = "0e012af7";
 export const DEFAULT_STARTER_TEMPLATE_ID = "aurora";
 
+export const STARTER_TEMPLATES: StarterTemplate[] = [
+  { id: "amethyst", name: "Amethyst", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 10, width: 1080, height: 2160 } },
+  { id: "aqua-motion", name: "Aqua Motion", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "arctic-glass", name: "Arctic Glass", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "atelier", name: "Atelier", appStore: { columns: 3, width: 1242, height: 2688 }, googlePlay: { columns: 3, width: 1080, height: 1920 } },
+  { id: "aurora", name: "Aurora", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "bauhaus-studio", name: "Bauhaus Studio", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "blueprint", name: "Blueprint", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "candy-pop", name: "Candy Pop", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "citrus-pop", name: "Citrus Pop", appStore: { columns: 5, width: 1290, height: 2796 }, googlePlay: { columns: 5, width: 1080, height: 2160 } },
+  { id: "clean", name: "Clean", appStore: { columns: 5, width: 1206, height: 2622 }, googlePlay: { columns: 5, width: 1080, height: 2160 } },
+  { id: "clean-2", name: "Clean 2", appStore: { columns: 5, width: 1206, height: 2622 }, googlePlay: { columns: 5, width: 1080, height: 2160 } },
+  { id: "copper-luxe", name: "Copper Luxe", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "cosmic-bloom", name: "Cosmic Bloom", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "crimson", name: "Crimson", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "cyber-grid", name: "Cyber Grid", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "dark-teal", name: "Dark Teal", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "deep-purple", name: "Deep Purple", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "duo-showcase", name: "Duo Showcase", appStore: { columns: 6, width: 1320, height: 2868 } },
+  { id: "dusk", name: "Dusk", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "editorial-red", name: "Editorial Red", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "emerald", name: "Emerald", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "emerald-navy", name: "Emerald Navy", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "forest", name: "Forest", appStore: { columns: 6, width: 1290, height: 2796 }, googlePlay: { columns: 6, width: 1080, height: 2160 } },
+  { id: "forma", name: "Forma", appStore: { columns: 3, width: 1242, height: 2688 }, googlePlay: { columns: 3, width: 1080, height: 1920 } },
+  { id: "golden", name: "Golden", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 10, width: 1080, height: 2160 } },
+  { id: "google-play", name: "Google Play", googlePlay: { columns: 3, width: 1080, height: 1920 } },
+  { id: "graphite", name: "Graphite", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "green-pink", name: "Green Pink", appStore: { columns: 6, width: 1206, height: 2622 }, googlePlay: { columns: 6, width: 1080, height: 2160 } },
+  { id: "ice-blue", name: "Ice Blue", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 10, width: 1080, height: 2160 } },
+  { id: "indigo", name: "Indigo", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 10, width: 1080, height: 2160 } },
+  { id: "indigo-noir", name: "Indigo Noir", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "iris", name: "Iris", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "lavender", name: "Lavender", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "lilac-haze", name: "Lilac Haze", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "midnight", name: "Midnight", appStore: { columns: 6, width: 1290, height: 2796 }, googlePlay: { columns: 6, width: 1080, height: 2160 } },
+  { id: "mint-fresh", name: "Mint Fresh", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "monochrome", name: "Monochrome", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "navy", name: "Navy", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "navy-plum", name: "Navy Plum", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "neon-nights", name: "Neon Nights", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "nightfall", name: "Nightfall", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "noir", name: "Noir", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "noir-cobalt", name: "Noir Cobalt", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "obsidian", name: "Obsidian", appStore: { columns: 9, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "ocean-blue", name: "Ocean Blue", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "onyx", name: "Onyx", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "paper", name: "Paper", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "peach-sorbet", name: "Peach Sorbet", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "purple-gold", name: "Purple Gold", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "rainbow", name: "Rainbow", appStore: { columns: 10, width: 1206, height: 2622 }, googlePlay: { columns: 10, width: 1080, height: 2160 } },
+  { id: "royal-blue", name: "Royal Blue", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "sapphire", name: "Sapphire", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "solar-flare", name: "Solar Flare", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "sorbet-split", name: "Sorbet Split", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "sports", name: "Sports", appStore: { columns: 5, width: 1320, height: 2868 }, googlePlay: { columns: 5, width: 1080, height: 2160 } },
+  { id: "steel-blue", name: "Steel Blue", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "still", name: "Still", appStore: { columns: 3, width: 1242, height: 2688 }, googlePlay: { columns: 3, width: 1080, height: 1920 } },
+  { id: "sunset", name: "Sunset", appStore: { columns: 6, width: 1290, height: 2796 }, googlePlay: { columns: 6, width: 1080, height: 2160 } },
+  { id: "teal-amber", name: "Teal Amber", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "teal-noir", name: "Teal Noir", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "verdant-calm", name: "Verdant Calm", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "violet", name: "Violet", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+  { id: "volt", name: "Volt", appStore: { columns: 4, width: 1290, height: 2796 }, googlePlay: { columns: 4, width: 1080, height: 2160 } },
+  { id: "white-indigo", name: "White Indigo", appStore: { columns: 10, width: 1290, height: 2796 }, googlePlay: { columns: 8, width: 1080, height: 2160 } },
+];
+
 export function hasTemplatePreview(template: StarterTemplate, store: TemplateStore): boolean {
-  return store === "appStore" || template.android !== undefined;
+  return !!template[store];
 }
 
-// The row a store shows for a template, or undefined when that template has no
-// export for it. Every template has an App Store row.
-export function templatePreview(template: StarterTemplate, store: "appStore"): TemplatePreview;
+// Without a store filter, use the first available row for articles and search results.
+export function templatePreview(template: StarterTemplate): TemplatePreview;
 export function templatePreview(
   template: StarterTemplate,
   store: TemplateStore,
 ): TemplatePreview | undefined;
 export function templatePreview(
   template: StarterTemplate,
-  store: TemplateStore,
+  store: TemplateStore = template.appStore ? "appStore" : "googlePlay",
 ): TemplatePreview | undefined {
-  if (store === "appStore") {
-    return {
-      ...template,
-      shotUrls: shotUrls(template.id, "", template.shots),
-      thumbUrl: `/template-gallery/thumbs/${template.id}.webp`,
-    };
-  }
-  if (!template.android) return undefined;
-  const { columns, height } = template.android;
-  const shots = Math.min(columns, MAX_SHOTS);
-  const shotWidth = Math.floor((ANDROID_WIDTH * 1000) / height);
+  const row = template[store];
+  if (!row) return undefined;
+
+  const android = store === "googlePlay";
+  const shotHeight = 1000;
+  const shotWidth = 2 * Math.round((row.width * shotHeight) / (2 * row.height));
+  const base = `/template-gallery/${template.id}/${android ? "android-" : ""}`;
+  const thumb = `/template-gallery/thumbs/${template.id}${android ? "-android" : ""}`;
   return {
-    columns,
-    width: ANDROID_WIDTH,
-    height,
-    shots,
+    ...row,
     shotWidth,
-    shotHeight: 1000,
+    shotHeight,
     thumbWidth: Math.floor(shotWidth / 5) * 3,
     thumbHeight: 200,
-    shotUrls: shotUrls(template.id, "android-", shots),
-    thumbUrl: `/template-gallery/thumbs/${template.id}-android.webp`,
+    shotUrls: Array.from(
+      { length: Math.min(row.columns, 6) },
+      (_, index) => `${base}${index + 1}.webp?v=${GALLERY_VERSION}`,
+    ),
+    thumbUrl: `${thumb}.webp?v=${GALLERY_VERSION}`,
   };
-}
-
-function shotUrls(id: string, prefix: string, count: number): string[] {
-  return Array.from(
-    { length: count },
-    (_, index) => `/template-gallery/${id}/${prefix}${index + 1}.webp`,
-  );
 }

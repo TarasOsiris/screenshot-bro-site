@@ -90,10 +90,10 @@ function ContentEn() {
       </p>
 
       <ArticleImage
-        src="/docs-help/templates.webp"
+        src="/docs-help/templates.webp?v=0e012af7"
         alt="Screenshot Bro templates row showing multiple App Store screenshot designs in one project"
         width={1600}
-        height={710}
+        height={696}
         caption="The strongest Figma template ideas are the ones you can turn into a repeatable screenshot system."
       />
 

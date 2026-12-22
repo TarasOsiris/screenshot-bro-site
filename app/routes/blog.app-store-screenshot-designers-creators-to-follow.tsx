@@ -82,9 +82,9 @@ function ScreenshotPreviewGrid() {
       caption: "Keep the visual system consistent.",
     },
     {
-      src: "/screenshots/03_screenshot-720.webp",
-      alt: "Screenshot Bro export showing another App Store screenshot variation from the same set",
-      caption: "Build a set you can update later.",
+      src: "/screenshots/03_screenshot-720.webp?v=0e012af7",
+      alt: "The template picker in the New Project window on Mac",
+      caption: "Choose a template for the whole set.",
     },
   ];
 
@@ -273,10 +273,10 @@ function ContentEn() {
       </p>
 
       <ArticleImage
-        src="/docs-help/templates.webp"
+        src="/docs-help/templates.webp?v=0e012af7"
         alt="Screenshot Bro templates row showing multiple screenshot designs in one project"
         width={1600}
-        height={710}
+        height={696}
         caption="A good social reference becomes useful when it can be rebuilt as a template row, not just admired as a one-off design."
       />
 

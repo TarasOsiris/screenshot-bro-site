@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import type { Route } from "./+types/templates";
 import { ContentLayout } from "~/components/ContentLayout";
@@ -20,7 +20,7 @@ import {
 // same real exports in public/template-gallery/ (see config/templates.ts).
 const COUNT = STARTER_TEMPLATES.length;
 const TITLE = `${COUNT} App Store & Google Play Templates — ${SITE_NAME}`;
-const DESCRIPTION = `Browse ${COUNT} App Store and Google Play screenshot templates built into Screenshot Bro. Every preview is a real export; start from any and swap in your shots.`;
+const DESCRIPTION = `Browse ${COUNT} App Store and Google Play screenshot templates built into Screenshot Bro. Choose a layout and replace the sample screens with your own.`;
 const PREVIEW_SHOTS = 3;
 
 export const meta: Route.MetaFunction = ({ matches }) =>
@@ -46,7 +46,7 @@ const ITEM_LIST_JSON_LD = JSON.stringify({
     position: index + 1,
     name: template.name,
     url: `${SITE_URL}/templates#${template.id}`,
-    image: `${SITE_URL}${templatePreview(template, "appStore").shotUrls[0]}`,
+    image: `${SITE_URL}${templatePreview(template).shotUrls[0]}`,
   })),
 });
 
@@ -59,6 +59,22 @@ export default function Templates() {
   const [store, setStore] = useState<TemplateStore>("appStore");
   const templates = STARTER_TEMPLATES.filter((template) => hasTemplatePreview(template, store));
 
+  // A direct link can point to a template that only the other store offers.
+  useEffect(() => {
+    function openLinkedTemplate() {
+      const id = window.location.hash.slice(1);
+      if (!id || document.getElementById(id)) return;
+      const template = STARTER_TEMPLATES.find((item) => item.id === id);
+      if (!template) return;
+      setStore(template.appStore ? "appStore" : "googlePlay");
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    }
+
+    openLinkedTemplate();
+    window.addEventListener("hashchange", openLinkedTemplate);
+    return () => window.removeEventListener("hashchange", openLinkedTemplate);
+  }, []);
+
   return (
     <ContentLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: BREADCRUMB_JSON_LD }} />
@@ -70,15 +86,18 @@ export default function Templates() {
             {COUNT} screenshot templates, ready for your app
           </h1>
           <p className="mt-5 text-lg text-ink/60 leading-relaxed text-balance">
-            Every project in {SITE_NAME} can start from a finished design — headlines, backgrounds
-            and device frames already laid out. Each preview below is a real export from the app with
-            only the screenshots swapped in. Change any color, font or line of copy afterwards.
+            Pick a template in {SITE_NAME} and replace the sample screens with your own.
+            Customize the headlines, colors, and device frames to match your app.
           </p>
         </section>
 
         <div className="mt-10 flex justify-center">
           <TemplateStoreSwitch store={store} onChange={setStore} label="Choose a store to preview" />
         </div>
+
+        <p className="mt-3 text-center text-sm text-ink/60" aria-live="polite">
+          {templates.length} of {COUNT} templates for {store === "appStore" ? "iPhone" : "Android"}
+        </p>
 
         <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {templates.map((template, index) => {

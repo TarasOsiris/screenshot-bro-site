@@ -92,9 +92,7 @@ function shuffled<T>(items: T[]): T[] {
   return copy;
 }
 
-// Every image here is an export of the app's own bundled template, rendered
-// through the app's MCP server with real app screenshots in the frames — so
-// the gallery shows exactly what "New project from template" produces.
+// The gallery uses the same sample screens as the New Project window.
 //
 // While the section is on screen the gallery cycles through the templates in a
 // per-visit random order. It holds still while the pointer or focus is inside

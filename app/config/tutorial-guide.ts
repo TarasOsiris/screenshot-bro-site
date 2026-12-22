@@ -159,10 +159,10 @@ export const GUIDE_STEPS: GuideStep[] = [
         caption: "Two rows, two device sizes, one canvas.",
       },
       {
-        src: "/docs-help/templates.webp",
+        src: "/docs-help/templates.webp?v=0e012af7",
         alt: "A single row of screenshots side by side, each with its own headline and device frame",
         width: 1600,
-        height: 710,
+        height: 696,
         caption: "Inside a row, each column is one image you'll upload.",
       },
     ],

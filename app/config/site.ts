@@ -630,8 +630,8 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
     caption: "Export the whole project at once",
   },
   {
-    src: "/screenshots/03_screenshot.webp",
-    alt: "Template picker showing multiple built-in layout templates for iPhone and iPad",
+    src: "/screenshots/03_screenshot.webp?v=0e012af7",
+    alt: "The New Project window on Mac with the Minimal and Playful template collections",
     caption: "Pick from built-in templates",
   },
   {
