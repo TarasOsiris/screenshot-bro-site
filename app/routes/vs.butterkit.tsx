@@ -438,11 +438,11 @@ export default function ButterKitComparison() {
         write the copy.
       </p>
 
-      <h3>&quot;$99 once versus {WEB_PRO_LIFETIME_PRICE} to {PRO_LIFETIME.price} — isn&apos;t that the whole story?&quot;</h3>
+      <h3>&quot;$99 once versus {PRO_LIFETIME.price} once — isn&apos;t that the whole story?&quot;</h3>
       <p>
         ButterKit deserves credit for a simple offer: $99 on the page, with the
-        refund window and the five-Mac allowance. {SITE_NAME}&apos;s Pro is {PRO_LIFETIME.price}
-        lifetime on the App Store or {WEB_PRO_LIFETIME_PRICE} once on the web, but a web unlock
+        refund window and the five-Mac allowance. {SITE_NAME}&apos;s Pro Lifetime is {PRO_LIFETIME.price}
+        on the App Store and {WEB_PRO_LIFETIME_PRICE} on the web, but a web unlock
         activates one copy. And the numbers are not comparing the same thing: {SITE_NAME}&apos;s free tier is a
         permanent, watermark-free way to ship a one-project listing including both
         store uploads, so for a small app the comparison is $99 against nothing.

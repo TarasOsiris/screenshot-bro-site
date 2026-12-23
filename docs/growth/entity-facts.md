@@ -34,8 +34,8 @@ Last reviewed: 2026-08-20.
 | Sister product | Screenshot Bro Web — https://screenshotbro.com — **unverified (2026-08-20): nothing on screenshotbro.app links to it; confirm it exists or delete this row before using it anywhere** |
 
 **Pricing** — free tier (no signup, no expiry) plus a paid Pro unlock. US
-prices, as published on /pricing (Nov 2026): App Store Pro Monthly $4.99/month,
-Pro Yearly $29.99/year, Pro Lifetime $59.99; web purchase (direct Mac download
+prices, as published on /pricing (Dec 2026): App Store Pro Monthly $2/month,
+Pro Yearly $10/year, Pro Lifetime $30; web purchase (direct Mac download
 and Windows beta) Pro Lifetime $30 one-time. Re-check App Store Connect and the
 checkout at submission time, and keep /pricing (`APP_STORE_PRO_PLANS` and
 `WEB_PRO_LIFETIME_PRICE` in app/config/site.ts) in step with any change.

@@ -24,7 +24,7 @@ import {
 const { monthly: MONTHLY, yearly: YEARLY, lifetime: LIFETIME } = APP_STORE_PRO;
 
 const TITLE = `Pricing — ${SITE_NAME}`;
-const DESCRIPTION = `${SITE_NAME} is free with no trial expiry. Pro is ${WEB_PRO_LIFETIME_PRICE} once on the web, or ${MONTHLY.price}/month, ${YEARLY.price}/year or ${LIFETIME.price} lifetime on the App Store (US prices).`;
+const DESCRIPTION = `${SITE_NAME} is free with no trial expiry. Pro is ${MONTHLY.price}/month, ${YEARLY.price}/year or ${LIFETIME.price} lifetime on the App Store, or ${WEB_PRO_LIFETIME_PRICE} once on the web (US prices).`;
 
 export const meta: Route.MetaFunction = ({ matches }) =>
   mergeMeta(matches, [
@@ -121,7 +121,7 @@ export default function Pricing() {
           </h1>
           <p className="mt-5 text-lg text-ink/60 leading-relaxed max-w-2xl mx-auto text-balance">
             {SITE_NAME} is free to download, with no trial expiry and no signup. Pro lifts the
-            project, row and template limits, from {WEB_PRO_LIFETIME_PRICE} once.
+            project, row and template limits, from {MONTHLY.price} a month or {LIFETIME.price} once.
           </p>
         </section>
 
