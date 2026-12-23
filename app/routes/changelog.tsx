@@ -103,9 +103,10 @@ function withPeriod(text: string) {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     version: "4.31",
-    date: "December 22, 2026",
-    title: "Faster Export and Editing",
+    date: "December 23, 2026",
+    title: "Redesigned Templates and Faster Exports",
     changes: [
+      { type: "improved", text: "All 64 starter templates have new layouts, colors, and captions. The previews show sample screens. Your new project has empty frames for your screenshots" },
       { type: "improved", text: "Mac exports render screenshots on the GPU, which makes them faster, most of all when shapes have shadows" },
       { type: "improved", text: "In large projects, typing, undo, switching languages, and adding, moving or deleting shapes take about half the work per change, and the editor uses less memory" },
       { type: "improved", text: "Zooming and scrolling through a long project do less work for each row" },
@@ -1020,7 +1021,7 @@ export default function Changelog() {
           </p>
         </div>
 
-        <div className="space-y-12">
+        <div lang="en" dir="ltr" className="space-y-12">
           {CHANGELOG.map((entry, index) => {
             const latest = index === 0;
             const body = (
