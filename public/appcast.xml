@@ -4,6 +4,23 @@
         <title>Screenshot Bro</title>
         <link>https://screenshotbro.app</link>
         <item>
+            <title>4.31</title>
+            <pubDate>Wed, 23 Dec 2026 15:56:40 +0200</pubDate>
+            <link>https://screenshotbro.app</link>
+            <sparkle:fullReleaseNotesLink>https://screenshotbro.app/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>178</sparkle:version>
+            <sparkle:shortVersionString>4.31</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<ul>
+<li>All 64 starter templates have new layouts, colors, and typography. Pick a design, add your screenshots, and edit each headline and decoration.</li>
+<li>Large projects respond faster as you edit.</li>
+<li>You can switch projects while a template loads.</li>
+<li>Exports now keep empty screenshots clear of shapes from the previous screenshot.</li>
+</ul>
+]]></description>
+            <enclosure url="https://downloads.screenshotbro.app/ScreenshotBro-4.31-178.dmg" length="61416647" type="application/octet-stream" sparkle:edSignature="dGus8j4OIO2EzB3R1d4DOq+I97X7yKZWAHLRNQMzUnhsLYGjAJF2mxKCI6vg5bfbJI76PL+4kuVdTmrqeIrLAg=="/>
+        </item>
+        <item>
             <title>4.30</title>
             <pubDate>Mon, 07 Dec 2026 21:01:52 +0200</pubDate>
             <link>https://screenshotbro.app</link>
@@ -41,24 +58,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://downloads.screenshotbro.app/ScreenshotBro-4.29-173.dmg" length="56086264" type="application/octet-stream" sparkle:edSignature="lyCukz82LyIarIEUfEfNGatedwSVOBRWkL9GXInmnoVHvQiRIGWLBPenr/mf0QQwRF1k5zDm7RzEns0FnXAUCQ=="/>
-        </item>
-        <item>
-            <title>4.28</title>
-            <pubDate>Mon, 09 Nov 2026 16:10:56 +0200</pubDate>
-            <link>https://screenshotbro.app</link>
-            <sparkle:fullReleaseNotesLink>https://screenshotbro.app/changelog</sparkle:fullReleaseNotesLink>
-            <sparkle:version>170</sparkle:version>
-            <sparkle:shortVersionString>4.28</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<ul>
-<li>Experiments: upload screenshots straight into an App Store product page optimization experiment. Pick or create one, create or replace a treatment, then submit it or start it when the upload finishes.</li>
-<li>Upload Product Page Header and Search Results artwork (iOS 27) to your version, a custom product page or an experiment, with editor presets for those sizes.</li>
-<li>Collapse or expand every row at once from the View menu, the row menu, or by Option-clicking a row&#8217;s chevron.</li>
-<li>Retrying a failed upload no longer renders your screenshots again, and the done screen has Back to upload another selection.</li>
-<li>Row variants from the A/B testing beta are replaced by the new Experiment destination; existing variant rows open as ordinary rows.</li>
-</ul>
-]]></description>
-            <enclosure url="https://downloads.screenshotbro.app/ScreenshotBro-4.28-170.dmg" length="56058897" type="application/octet-stream" sparkle:edSignature="B9y9smj1fAhW+w8i0cfGxSnsRu82is4t6f7wckcQaKmB65Qq6MPHoPVTM63vk66KgG1wQg9tQdvYT45Wr61gBQ=="/>
         </item>
     </channel>
 </rss>
