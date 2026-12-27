@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.screenshot-sizes-app-store-google-play";
 import { ContentLayout } from "~/components/ContentLayout";
 import { BlogCTA } from "~/components/BlogCTA";
@@ -84,6 +85,10 @@ function ContentEn() {
         accepts a range of sizes constrained by aspect ratio. This is the
         full reference for both, current as of April 2026.
       </p>
+
+      <ToolCallout tool="app-store-screenshot-size-checker">
+        Drop your files to see which store sizes they match, and fix the wrong ones in your browser.
+      </ToolCallout>
 
       <h2>Apple App Store</h2>
       <p>
@@ -303,8 +308,7 @@ function ContentEn() {
         </li>
         <li>
           The longest side cannot be more than{" "}
-          <strong>twice the length</strong> of the shortest side (so the
-          aspect ratio sits between 1:2 and 2:1).
+          <strong>2.3 times the length</strong> of the shortest side.
         </li>
         <li>
           Recommended: <strong>1080 x 1920</strong> (portrait) or{" "}
@@ -322,11 +326,11 @@ function ContentEn() {
       <ul>
         <li>
           <strong>7-inch tablet:</strong> recommended{" "}
-          <strong>1200 x 1920</strong>.
+          <strong>1080 x 1920</strong>.
         </li>
         <li>
           <strong>10-inch tablet:</strong> recommended{" "}
-          <strong>1600 x 2560</strong>.
+          <strong>1440 x 2560</strong>.
         </li>
       </ul>
 
@@ -385,12 +389,12 @@ function ContentEn() {
           <tr>
             <td>Tablet (small)</td>
             <td>1668 x 2388 (11" iPad)</td>
-            <td>1200 x 1920 (7-inch)</td>
+            <td>1080 x 1920 (7-inch)</td>
           </tr>
           <tr>
             <td>Tablet (large)</td>
             <td>2064 x 2752 (13" iPad)</td>
-            <td>1600 x 2560 (10-inch)</td>
+            <td>1440 x 2560 (10-inch)</td>
           </tr>
           <tr>
             <td>Desktop</td>
@@ -667,7 +671,7 @@ function ContentEs() {
           Cada lado debe medir entre <strong>320 px y 3840 px</strong>.
         </li>
         <li>
-          El lado más largo no puede medir más del <strong>doble de la longitud</strong> del lado más corto (por lo que la relación de aspecto se sitúa entre 1:2 y 2:1).
+          El lado más largo no puede medir más de <strong>2,3 veces la longitud</strong> del lado más corto.
         </li>
         <li>
           Recomendado: <strong>1080 x 1920</strong> (vertical) o <strong>1920 x 1080</strong> (horizontal).
@@ -680,10 +684,10 @@ function ContentEs() {
       </p>
       <ul>
         <li>
-          <strong>Tablet de 7 pulgadas:</strong> recomendado <strong>1200 x 1920</strong>.
+          <strong>Tablet de 7 pulgadas:</strong> recomendado <strong>1080 x 1920</strong>.
         </li>
         <li>
-          <strong>Tablet de 10 pulgadas:</strong> recomendado <strong>1600 x 2560</strong>.
+          <strong>Tablet de 10 pulgadas:</strong> recomendado <strong>1440 x 2560</strong>.
         </li>
       </ul>
 
@@ -737,12 +741,12 @@ function ContentEs() {
           <tr>
             <td>Tablet (pequeña)</td>
             <td>1668 x 2388 (iPad de 11")</td>
-            <td>1200 x 1920 (7 pulgadas)</td>
+            <td>1080 x 1920 (7 pulgadas)</td>
           </tr>
           <tr>
             <td>Tablet (grande)</td>
             <td>2064 x 2752 (iPad de 13")</td>
-            <td>1600 x 2560 (10 pulgadas)</td>
+            <td>1440 x 2560 (10 pulgadas)</td>
           </tr>
           <tr>
             <td>Escritorio</td>
@@ -1004,7 +1008,7 @@ function ContentZh() {
           每条边必须介于 <strong>320 像素和 3840 像素</strong> 之间。
         </li>
         <li>
-          最长边不能超过最短边长度的 <strong>两倍</strong>（因此宽高比处于 1:2 和 2:1 之间）。
+          最长边不能超过最短边长度的 <strong>2.3 倍</strong>。
         </li>
         <li>
           推荐尺寸：<strong>1080 x 1920</strong>（竖屏）或 <strong>1920 x 1080</strong>（横屏）。
@@ -1017,10 +1021,10 @@ function ContentZh() {
       </p>
       <ul>
         <li>
-          <strong>7 英寸平板电脑：</strong> 推荐 <strong>1200 x 1920</strong>。
+          <strong>7 英寸平板电脑：</strong> 推荐 <strong>1080 x 1920</strong>。
         </li>
         <li>
-          <strong>10 英寸平板电脑：</strong> 推荐 <strong>1600 x 2560</strong>。
+          <strong>10 英寸平板电脑：</strong> 推荐 <strong>1440 x 2560</strong>。
         </li>
       </ul>
 
@@ -1074,12 +1078,12 @@ function ContentZh() {
           <tr>
             <td>平板电脑 (小)</td>
             <td>1668 x 2388 (11 英寸 iPad)</td>
-            <td>1200 x 1920 (7 英寸)</td>
+            <td>1080 x 1920 (7 英寸)</td>
           </tr>
           <tr>
             <td>平板电脑 (大)</td>
             <td>2064 x 2752 (13 英寸 iPad)</td>
-            <td>1600 x 2560 (10 英寸)</td>
+            <td>1440 x 2560 (10 英寸)</td>
           </tr>
           <tr>
             <td>桌面端</td>
@@ -1341,7 +1345,7 @@ function ContentHi() {
           प्रत्येक पक्ष <strong>320 px और 3840 px</strong> के बीच होना चाहिए।
         </li>
         <li>
-          सबसे लंबा पक्ष सबसे छोटे पक्ष की लंबाई के <strong>दोगुने</strong> से अधिक नहीं हो सकता है (तो पहलू अनुपात 1:2 और 2:1 के बीच रहता है)।
+          सबसे लंबा पक्ष सबसे छोटे पक्ष की लंबाई के <strong>2.3 गुने</strong> से अधिक नहीं हो सकता है।
         </li>
         <li>
           अनुशंसित: <strong>1080 x 1920</strong> (पोर्ट्रेट) या <strong>1920 x 1080</strong> (लैंडस्केप)।
@@ -1354,10 +1358,10 @@ function ContentHi() {
       </p>
       <ul>
         <li>
-          <strong>7-इंच टैबलेट:</strong> अनुशंसित <strong>1200 x 1920</strong>.
+          <strong>7-इंच टैबलेट:</strong> अनुशंसित <strong>1080 x 1920</strong>.
         </li>
         <li>
-          <strong>10-इंच टैबलेट:</strong> अनुशंसित <strong>1600 x 2560</strong>.
+          <strong>10-इंच टैबलेट:</strong> अनुशंसित <strong>1440 x 2560</strong>.
         </li>
       </ul>
 
@@ -1411,12 +1415,12 @@ function ContentHi() {
           <tr>
             <td>टैबलेट (छोटा)</td>
             <td>1668 x 2388 (11" iPad)</td>
-            <td>1200 x 1920 (7-इंच)</td>
+            <td>1080 x 1920 (7-इंच)</td>
           </tr>
           <tr>
             <td>टैबलेट (बड़ा)</td>
             <td>2064 x 2752 (13" iPad)</td>
-            <td>1600 x 2560 (10-इंच)</td>
+            <td>1440 x 2560 (10-इंच)</td>
           </tr>
           <tr>
             <td>डेस्कटॉप</td>
@@ -1678,7 +1682,7 @@ function ContentFr() {
           Chaque côté doit mesurer entre <strong>320 px et 3840 px</strong>.
         </li>
         <li>
-          Le côté le plus long ne peut pas dépasser <strong>le double de la longueur</strong> du côté le plus court (le ratio d'aspect se situe donc entre 1:2 et 2:1).
+          Le côté le plus long ne peut pas dépasser <strong>2,3 fois la longueur</strong> du côté le plus court.
         </li>
         <li>
           Recommandé : <strong>1080 x 1920</strong> (portrait) ou <strong>1920 x 1080</strong> (paysage).
@@ -1691,10 +1695,10 @@ function ContentFr() {
       </p>
       <ul>
         <li>
-          <strong>Tablette 7 pouces :</strong> recommandé <strong>1200 x 1920</strong>.
+          <strong>Tablette 7 pouces :</strong> recommandé <strong>1080 x 1920</strong>.
         </li>
         <li>
-          <strong>Tablette 10 pouces :</strong> recommandé <strong>1600 x 2560</strong>.
+          <strong>Tablette 10 pouces :</strong> recommandé <strong>1440 x 2560</strong>.
         </li>
       </ul>
 
@@ -1748,12 +1752,12 @@ function ContentFr() {
           <tr>
             <td>Tablette (petite)</td>
             <td>1668 x 2388 (iPad 11")</td>
-            <td>1200 x 1920 (7 pouces)</td>
+            <td>1080 x 1920 (7 pouces)</td>
           </tr>
           <tr>
             <td>Tablette (grande)</td>
             <td>2064 x 2752 (iPad 13")</td>
-            <td>1600 x 2560 (10 pouces)</td>
+            <td>1440 x 2560 (10 pouces)</td>
           </tr>
           <tr>
             <td>Ordinateur de bureau</td>
@@ -2015,7 +2019,7 @@ function ContentAr() {
           يجب أن يتراوح طول كل ضلع بين <strong>320 بكسل و3840 بكسل</strong>.
         </li>
         <li>
-          لا يمكن أن يكون الضلع الأطول أكثر من <strong>ضعف طول</strong> الضلع الأقصر (لذا فإن نسبة العرض إلى الارتفاع تتراوح بين 1:2 و 2:1).
+          لا يمكن أن يكون الضلع الأطول أكثر من <strong>2.3 مرة طول</strong> الضلع الأقصر.
         </li>
         <li>
           موصى به: <strong>1080 x 1920</strong> (طولي) أو <strong>1920 x 1080</strong> (عرضي).
@@ -2028,10 +2032,10 @@ function ContentAr() {
       </p>
       <ul>
         <li>
-          <strong>جهاز لوحي مقاس 7 بوصة:</strong> موصى به <strong>1200 x 1920</strong>.
+          <strong>جهاز لوحي مقاس 7 بوصة:</strong> موصى به <strong>1080 x 1920</strong>.
         </li>
         <li>
-          <strong>جهاز لوحي مقاس 10 بوصة:</strong> موصى به <strong>1600 x 2560</strong>.
+          <strong>جهاز لوحي مقاس 10 بوصة:</strong> موصى به <strong>1440 x 2560</strong>.
         </li>
       </ul>
 
@@ -2085,12 +2089,12 @@ function ContentAr() {
           <tr>
             <td>جهاز لوحي (صغير)</td>
             <td>1668 x 2388 (iPad مقاس 11 بوصة)</td>
-            <td>1200 x 1920 (مقاس 7 بوصة)</td>
+            <td>1080 x 1920 (مقاس 7 بوصة)</td>
           </tr>
           <tr>
             <td>جهاز لوحي (كبير)</td>
             <td>2064 x 2752 (iPad مقاس 13 بوصة)</td>
-            <td>1600 x 2560 (مقاس 10 بوصة)</td>
+            <td>1440 x 2560 (مقاس 10 بوصة)</td>
           </tr>
           <tr>
             <td>سطح المكتب</td>

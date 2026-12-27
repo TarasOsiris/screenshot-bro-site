@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.how-many-app-store-screenshots";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
@@ -104,6 +105,10 @@ export default function BlogPost() {
         <em> actually</em> upload. This guide answers both for the App Store and
         Google Play in 2026.
       </p>
+
+      <ToolCallout tool="app-store-screenshot-statistics">
+        We counted the screenshots of 2,399 top free apps. The median is 7, and 12% use all 10 places.
+      </ToolCallout>
 
       <h2>The Limits</h2>
       <table>

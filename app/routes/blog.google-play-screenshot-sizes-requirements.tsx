@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.google-play-screenshot-sizes-requirements";
 import { BlogCTA } from "~/components/BlogCTA";
 import { BlogPostHeader } from "~/components/BlogPostHeader";
@@ -131,6 +132,10 @@ function ContentEn() {
         updating your listing does not become a manual file chase.
       </p>
 
+      <ToolCallout tool="app-store-screenshot-size-checker">
+        Check your files against the Google Play rules, and remove an alpha channel in your browser.
+      </ToolCallout>
+
       <h2>Quick Requirements</h2>
       <table>
         <thead>
@@ -154,7 +159,7 @@ function ContentEn() {
           </tr>
           <tr>
             <td>General aspect ratio</td>
-            <td>The longest side cannot be more than twice the shortest side</td>
+            <td>The longest side cannot be more than 2.3 times the shortest side</td>
           </tr>
           <tr>
             <td>Large screens</td>
@@ -181,7 +186,7 @@ function ContentEn() {
         practical export size is <strong>1080 x 1920</strong> for portrait
         screenshots or <strong>1920 x 1080</strong> for landscape
         screenshots. Stay within the 320-3840 px bounds and keep the
-        longest side no more than twice the shortest side.
+        longest side no more than 2.3 times the shortest side.
       </p>
       <p>
         For marketing screenshots, avoid tiny captions. Play surfaces can
@@ -315,7 +320,7 @@ function ContentEs() {
           </tr>
           <tr>
             <td>Relación de aspecto general</td>
-            <td>El lado más largo no puede medir más del doble que el lado más corto</td>
+            <td>El lado más largo no puede medir más de 2,3 veces la longitud del lado más corto</td>
           </tr>
           <tr>
             <td>Pantallas grandes</td>
@@ -337,7 +342,7 @@ function ContentEs() {
 
       <h2>Capturas de pantalla para teléfonos</h2>
       <p>
-        Las capturas de pantalla para teléfonos son el tipo de captura predeterminado en Play Store para la mayoría de las aplicaciones de Android. Google acepta dimensiones flexibles, pero un tamaño de exportación práctico es <strong>1080 x 1920</strong> para capturas verticales o <strong>1920 x 1080</strong> para capturas horizontales. Mantente dentro de los límites de 320 a 3840 px y asegúrate de que el lado más largo no sea más del doble que el más corto.
+        Las capturas de pantalla para teléfonos son el tipo de captura predeterminado en Play Store para la mayoría de las aplicaciones de Android. Google acepta dimensiones flexibles, pero un tamaño de exportación práctico es <strong>1080 x 1920</strong> para capturas verticales o <strong>1920 x 1080</strong> para capturas horizontales. Mantente dentro de los límites de 320 a 3840 px y asegúrate de que el lado más largo no sea más de 2,3 veces la longitud del más corto.
       </p>
       <p>
         Para las capturas de marketing, evita subtítulos diminutos. Las superficies de Play pueden recortar, cambiar el tamaño o mostrar capturas en diferentes contextos, por lo que la interfaz de la aplicación y el título deben ser legibles incluso al reducir su tamaño.
@@ -440,7 +445,7 @@ function ContentZh() {
           </tr>
           <tr>
             <td>一般宽高比</td>
-            <td>最长边不能超过最短边的两倍</td>
+            <td>最长边不能超过最短边的2.3 倍</td>
           </tr>
           <tr>
             <td>大屏幕</td>
@@ -462,7 +467,7 @@ function ContentZh() {
 
       <h2>手机屏幕截图</h2>
       <p>
-        手机截图是大多数 Android 应用在 Play 商店的默认截图类型。Google 接受灵活的尺寸，但在实际操作中，推荐的导出尺寸是：竖屏截图使用 <strong>1080 x 1920</strong>，横屏截图使用 <strong>1920 x 1080</strong>。确保尺寸在 320–3840 像素之间，且最长边不超过最短边的两倍。
+        手机截图是大多数 Android 应用在 Play 商店的默认截图类型。Google 接受灵活的尺寸，但在实际操作中，推荐的导出尺寸是：竖屏截图使用 <strong>1080 x 1920</strong>，横屏截图使用 <strong>1920 x 1080</strong>。确保尺寸在 320–3840 像素之间，且最长边不超过最短边的2.3 倍。
       </p>
       <p>
         对于宣传截图，应避免使用过小的文字说明。Play 商店的展示界面可能会对截图进行裁剪、缩放，或在不同的场景下展示，因此应用的 UI 和标题必须在缩小后依然清晰可见。
@@ -565,7 +570,7 @@ function ContentHi() {
           </tr>
           <tr>
             <td>सामान्य पहलू अनुपात (Aspect Ratio)</td>
-            <td>सबसे लंबी भुजा सबसे छोटी भुजा के दोगुने से अधिक नहीं हो सकती</td>
+            <td>सबसे लंबी भुजा सबसे छोटी भुजा की लंबाई के 2.3 गुने से अधिक नहीं हो सकती</td>
           </tr>
           <tr>
             <td>बड़ी स्क्रीन</td>
@@ -587,7 +592,7 @@ function ContentHi() {
 
       <h2>फ़ोन स्क्रीनशॉट</h2>
       <p>
-        अधिकांश Android ऐप्स के लिए फ़ोन स्क्रीनशॉट डिफ़ॉल्ट Play Store स्क्रीनशॉट प्रकार हैं। Google लचीले आयामों को स्वीकार करता है, लेकिन एक व्यावहारिक निर्यात आकार पोर्ट्रेट स्क्रीनशॉट के लिए <strong>1080 x 1920</strong> या लैंडस्केप स्क्रीनशॉट के लिए <strong>1920 x 1080</strong> है। 320-3840 px की सीमा के भीतर रहें और सबसे लंबी भुजा को सबसे छोटी भुजा के दोगुने से अधिक न रखें।
+        अधिकांश Android ऐप्स के लिए फ़ोन स्क्रीनशॉट डिफ़ॉल्ट Play Store स्क्रीनशॉट प्रकार हैं। Google लचीले आयामों को स्वीकार करता है, लेकिन एक व्यावहारिक निर्यात आकार पोर्ट्रेट स्क्रीनशॉट के लिए <strong>1080 x 1920</strong> या लैंडस्केप स्क्रीनशॉट के लिए <strong>1920 x 1080</strong> है। 320-3840 px की सीमा के भीतर रहें और सबसे लंबी भुजा को सबसे छोटी भुजा की लंबाई के 2.3 गुने से अधिक न रखें।
       </p>
       <p>
         मार्केटिंग स्क्रीनशॉट के लिए, छोटे कैप्शन से बचें। Play की सतहें स्क्रीनशॉट को क्रॉप, रीसाइज या विभिन्न संदर्भों में दिखा सकती हैं, इसलिए ऐप UI और हेडलाइन को डाउनस्केलिंग के बाद भी स्पष्ट दिखना चाहिए।
@@ -690,7 +695,7 @@ function ContentFr() {
           </tr>
           <tr>
             <td>Rapport d&apos;aspect général</td>
-            <td>Le côté le plus long ne peut pas dépasser le double du côté le plus court</td>
+            <td>Le côté le plus long ne peut pas dépasser 2,3 fois la longueur du côté le plus court</td>
           </tr>
           <tr>
             <td>Grands écrans</td>
@@ -712,7 +717,7 @@ function ContentFr() {
 
       <h2>Captures d&apos;écran pour téléphone</h2>
       <p>
-        Les captures d&apos;écran pour téléphone sont le type par défaut sur le Play Store pour la plupart des applications Android. Google accepte des dimensions flexibles, mais une taille d&apos;exportation pratique est <strong>1080 x 1920</strong> pour le mode portrait ou <strong>1920 x 1080</strong> pour le mode paysage. Restez dans les limites de 320 à 3840 px et veillez à ce que le côté le plus long ne dépasse pas le double du côté le plus court.
+        Les captures d&apos;écran pour téléphone sont le type par défaut sur le Play Store pour la plupart des applications Android. Google accepte des dimensions flexibles, mais une taille d&apos;exportation pratique est <strong>1080 x 1920</strong> pour le mode portrait ou <strong>1920 x 1080</strong> pour le mode paysage. Restez dans les limites de 320 à 3840 px et veillez à ce que le côté le plus long ne dépasse pas 2,3 fois la longueur du côté le plus court.
       </p>
       <p>
         Pour les captures d&apos;écran marketing, évitez les légendes minuscules. Les interfaces Google Play peuvent recadrer, redimensionner ou afficher les captures dans différents contextes, l&apos;interface utilisateur et le titre doivent donc rester lisibles même après réduction.
@@ -815,7 +820,7 @@ function ContentAr() {
           </tr>
           <tr>
             <td>نسبة العرض إلى الارتفاع العامة</td>
-            <td>لا يمكن أن يكون الجانب الأطول أكثر من ضعف الجانب الأقصر</td>
+            <td>لا يمكن أن يكون الجانب الأطول أكثر من 2.3 مرة من طول الجانب الأقصر</td>
           </tr>
           <tr>
             <td>الشاشات الكبيرة</td>
@@ -837,7 +842,7 @@ function ContentAr() {
 
       <h2>لقطات شاشة الهاتف</h2>
       <p>
-        تعد لقطات شاشة الهاتف هي النوع الافتراضي في Play Store لمعظم تطبيقات Android. تقبل Google أبعادًا مرنة، ولكن مقاس التصدير العملي هو <strong>1080 × 1920</strong> للقطات الرأسية أو <strong>1920 × 1080</strong> للقطات الأفقية. ابقَ ضمن حدود 320-3840 بكسل واحرص على ألا يتجاوز الجانب الأطول ضعف الجانب الأقصر.
+        تعد لقطات شاشة الهاتف هي النوع الافتراضي في Play Store لمعظم تطبيقات Android. تقبل Google أبعادًا مرنة، ولكن مقاس التصدير العملي هو <strong>1080 × 1920</strong> للقطات الرأسية أو <strong>1920 × 1080</strong> للقطات الأفقية. ابقَ ضمن حدود 320-3840 بكسل واحرص على ألا يتجاوز الجانب الأطول 2.3 مرة من طول الجانب الأقصر.
       </p>
       <p>
         بالنسبة للقطات الشاشة التسويقية، تجنب كتابة نصوص توضيحية صغيرة جدًا. قد تقوم واجهات متجر Play باقتصاص لقطات الشاشة أو تغيير حجمها أو عرضها في سياقات مختلفة، لذا يجب أن تظل واجهة التطبيق والعناوين واضحة حتى بعد تصغير الحجم.

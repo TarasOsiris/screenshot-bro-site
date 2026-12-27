@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.device-mockup-generator-app-screenshots";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
@@ -112,6 +113,10 @@ export default function BlogPost() {
         how to generate framed mockups without breaking store resolution
         requirements.
       </p>
+
+      <ToolCallout tool="app-store-screenshot-generator">
+        Put your screens in iPhone, iPad and Android frames in your browser.
+      </ToolCallout>
 
       <h2>Why Framed Mockups Convert</h2>
       <p>

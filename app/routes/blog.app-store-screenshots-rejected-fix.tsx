@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.app-store-screenshots-rejected-fix";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
@@ -172,6 +173,10 @@ function ContentEn() {
       <p>
         App Store screenshot rejections usually fall under metadata accuracy: the screenshots do not accurately represent the app, do not show the app in use, use the wrong device experience, contain unsuitable content, or fail Apple&apos;s technical asset requirements.
       </p>
+
+      <ToolCallout tool="app-store-screenshot-size-checker">
+        Find a wrong size or an alpha channel before App Store Connect does.
+      </ToolCallout>
 
       <h2>The Core Rule: Guideline 2.3</h2>
       <p>

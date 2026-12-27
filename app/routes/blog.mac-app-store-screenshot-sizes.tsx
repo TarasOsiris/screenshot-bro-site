@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.mac-app-store-screenshot-sizes";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
@@ -90,6 +91,10 @@ export default function BlogPost() {
         </a>{" "}
         before uploading.
       </p>
+
+      <ToolCallout tool="app-store-screenshot-size-checker">
+        Change your Mac screenshots to an accepted size in your browser.
+      </ToolCallout>
 
       <h2>Mac App Store Screenshot Sizes</h2>
       <table>

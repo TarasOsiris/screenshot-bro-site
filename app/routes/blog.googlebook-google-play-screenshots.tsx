@@ -20,7 +20,7 @@ const LARGE_SCREEN_RULES = [
   {
     rule: "Aspect ratio",
     value: "16:9 landscape, 9:16 portrait",
-    note: "Exact ratios, not approximations. 16:9 is also inside the general rule that the long side cannot exceed twice the short side.",
+    note: "Exact ratios, not approximations. 16:9 is also inside the general rule that the long side cannot be more than 2.3 times the short side.",
   },
   {
     rule: "Format",
@@ -182,7 +182,7 @@ export default function BlogPost() {
         Two of these are worth dwelling on. The first is the dimension range. The
         large screens section says 1,080 to 7,680 px, but the same page&apos;s general
         requirements say &ldquo;Maximum dimension: 3840px&rdquo; and that the long side
-        &ldquo;can&apos;t be more than twice as long as the minimum dimension.&rdquo;
+        &ldquo;can&apos;t be more than 2.3 times as long as the minimum dimension.&rdquo;
         Google&apos;s page carries both numbers without reconciling them. Rather than
         guess which one the uploader enforces, pick a size that satisfies both:{" "}
         <strong>1920x1080</strong> or <strong>2560x1440</strong> landscape are inside

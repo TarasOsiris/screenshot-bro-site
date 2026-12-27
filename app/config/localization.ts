@@ -95,6 +95,25 @@ export type SectionCopy = {
   description: string;
 };
 
+// Strings of the free tools: the nav link, the home page section and its cards.
+export type ToolCopyKey =
+  | "tools"
+  | "toolsTitle"
+  | "toolsIntro"
+  | "toolGenerator"
+  | "toolGeneratorNote"
+  | "toolChecker"
+  | "toolCheckerNote"
+  | "toolReport"
+  | "toolReportNote"
+  | "toolPreview"
+  | "toolPreviewNote"
+  | "toolIcons"
+  | "toolIconsNote"
+  | "toolGallery"
+  | "toolGalleryNote"
+  | "toolsAll";
+
 export type HomeCopy = {
   locale: LocaleInfo;
   siteTitle: string;
@@ -106,7 +125,7 @@ export type HomeCopy = {
   features: FeatureItem[];
   featureShowcases: FeatureShowcase[];
   workflowSteps: WorkflowStep[];
-  ui: {
+  ui: Record<ToolCopyKey, string> & {
     skipToContent: string;
     blog: string;
     tutorials: string;
@@ -294,6 +313,22 @@ export const EN_HOME_COPY: HomeCopy = {
     ratingSummary: "{rating} average from {count} App Store ratings",
     reviewsHeading: "From App Store reviews",
     showcaseCount: "{count} apps and counting",
+    tools: "Tools",
+    toolsTitle: "Free tools for your store listing",
+    toolsIntro: "Use them in your browser. No account and no watermark.",
+    toolGenerator: "Screenshot generator",
+    toolGeneratorNote: "Make a full set at the exact store sizes",
+    toolChecker: "Screenshot size checker",
+    toolCheckerNote: "Find the store slot for each file and fix wrong sizes",
+    toolReport: "Screenshot report",
+    toolReportNote: "Compare your live listing with the top 100 apps",
+    toolPreview: "Listing preview",
+    toolPreviewNote: "See your icon, name and screenshots in both stores",
+    toolIcons: "App icon generator",
+    toolIconsNote: "Every iOS and Android size from one picture",
+    toolGallery: "Screenshot gallery",
+    toolGalleryNote: "Screenshots of the top App Store apps in 24 categories",
+    toolsAll: "See all tools",
   },
   hero: {
     download: "Download for free",

@@ -33,6 +33,7 @@ registerHooks({
 });
 
 const { BLOG_POSTS } = await import("../app/config/blog.ts");
+const { TOOLS } = await import("../app/config/tools.ts");
 const { COMPARISON_PAGES } = await import("../app/config/comparisons.ts");
 
 const chrome =
@@ -66,6 +67,14 @@ const pages = [
   { name: "tutorials", title: "How to make app screenshots", label: "Tutorials", shots: templateShots("aurora") },
   { name: "vs", title: "Compare screenshot tools", label: "Comparisons", shots: templateShots("arctic-glass") },
   { name: "press", title: "Screenshot Bro press kit", label: "Media resources", shots: showcase(["tennis-tracker-1", "menagerie-1", "captions-bro-1"]) },
+  { name: "tools", title: "Free tools for your store listing", label: "Free tools", detail: "In your browser. No account.", shots: templateShots("citrus-pop") },
+  ...TOOLS.map((tool, index) => ({
+    name: tool.slug,
+    title: tool.name,
+    label: "Free tool",
+    detail: tool.note,
+    shots: templateShots(["paper", "clean", "volt", "aurora", "candy-pop", "sports", "arctic-glass", "indigo"][index % 8]),
+  })),
   ...BLOG_POSTS.map((post) => ({
     name: `blog-${post.slug}`,
     title: post.title,

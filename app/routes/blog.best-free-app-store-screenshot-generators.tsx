@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.best-free-app-store-screenshot-generators";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
@@ -107,6 +108,10 @@ export default function BlogPost() {
         watermark policy, and export caps on the tool&apos;s own site before you
         commit.
       </p>
+
+      <ToolCallout tool="app-store-screenshot-generator">
+        We also have a free generator in the browser, with no account and no watermark.
+      </ToolCallout>
 
       <h2>Free Screenshot Generators at a Glance</h2>
       <table>

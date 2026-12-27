@@ -50,17 +50,24 @@ const build = await import(url.pathToFileURL(BUILD_PATH).href);
 const app = express();
 app.disable("x-powered-by");
 app.use(compression());
-app.use((_req, res, next) => {
+app.use((req, res, next) => {
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) res.setHeader(name, value);
+  // The /embed pages are made for other sites to show in a frame.
+  if (req.path.startsWith("/embed/")) {
+    res.removeHeader("X-Frame-Options");
+    res.setHeader("Content-Security-Policy", "frame-ancestors *");
+  }
   next();
 });
 
 // Fingerprinted Vite output: safe to cache for a year.
 app.use(
   "/assets",
-  express.static(path.join(CLIENT_DIR, "assets"), { immutable: true, maxAge: "1y" }),
+  express.static(path.join(CLIENT_DIR, "assets"), { immutable: true, maxAge: "1y", redirect: false }),
 );
-app.use(express.static(CLIENT_DIR, { cacheControl: false, setHeaders: setStaticCacheHeaders }));
+// `redirect: false`: a folder URL such as /og is a 404 page. The default sends it to
+// /og/, and the root loader sends that back to /og, without an end.
+app.use(express.static(CLIENT_DIR, { cacheControl: false, redirect: false, setHeaders: setStaticCacheHeaders }));
 
 app.use(morgan("tiny"));
 app.all("*", createRequestHandler({ build, mode: process.env.NODE_ENV }));

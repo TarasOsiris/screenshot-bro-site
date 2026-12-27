@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.app-store-screenshots-for-fitness-apps";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
@@ -67,6 +68,10 @@ export default function BlogPost() {
         feature list, win. This guide covers what works for health and fitness
         apps.
       </p>
+
+      <ToolCallout tool="app-store-screenshot-gallery">
+        See the current screenshots of the top 100 free Health & Fitness apps and other categories.
+      </ToolCallout>
 
       <h2>Sell the Outcome, Prove It with the UI</h2>
       <p>

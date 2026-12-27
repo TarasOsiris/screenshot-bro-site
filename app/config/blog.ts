@@ -72,6 +72,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "Android laptops went on sale October 4. No new Play screenshot size — but the Large screens slot most listings leave empty now carries real distribution.",
     date: "2026-10-05",
+    dateModified: "2026-12-27",
     readTime: "9 min read",
     category: "Guide",
     keywords: [
@@ -88,7 +89,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "Apple is adding product page headers, search result assets and an Asset Library to the App Store. What's confirmed and what it changes for screenshots.",
     date: "2026-09-27",
-    dateModified: "2026-10-19",
+    dateModified: "2026-12-27",
     readTime: "10 min read",
     category: "Guide",
     keywords: [
@@ -780,6 +781,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "A policy-based checklist for fixing rejected Google Play screenshots, preview assets, metadata issues, and device-specific screenshot problems.",
     date: "2026-06-17",
+    dateModified: "2026-12-27",
     readTime: "9 min read",
     category: "Guide",
     keywords: [
@@ -958,7 +960,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "A practical guide to Google Play screenshot sizes, formats, and device-specific requirements for phone, tablet, Chromebook, Wear OS, TV, and more.",
     date: "2026-05-17",
-    dateModified: "2026-09-26",
+    dateModified: "2026-12-27",
     readTime: "10 min read",
     category: "Reference",
     keywords: [
@@ -1071,7 +1073,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       "Every screenshot dimension for the Apple App Store and Google Play in 2026 — iPhone, iPad, Mac, Apple Watch, Apple TV, Vision Pro, and Android.",
     date: "2026-04-18",
-    dateModified: "2026-09-27",
+    dateModified: "2026-12-27",
     readTime: "9 min read",
     category: "Reference",
   },

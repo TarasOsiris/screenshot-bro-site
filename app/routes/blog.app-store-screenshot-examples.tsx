@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.app-store-screenshot-examples";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
@@ -275,6 +276,10 @@ export default function BlogPost() {
         adapting: what to lead with, how to sequence the value, and how much
         text the screenshot actually needs.
       </p>
+
+      <ToolCallout tool="app-store-screenshot-gallery">
+        See the current screenshots of 2,399 top free apps in 24 categories.
+      </ToolCallout>
 
       <h2>Apple Rules to Keep in Mind</h2>
       <p>

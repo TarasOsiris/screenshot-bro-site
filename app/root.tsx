@@ -50,6 +50,7 @@ import {
 import { hasTranslations } from "~/config/localized-routes";
 import { ConsentBanner } from "~/components/ConsentBanner";
 import { GA_ID, gtagBootstrapScript } from "~/lib/consent";
+import { SHARE_BOOT_SCRIPT } from "~/lib/tools/share-state";
 import { useOutboundClickTracking } from "~/lib/analytics";
 import { APP_STORE_RATING } from "~/config/app-store-proof";
 // Self-hosted fonts, bundled into the stylesheet (Google Fonts was a render-
@@ -252,20 +253,6 @@ const DEFAULT_META: Route.MetaDescriptors = [
 
 const CANONICAL_HOST = "screenshotbro.app";
 
-// Top-level directories shipped from public/. react-router-serve's static handler
-// 301s a bare directory request to its trailing-slash form (/assets -> /assets/),
-// so stripping the trailing slash back off would ping-pong forever. Every other
-// path is a route, where the no-slash form is the canonical one.
-const STATIC_DIR_SEGMENTS = new Set([
-  "assets",
-  "docs-help",
-  "og",
-  "screenshot",
-  "screenshots",
-  "showcase",
-  "showcases",
-]);
-
 export async function loader({ request }: Route.LoaderArgs) {
   const url = new URL(request.url);
   // Forwarded host can carry the original public host behind a proxy.
@@ -279,12 +266,8 @@ export async function loader({ request }: Route.LoaderArgs) {
   }
   // /docs/help/ and /docs/help render the same page; send crawlers to the one
   // the canonical tag points at instead of letting both stay live.
-  const segments = url.pathname.split("/").filter(Boolean);
-  if (
-    url.pathname !== "/" &&
-    url.pathname.endsWith("/") &&
-    !STATIC_DIR_SEGMENTS.has(segments[0])
-  ) {
+  if (url.pathname !== "/" && url.pathname.endsWith("/")) {
+    const segments = url.pathname.split("/").filter(Boolean);
     throw redirect(`/${segments.join("/")}${url.search}`, 301);
   }
   // Only the requested locale's nav, footer and home copy goes to the client
@@ -335,6 +318,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             __html: `try{if(localStorage.getItem("theme")==="dark"){document.documentElement.dataset.theme="dark";var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="${THEME_COLORS.dark}";}}catch(e){}`,
           }}
         />
+        {/* Before any analytics tag: takes the content of a tool's share link out of the URL. */}
+        <script dangerouslySetInnerHTML={{ __html: SHARE_BOOT_SCRIPT }} />
         <meta name="application-name" content={SITE_NAME} />
         <meta name="apple-itunes-app" content={`app-id=${APP_STORE_APP_ID}`} />
         <link

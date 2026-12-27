@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.iphone-duo-app-store-screenshots";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
@@ -154,6 +155,10 @@ export default function BlogPost() {
         build both Duo sets in Screenshot Bro and upload them to App Store
         Connect.
       </p>
+
+      <ToolCallout tool="app-store-screenshot-generator">
+        Make iPhone Duo screenshots with the frame of the open or the closed device, at the exact sizes.
+      </ToolCallout>
 
       <h2>iPhone Duo Screenshot Sizes</h2>
       <p>

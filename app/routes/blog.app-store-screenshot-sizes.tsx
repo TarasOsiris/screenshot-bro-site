@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.app-store-screenshot-sizes";
 import { ContentLayout } from "~/components/ContentLayout";
 import { BlogCTA } from "~/components/BlogCTA";
@@ -102,6 +103,10 @@ function ContentEn() {
         the asset or fall back to a scaled screenshot. Here are the current
         accepted dimensions for 2026.
       </p>
+
+      <ToolCallout tool="app-store-screenshot-size-checker">
+        Drop your files to see which App Store display they match, and change a wrong size in your browser.
+      </ToolCallout>
 
       <h2>iPhone Screenshots</h2>
       <table>

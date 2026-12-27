@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.app-store-screenshot-mistakes";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
@@ -111,6 +112,10 @@ export default function BlogPost() {
         </a>
         .
       </p>
+
+      <ToolCallout tool="app-store-screenshot-report">
+        Enter your app and compare its screenshots with the top 100 apps in its category.
+      </ToolCallout>
 
       <h2>15 Mistakes to Avoid</h2>
       <ol>

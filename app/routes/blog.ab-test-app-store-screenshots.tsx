@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.ab-test-app-store-screenshots";
 import { BlogCTA } from "~/components/BlogCTA";
 import { BlogPostHeader } from "~/components/BlogPostHeader";
@@ -155,6 +156,10 @@ function ContentEn() {
         . The mechanics are different, but the screenshot strategy is the
         same: test one clear hypothesis at a time.
       </p>
+
+      <ToolCallout tool="app-store-screenshot-report">
+        See your screenshots next to the other apps in your category before you plan the test.
+      </ToolCallout>
 
       <h2>What You Can Test</h2>
       <p>

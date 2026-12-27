@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.app-store-keyword-research";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
@@ -95,6 +96,10 @@ export default function BlogPost() {
         how to find the right terms and the rules for using the iOS keyword field
         efficiently.
       </p>
+
+      <ToolCallout tool="app-store-keyword-field-checker">
+        Find repeated words, spaces and other waste in your 100-character keyword field.
+      </ToolCallout>
 
       <h2>How the iOS Keyword Field Works</h2>
       <p>

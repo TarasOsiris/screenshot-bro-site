@@ -1,3 +1,4 @@
+import { LOCALIZED_TOOLS_UI } from "~/config/home-copy-tools.server";
 import type { FeatureItem, FeatureShowcase, MoreAppKey, WorkflowStep } from "~/config/site";
 import { HOME_DESCRIPTIONS } from "~/config/home-descriptions";
 import { FEATURE_SHOWCASES, FEATURES, SITE_NAME, WORKFLOW_STEPS } from "~/config/site";
@@ -4983,6 +4984,7 @@ export function getHomeCopy(locale: LocaleCode): HomeCopy {
       ...templates.ui,
       ...LOCALIZED_EXTRA_UI[locale as Exclude<LocaleCode, "en">],
       ...LOCALIZED_MORE_APPS[locale as Exclude<LocaleCode, "en">],
+      ...LOCALIZED_TOOLS_UI[locale as Exclude<LocaleCode, "en">],
       features: featuresLabel,
       templates: templates.nav,
     },

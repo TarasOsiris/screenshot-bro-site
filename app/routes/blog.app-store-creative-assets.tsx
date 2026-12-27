@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.app-store-creative-assets";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
@@ -121,7 +122,7 @@ export default function BlogPost() {
         {
           question: "What are the exact pixel dimensions for a product page header?",
           answer:
-            "Yes — Apple published a creative assets specifications page with the October 5, 2026 announcement. Product page header images: 21:9 at 3840 × 1646 px (JPEG or PNG) or 16:9 at 5244 × 2950 px (PNG). Search results images: 3:2 from 1920 × 1280 to 3840 × 2560 px (JPEG or PNG) or 16:9 at 5244 × 2950 px (PNG). No alpha channel or transparency. Header and search results videos run 5–30 seconds at 30 or 60 fps (.mov, .m4v, .mp4); the header video is 21:9 at 3840 × 1646 px and the search results video is 3:2 from 1920 × 1280 to 3840 × 2560 px. Always confirm against Apple's page before exporting.",
+            "Yes — Apple published a creative assets specifications page with the October 5, 2026 announcement. Product page header images: 21:9 at 3840 × 1646 px (PNG) or 16:9 at 5244 × 2950 px (PNG). Search results images: 3:2 from 1920 × 1280 to 3840 × 2560 px (JPEG or PNG) or 16:9 at 5244 × 2950 px (PNG). No alpha channel or transparency. Header and search results videos run 5–30 seconds at 30 or 60 fps (.mov, .m4v, .mp4); the header video is 21:9 at 3840 × 1646 px and the search results video is 3:2 from 1920 × 1280 to 3840 × 2560 px. Always confirm against Apple's page before exporting.",
         },
         {
           question: "When do creative assets go live?",
@@ -147,6 +148,10 @@ export default function BlogPost() {
         design your next set, because one of its details quietly raises the stakes on
         the screenshots you already have.
       </p>
+
+      <ToolCallout tool="app-store-header-maker">
+        Make the header, the search results asset and the universal asset in your browser. The text stays in Apple's safe area.
+      </ToolCallout>
 
       <h2>The Four Placements</h2>
       <p>
@@ -309,7 +314,7 @@ export default function BlogPost() {
           </tr>
         </thead>
         <tbody>
-          <tr><td>Product page header</td><td>21:9</td><td>3840 × 1646 px</td><td>JPEG, JPG or PNG</td></tr>
+          <tr><td>Product page header</td><td>21:9</td><td>3840 × 1646 px</td><td>PNG</td></tr>
           <tr><td>Product page header</td><td>16:9</td><td>5244 × 2950 px</td><td>PNG</td></tr>
           <tr><td>Search results</td><td>3:2</td><td>1920 × 1280 to 3840 × 2560 px</td><td>JPEG, JPG or PNG</td></tr>
           <tr><td>Search results</td><td>16:9</td><td>5244 × 2950 px</td><td>PNG</td></tr>

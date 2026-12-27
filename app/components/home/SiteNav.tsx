@@ -51,7 +51,7 @@ export function SiteNav({
 
   useEffect(() => {
     if (!menuOpen) return;
-    const desktop = window.matchMedia("(min-width: 64rem)");
+    const desktop = window.matchMedia("(min-width: 1160px)");
     const closeOnDesktop = () => {
       if (desktop.matches) setMenuOpen(false);
     };
@@ -90,9 +90,10 @@ export function SiteNav({
         </a>
 
         {/* Section anchors stay out of the bar and live in the drawer instead —
-            five product links plus the language picker and the CTA is already
-            as much as this row can carry without the CTA getting lost. */}
-        <div className="hidden lg:flex items-center gap-4 xl:gap-7">
+            six product links plus the language picker and the CTA is already
+            as much as this row can carry without the CTA getting lost. The
+            longest languages need the 1160 px breakpoint. */}
+        <div className="hidden min-[1160px]:flex items-center gap-4 xl:gap-7 whitespace-nowrap">
           {NAV_BAR_LINKS.map((link) => (
             <NavLink
               key={link.uiKey}
@@ -153,7 +154,7 @@ export function SiteNav({
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             onClick={() => setMenuOpen((open) => !open)}
-            className="lg:hidden flex items-center justify-center size-[44px] rounded-xl border border-ink/10 bg-ink/[0.06] text-ink/80 hover:text-ink hover:border-ink/20 hover:bg-ink/10 transition-all"
+            className="min-[1160px]:hidden flex items-center justify-center size-[44px] rounded-xl border border-ink/10 bg-ink/[0.06] text-ink/80 hover:text-ink hover:border-ink/20 hover:bg-ink/10 transition-all"
           >
             {menuOpen ? <CloseIcon /> : <MenuIcon />}
           </button>
@@ -191,7 +192,7 @@ function MobileMenu({
     <div
       id="mobile-nav"
       hidden={!open}
-      className="lg:hidden fixed inset-x-0 top-16 sm:top-18 z-30 overflow-y-auto bg-surface border-t border-border-subtle h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-4.5rem)]"
+      className="min-[1160px]:hidden fixed inset-x-0 top-16 sm:top-18 z-30 overflow-y-auto bg-surface border-t border-border-subtle h-[calc(100dvh-4rem)] sm:h-[calc(100dvh-4.5rem)]"
     >
       <div className="px-6 py-8 flex flex-col gap-8">
         {sectionAnchors.length > 0 ? (

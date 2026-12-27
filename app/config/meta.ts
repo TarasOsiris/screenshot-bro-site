@@ -70,3 +70,20 @@ export function mergeMeta(
     });
   return [...parentMeta, ...overrides];
 }
+
+// Answer engines and rich results read FAQPage; the rendered <h3>/<p> pairs in
+// BlogArticleShell are invisible to them without it.
+export function buildFaqJsonLd(faqs: readonly { question: string; answer: string }[]): string {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  });
+}

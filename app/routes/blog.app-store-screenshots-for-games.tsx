@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.app-store-screenshots-for-games";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
@@ -66,6 +67,10 @@ export default function BlogPost() {
         what the game looks like in motion. This guide covers what makes a game
         screenshot set convert.
       </p>
+
+      <ToolCallout tool="app-store-screenshot-gallery">
+        See the current screenshots of the top 100 free games and other categories.
+      </ToolCallout>
 
       <h2>Lead with Gameplay, Not the Title Screen</h2>
       <p>

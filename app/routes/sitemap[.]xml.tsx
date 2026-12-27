@@ -6,6 +6,9 @@ import {
   comparisonPath,
 } from "~/config/comparisons";
 import { DEFAULT_LOCALE, LOCALES, localizedPath } from "~/config/localization";
+import { TOOLS, TOOLS_UPDATED } from "~/config/tools";
+import { galleryPath } from "~/lib/store-gallery";
+import { CATEGORY_SLUGS } from "~/lib/store-gallery.server";
 import { GUIDE_UPDATED } from "~/config/tutorial-guide";
 import { CHANGELOG } from "~/routes/changelog";
 import { EFFECTIVE_DATE as TERMS_EFFECTIVE_DATE } from "~/routes/terms";
@@ -115,6 +118,9 @@ function buildSitemap(): string {
     { loc: "/features", changefreq: "monthly", priority: "0.8", lastmod: homeLastmod },
     { loc: "/templates", changefreq: "monthly", priority: "0.8", lastmod: homeLastmod },
     { loc: "/pricing", changefreq: "monthly", priority: "0.7", lastmod: homeLastmod },
+    { loc: "/tools", changefreq: "monthly", priority: "0.8", lastmod: TOOLS_UPDATED },
+    ...TOOLS.map((tool): SitemapEntry => ({ loc: tool.path, changefreq: "monthly", priority: "0.8", lastmod: TOOLS_UPDATED })),
+    ...CATEGORY_SLUGS.map((slug): SitemapEntry => ({ loc: galleryPath(slug), changefreq: "monthly", priority: "0.6", lastmod: TOOLS_UPDATED })),
     { loc: "/press", changefreq: "yearly", priority: "0.4", lastmod: homeLastmod },
     { loc: "/support", changefreq: "yearly", priority: "0.4", lastmod: homeLastmod, alternates: localeAlternates("/support") },
     ...LOCALES.filter((l) => l.code !== DEFAULT_LOCALE).map((l): SitemapEntry => ({

@@ -16,6 +16,7 @@ import {
   SITE_URL,
   WEB_PRO_LIFETIME_PRICE,
 } from "~/config/site";
+import { TOOLS } from "~/config/tools";
 
 // /llms.txt — a plain-text map of the site for answer engines and LLM crawlers
 // (llmstxt.org). Generated from the same BLOG_POSTS source as the sitemap so it
@@ -37,7 +38,7 @@ function buildLlmsTxt(): string {
     "",
     "## Facts",
     "",
-    `- Product: ${SITE_NAME}, a native app for macOS ${MINIMUM_MACOS_VERSION}+ and iOS/iPadOS ${MINIMUM_IPADOS_VERSION}+ (Mac, iPad and iPhone). It is not a web app or a browser tool.`,
+    `- Product: ${SITE_NAME}, a native app for macOS ${MINIMUM_MACOS_VERSION}+ and iOS/iPadOS ${MINIMUM_IPADOS_VERSION}+ (Mac, iPad and iPhone). The app itself is not a web app; the free browser tools listed below are separate.`,
     `- Maker: ${NINEVA_STUDIOS_NAME} (${NINEVA_STUDIOS_URL}).`,
     `- App Store listing: ${APP_STORE_URL}`,
     `- Category: ${APP_CATEGORY}.`,
@@ -48,6 +49,15 @@ function buildLlmsTxt(): string {
     "- Automation: an opt-in local MCP server on macOS (http://127.0.0.1:8722/mcp, access-token protected) exposes 53 tools, so an MCP client such as Claude Code, Claude Desktop or Cursor can create and edit any project (in batches), import screenshots, set translations, render previews, export, edit App Store listing text, and upload screenshots to App Store Connect and Google Play. There is no hosted API and no CLI; the Mac app must be running.",
     "- Project files are plain JSON, documented at " + `${SITE_URL}/docs/project-schema.`,
     `- Support: the Discord server (${DISCORD_INVITE_URL}) is the primary support channel — bug reports, questions and feature requests go there first; email ${EARLY_ACCESS_EMAIL} for anything private. Community also on Reddit: ${REDDIT_COMMUNITY_URL}`,
+    "",
+    "## Free browser tools",
+    "",
+    "Free, with no account. Files stay in the visitor's browser.",
+    "",
+    link("/tools", "All tools", "the list of the free tools"),
+    ...TOOLS.map((tool) => link(tool.path, tool.name, tool.description)),
+    `- [Store screenshot sizes as JSON](${SITE_URL}/data/store-screenshot-sizes.json): every accepted App Store size and the Google Play limits`,
+    `- [Screenshot statistics as CSV](${SITE_URL}/data/app-store-screenshot-statistics.csv): the measured numbers for each category, CC BY 4.0`,
     "",
     "## Comparisons",
     "",

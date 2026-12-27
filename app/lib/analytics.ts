@@ -10,8 +10,9 @@ import { DIRECT_DOWNLOAD_URL, WEB_DEMO_URL } from "~/config/site";
 //   download_page_click — opens the download options
 //   web_demo_click — opens the browser editor
 //   download_click   — the direct-download DMG, or the Windows beta installer (channel "windows")
-//   app_store_click  — any apps.apple.com link
+//   app_store_click  — an App Store listing, but not the links in [data-other-app] (the gallery and the report)
 //   buy_click        — /buy, the web checkout for the direct version
+//   tool_download    — a file from one of the free tools (trackToolDownload)
 //
 // Each carries `placement`: the nearest [data-placement] attribute, else the
 // enclosing section's id (or nav/footer), plus `page_path`. The Google Ads
@@ -25,7 +26,7 @@ function classify(anchor: HTMLAnchorElement): TrackedLink | null {
   if (href.startsWith(DIRECT_DOWNLOAD_URL)) return { event: "download_click", channel: "direct" };
   if (/^https:\/\/downloads\.screenshotbro\.app\/ScreenshotBro-[^/]*\.exe$/.test(href))
     return { event: "download_click", channel: "windows" };
-  if (/^https:\/\/apps\.apple\.com\//.test(href)) return { event: "app_store_click", channel: "app_store" };
+  if (href.startsWith("https://apps.apple.com/") && !anchor.closest("[data-other-app]")) return { event: "app_store_click", channel: "app_store" };
   if (href === "/buy" || href.startsWith("/buy?")) return { event: "buy_click", channel: "direct" };
   return null;
 }
@@ -56,4 +57,9 @@ export function useOutboundClickTracking() {
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
+}
+
+// Only the page is sent: no file name and no content.
+export function trackToolDownload() {
+  window.gtag?.("event", "tool_download", { page_path: window.location.pathname });
 }

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./more-apps.css";
 @import "./home.css";
+@import "./tools.css";
 
 /* Light is the default theme: the values below are what a visitor with no stored
    preference gets. Dark lives in the :root[data-theme="dark"] block further down,

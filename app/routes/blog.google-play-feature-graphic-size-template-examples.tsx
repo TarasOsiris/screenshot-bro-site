@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.google-play-feature-graphic-size-template-examples";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
@@ -78,6 +79,10 @@ export default function BlogPost() {
         </a>
         .
       </p>
+
+      <ToolCallout tool="google-play-feature-graphic-maker">
+        Make a 1024 × 500 px feature graphic in your browser and check it with the play button.
+      </ToolCallout>
 
       <h2>Current Feature Graphic Requirements</h2>
       <table>

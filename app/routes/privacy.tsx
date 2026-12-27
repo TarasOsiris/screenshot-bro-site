@@ -87,7 +87,7 @@ export const meta: Route.MetaFunction = ({ matches, params }) => {
   ]);
 };
 
-export const EFFECTIVE_DATE = "November 4, 2026";
+export const EFFECTIVE_DATE = "December 27, 2026";
 const DEVELOPER_NAME = "Nineva Studios";
 const DEVELOPER_EMAIL = "tleskiv@ninevastudios.com";
 
@@ -786,7 +786,8 @@ export default function Privacy() {
             understand how visitors find and use the website: which pages are
             viewed, the referring site or campaign, the approximate location
             Google derives from your IP address, the device and browser type,
-            and clicks on the download, App Store and purchase links. We ask
+            clicks on the download, App Store and purchase links, and file
+            downloads from the free tools (only which tool was used). We ask
             Google to anonymize IP addresses. With your consent, Google
             Analytics sets first-party cookies (<code>_ga</code> and{" "}
             <code>_ga_*</code>) to tell visits apart. When you arrive from a
@@ -809,6 +810,19 @@ export default function Privacy() {
             device (the <code>consent</code> key), as is the light or dark theme
             if you pick one (the <code>theme</code> key). Neither is sent to us.
             Clearing your browser&apos;s site data resets both.
+          </p>
+          <p>
+            <strong>Free tools.</strong> The tools under{" "}
+            <code>screenshotbro.app/tools</code> work in your browser. The
+            pictures, app names, keywords and other text that you add are not
+            uploaded to us. A share link holds your text and settings after the
+            {" "}<code>#</code> sign, and browsers do not send that part to a
+            server; it stays in your browser&apos;s session storage until you
+            close the tab. If you look up an app, or open a share link that
+            contains one, your browser sends the search words or the app ID
+            directly to Apple. The screenshot gallery and
+            the lookup load icons and screenshots from Apple&apos;s image
+            servers, which receive your IP address and browser details.
           </p>
           <p>
             <strong>Embedded badges.</strong> The site footer shows badge images

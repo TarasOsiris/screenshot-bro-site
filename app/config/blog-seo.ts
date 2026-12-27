@@ -84,22 +84,7 @@ export type BlogFaqItem = {
   answer: string;
 };
 
-// Answer engines and rich results read FAQPage; the rendered <h3>/<p> pairs in
-// BlogArticleShell are invisible to them without it.
-export function buildFaqJsonLd(faqs: readonly BlogFaqItem[]): string {
-  return JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  });
-}
+export { buildFaqJsonLd } from "~/config/meta";
 
 export function buildBlogPostLinks(slug: string) {
   // Canonical links are handled dynamically by the root Layout (root.tsx)

@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.app-icon-sizes-design-guidelines";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
@@ -120,6 +121,10 @@ export default function BlogPost() {
         </a>{" "}
         before you submit.
       </p>
+
+      <ToolCallout tool="app-icon-generator">
+        Make all the iOS, Android and web icon files from one picture in your browser.
+      </ToolCallout>
 
       <h2>Why the Icon Matters for Discovery</h2>
       <p>

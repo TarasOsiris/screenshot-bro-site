@@ -69,6 +69,7 @@ import { ShowcasesSection } from "~/components/home/ShowcasesSection";
 import { TemplatesSection } from "~/components/home/TemplatesSection";
 import { WorkflowSection } from "~/components/home/WorkflowSection";
 import { FeaturesSection } from "~/components/home/FeaturesSection";
+import { ToolsSection } from "~/components/home/ToolsSection";
 import { FaqSection } from "~/components/home/FaqSection";
 import { DownloadSection } from "~/components/home/DownloadSection";
 import { BlogPreviewSection } from "~/components/home/BlogPreviewSection";
@@ -143,6 +144,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <ShowcasesSection copy={copy} />
         <TemplatesSection copy={copy} />
         <FeaturesSection copy={copy} />
+        <ToolsSection copy={copy} />
         <BlogPreviewSection copy={copy} posts={loaderData.blogPosts} />
         <FaqSection copy={copy} />
         <DownloadSection copy={copy} />

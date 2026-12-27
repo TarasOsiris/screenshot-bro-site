@@ -1,3 +1,4 @@
+import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.app-store-screenshot-copywriting-examples";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
@@ -169,6 +170,10 @@ export default function BlogPost() {
         overlays. Apple also says metadata must accurately reflect the app&apos;s
         core experience.
       </p>
+
+      <ToolCallout tool="app-store-screenshot-generator">
+        Try your headlines on a full set of screenshots in your browser.
+      </ToolCallout>
 
       <h2>The Rule: Caption the Proof</h2>
       <p>

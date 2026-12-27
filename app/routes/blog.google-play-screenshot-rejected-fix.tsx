@@ -118,7 +118,7 @@ export default function BlogPost() {
         publish a store listing. General screenshot files must be JPEG or
         24-bit PNG with no alpha channel, have a minimum dimension of 320 px,
         have a maximum dimension of 3840 px, and the longest side cannot be
-        more than twice the shortest side.
+        more than 2.3 times the shortest side.
       </p>
 
       <h3>2. The image is blurry, stretched, compressed, or rotated wrong</h3>

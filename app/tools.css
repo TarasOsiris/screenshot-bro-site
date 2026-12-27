@@ -1,0 +1,67 @@
+/* Controls of the free tools (/tools/*), the gallery and the statistics page. */
+
+.tool-input {
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 20%, transparent);
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  padding: 0.5rem 0.875rem;
+  /* iOS Safari zooms the page when a focused field has text below 16 px. */
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+  .tool-input { font-size: 0.9375rem; }
+}
+
+.tool-input::placeholder { color: color-mix(in srgb, var(--color-ink) 55%, transparent); }
+.tool-input:hover { border-color: color-mix(in srgb, var(--color-ink) 34%, transparent); }
+
+.tool-input:focus-visible,
+.tool-focus:focus-visible,
+.tool-focus:has(input:focus-visible) {
+  outline: 2px solid var(--color-accent-light);
+  outline-offset: 2px;
+}
+
+select.tool-input {
+  appearance: none;
+  padding-inline-end: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23808088' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.8 4.5 4.4 4.5-4.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+}
+
+.tool-range { width: 100%; height: 2.75rem; margin-block: -0.5rem; accent-color: var(--color-accent); }
+
+.tool-swatch {
+  position: relative;
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 24%, transparent);
+}
+
+.tool-swatch input { position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); cursor: pointer; border: 0; padding: 0; }
+
+/* Transparent parts of a picture. */
+.tool-checker {
+  background: repeating-conic-gradient(color-mix(in srgb, var(--color-ink) 12%, transparent) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
+}
+
+.tool-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; text-align: start; }
+.tool-table th { text-align: start; font-weight: 600; color: color-mix(in srgb, var(--color-ink) 70%, transparent); font-size: 0.8125rem; }
+.tool-table th,
+.tool-table td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+.tool-table tbody tr:last-child td,
+.tool-table tbody tr:last-child th { border-bottom: 0; }
+.tool-table td { color: color-mix(in srgb, var(--color-ink) 76%, transparent); }
+
+/* A row that scrolls sideways: a screenshot set, a chart strip. */
+.tool-row { display: flex; gap: 0.75rem; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; }

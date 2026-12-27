@@ -6,6 +6,7 @@ export const SITE_TAGLINE =
 export const SITE_URL =
   (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "") ??
   "https://screenshotbro.app";
+export const SITE_HOST = SITE_URL.replace("https://", "");
 
 export const EARLY_ACCESS_EMAIL = "tleskiv@ninevastudios.com";
 // Transfers and refunds for purchases made on the website (direct-download version).
@@ -139,6 +140,7 @@ export const NAV_ITEMS: NavItem[] = [
 export type SecondaryLinkKey =
   | "features"
   | "templates"
+  | "tools"
   | "pricing"
   | "press"
   | "blog"
@@ -165,6 +167,7 @@ export type SecondaryLink = {
 export const NAV_BAR_LINKS: SecondaryLink[] = [
   { uiKey: "features", href: "/features" },
   { uiKey: "templates", href: "/templates" },
+  { uiKey: "tools", href: "/tools" },
   { uiKey: "pricing", href: "/pricing" },
   { uiKey: "blog", href: "/blog" },
   { uiKey: "docs", href: "/docs/help" },
@@ -173,6 +176,7 @@ export const NAV_BAR_LINKS: SecondaryLink[] = [
 export const PRODUCT_LINKS: SecondaryLink[] = [
   { uiKey: "features", href: "/features" },
   { uiKey: "templates", href: "/templates" },
+  { uiKey: "tools", href: "/tools" },
   { uiKey: "pricing", href: "/pricing" },
   { uiKey: "blog", href: "/blog" },
   { uiKey: "tutorials", href: "/tutorials" },
