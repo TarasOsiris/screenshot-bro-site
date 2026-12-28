@@ -23,9 +23,9 @@ export const TOOLS: readonly Tool[] = [
     slug: "app-store-screenshot-generator",
     path: "/tools/app-store-screenshot-generator",
     name: "Screenshot generator",
-    title: "Free App Store Screenshot Generator, No Sign-Up",
+    title: "Free App Store Screenshot Generator",
     description:
-      "Make App Store and Google Play screenshots in your browser. Add device frames, headlines and backgrounds, then download a ZIP at the exact store sizes. No watermark.",
+      "Make App Store and Google Play screenshots in your browser. Add device frames, headlines and backgrounds, then download a ZIP at exact store sizes. No watermark.",
     note: "Make a full set at the exact store sizes",
     group: "Make",
     copy: { name: "toolGenerator", note: "toolGeneratorNote" },
@@ -34,7 +34,7 @@ export const TOOLS: readonly Tool[] = [
     slug: "app-store-screenshot-size-checker",
     path: "/tools/app-store-screenshot-size-checker",
     name: "Screenshot size checker",
-    title: "App Store Screenshot Size Checker and Resizer",
+    title: "App Store Screenshot Size Checker",
     description:
       "Drop your screenshots to see which App Store and Google Play sizes they match. Fix wrong dimensions and alpha channels, then download the corrected files.",
     note: "Find the store slot for each file and fix wrong sizes",
@@ -45,7 +45,7 @@ export const TOOLS: readonly Tool[] = [
     slug: "app-store-screenshot-report",
     path: "/tools/app-store-screenshot-report",
     name: "Screenshot report",
-    title: "App Store Screenshot Report: Check Any Live App",
+    title: "App Store Screenshot Report Tool",
     description:
       "Enter an app name or an App Store link. Compare its screenshots with the top 100 apps in the same category, and see it next to the apps that lead the chart.",
     note: "Compare your live listing with the top 100 apps",
@@ -56,7 +56,7 @@ export const TOOLS: readonly Tool[] = [
     slug: "app-store-preview",
     path: "/tools/app-store-preview",
     name: "Listing preview",
-    title: "App Store and Google Play Listing Preview Tool",
+    title: "App Store and Google Play Preview Tool",
     description:
       "Preview your app icon, name, subtitle and screenshots in App Store and Google Play search results and on the product page, in light and dark mode.",
     note: "See your icon, name and screenshots in both stores",
@@ -78,7 +78,7 @@ export const TOOLS: readonly Tool[] = [
     slug: "google-play-feature-graphic-maker",
     path: "/tools/google-play-feature-graphic-maker",
     name: "Feature graphic maker",
-    title: "Google Play Feature Graphic Maker, 1024 × 500",
+    title: "Google Play Feature Graphic Maker",
     description:
       "Make a 1024 × 500 feature graphic for Google Play in your browser. Check it under the video play button, then download a 24-bit PNG with no alpha channel.",
     note: "A 1024 × 500 picture for Google Play",
@@ -88,7 +88,7 @@ export const TOOLS: readonly Tool[] = [
     slug: "app-store-header-maker",
     path: "/tools/app-store-header-maker",
     name: "Product page header maker",
-    title: "App Store Product Page Header and Search Asset Maker",
+    title: "App Store Header and Search Asset Maker",
     description:
       "Make the new iOS 27 product page header and search results asset at 3840 × 1646, 3840 × 2560 or 5244 × 2950 px. Check the crop, then download an opaque PNG.",
     note: "The iOS 27 header and search results pictures",
@@ -108,7 +108,7 @@ export const TOOLS: readonly Tool[] = [
     slug: "app-store-screenshot-gallery",
     path: "/app-store-screenshot-gallery",
     name: "Screenshot gallery",
-    title: "App Store Screenshot Gallery: Top Apps in 24 Categories",
+    title: "App Store Screenshot Gallery, 24 Categories",
     description:
       "Browse the current App Store screenshots of the top free apps in 24 categories. Filter by background color, number of screenshots and connected designs.",
     note: "Screenshots of the top App Store apps in 24 categories",
@@ -119,7 +119,7 @@ export const TOOLS: readonly Tool[] = [
     slug: "app-store-screenshot-statistics",
     path: "/app-store-screenshot-statistics",
     name: "Screenshot statistics",
-    title: "App Store Screenshot Statistics: Top Free Apps Measured",
+    title: "App Store Screenshot Statistics",
     description:
       "How many screenshots do top apps use? Which colors lead? Measured data for the top free apps in 24 App Store categories, with charts and a free CSV file.",
     note: "Measured data for the top free apps",

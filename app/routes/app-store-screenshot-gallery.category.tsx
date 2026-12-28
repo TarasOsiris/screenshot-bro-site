@@ -30,7 +30,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 export const shouldRevalidate = ({ currentParams, nextParams }: ShouldRevalidateFunctionArgs) =>
   currentParams.category !== nextParams.category;
 
-const pageTitle = (name: string, count: number) => `${name} App Screenshots: Top ${count} App Store Examples`;
+const pageTitle = (name: string, count: number) => `${name} App Screenshots: Top ${count} Examples`;
 
 export const meta: Route.MetaFunction = ({ matches, loaderData }) => {
   if (!loaderData) return [];
