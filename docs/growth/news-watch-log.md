@@ -399,3 +399,15 @@ run missed, and it caught one item (Apple's Sep 18 iPhone Duo resources).
 - **Published:** none
 - **Updated:** none
 - **Watching:** ASC release notes (re-check, fetch failed); beta 27.4 for simulator/spec changes; Asset Library / header images; April 2027 Duo requirement; Play 3,840 vs 7,680 px inconsistency; verify foldable requirements against our Play posts; age rating deadline Jan 12, 2027.
+
+## 2026-12-28
+- **Scanned:** developer.apple.com/news, App Store Connect release notes (first 100k chars; newest entries), screenshot specifications, fastlane releases, Google Play screenshot requirements page.
+- **Findings:** nothing material this week.
+  - Apple news: Dec 23 "Age assurance frameworks and updates" and Dec 15 beta releases (titles only; not screenshot-related). <https://developer.apple.com/news/>
+  - ASC release notes: newest Dec 14 (Xcode 27.3 / SDK 27.3 uploads), Dec 10 (geographic coverage files deprecated). Not screenshot-related. <https://developer.apple.com/help/app-store-connect/release-notes/>
+  - Screenshot spec page unchanged (Duo 1398x2034 / 2007x2853; 13" iPad required; April 2027 requirement for iOS 27.1 SDK+). <https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/>
+  - fastlane: still 2.243.0 (Dec 11). <https://github.com/fastlane/fastlane/releases>
+  - Google Play page unchanged: phones 2-8 (320-3,840 px), large screens 4 min (1,080-7,680 px), foldables 3-8 (960-3,840 px; 1:1 inner, 4:3 inner, 10:16 outer for apps), XR 8:5 4-8. <https://support.google.com/googleplay/android-developer/answer/9866151>
+- **Published:** none
+- **Updated:** none
+- **Watching:** Dec 23 age-assurance news (check for listing/metadata impact); beta 27.4; Asset Library / header images; April 2027 Duo requirement; Play 3,840 vs 7,680 px inconsistency; foldable requirements still not compared against our Play posts; age rating deadline Jan 12, 2027.
