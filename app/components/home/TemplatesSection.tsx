@@ -308,7 +308,7 @@ export function TemplatesSection({
                   <span key={selected.id} className="template-name">
                     {selected.name}
                   </span>
-                  <span className="ml-2 align-middle text-xs font-normal tabular-nums text-ink/40">
+                  <span className="ml-2 align-middle text-xs font-normal tabular-nums text-ink/65">
                     {selectedIndex + 1} / {total}
                   </span>
                 </p>

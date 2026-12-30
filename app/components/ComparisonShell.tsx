@@ -168,7 +168,7 @@ export function ComparisonShell({
 // On phones each row stacks: the factor on top, the two answers side by side
 // under labels. `!` because .prose-policy's td padding and border are unlayered.
 const STACKED_CELL =
-  "align-top max-sm:border-0! max-sm:p-0! max-sm:before:mb-0.5 max-sm:before:block max-sm:before:font-mono max-sm:before:text-[10px] max-sm:before:uppercase max-sm:before:tracking-[0.14em] max-sm:before:text-ink/45 max-sm:before:content-[attr(data-label)]";
+  "align-top max-sm:border-0! max-sm:p-0! max-sm:before:mb-0.5 max-sm:before:block max-sm:before:font-mono max-sm:before:text-[10px] max-sm:before:uppercase max-sm:before:tracking-[0.14em] max-sm:before:text-ink/65 max-sm:before:content-[attr(data-label)]";
 
 function ComparisonTable({
   competitor,

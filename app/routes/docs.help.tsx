@@ -1281,7 +1281,7 @@ function DocsSidebar({ locale }: { locale: LocaleCode }) {
         <label htmlFor="docs-search" className="sr-only">
           Search the help docs
         </label>
-        <span className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-ink/45">
+        <span className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-ink/65">
           <SearchIcon />
         </span>
         <input
@@ -1294,9 +1294,9 @@ function DocsSidebar({ locale }: { locale: LocaleCode }) {
           placeholder="Search the docs"
           autoComplete="off"
           spellCheck={false}
-          aria-controls="docs-search-results"
+          aria-controls={searching && shown.length ? "docs-search-results" : undefined}
           aria-activedescendant={searching && shown.length ? `docs-result-${active}` : undefined}
-          className="soft-pill w-full rounded-xl py-2.5 pl-9 pr-9 text-sm text-ink placeholder:text-ink/45 outline-none focus:border-accent/60 focus:ring-2 focus:ring-accent/25 [&::-webkit-search-cancel-button]:hidden"
+          className="soft-pill w-full rounded-xl py-2.5 pl-9 pr-9 text-sm text-ink placeholder:text-ink/65 outline-none focus:border-accent/60 focus:ring-2 focus:ring-accent/25 [&::-webkit-search-cancel-button]:hidden"
         />
         {searching ? (
           <button
@@ -1305,13 +1305,13 @@ function DocsSidebar({ locale }: { locale: LocaleCode }) {
               search("");
               inputRef.current?.focus();
             }}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-1.5 text-lg leading-none text-ink/50 hover:text-ink"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-1.5 text-lg leading-none text-ink/65 hover:text-ink"
             aria-label="Clear search"
           >
             ×
           </button>
         ) : (
-          <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded-md border border-ink/15 px-1.5 font-mono text-[11px] text-ink/50 lg:block">
+          <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded-md border border-ink/15 px-1.5 font-mono text-[11px] text-ink/65 lg:block">
             /
           </kbd>
         )}
@@ -1371,7 +1371,7 @@ function DocsSidebar({ locale }: { locale: LocaleCode }) {
                   onMouseEnter={() => setActive(i)}
                   className={`w-full rounded-lg px-2 py-2 text-left transition-colors ${i === active ? "bg-ink/[0.06]" : ""}`}
                 >
-                  <span className="block truncate font-mono text-[10px] uppercase tracking-[0.15em] text-ink/50">
+                  <span className="block truncate font-mono text-[10px] uppercase tracking-[0.15em] text-ink/65">
                     {item.heading ? `${item.sectionTitle} › ${item.heading}` : item.sectionTitle}
                   </span>
                   <span className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-ink/75">
@@ -1382,7 +1382,7 @@ function DocsSidebar({ locale }: { locale: LocaleCode }) {
             ))}
           </ul>
           {results.length > shown.length && (
-            <p className="mt-2 text-xs text-ink/50">
+            <p className="mt-2 text-xs text-ink/65">
               Showing the first {shown.length}. Add a word to narrow it down.
             </p>
           )}

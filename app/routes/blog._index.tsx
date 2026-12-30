@@ -439,7 +439,7 @@ export default function BlogIndex() {
               }`}
             >
               {tab === "All" ? copy.all : (CATEGORY_NAMES[locale]?.[tab] || tab)}
-              <span className="ms-1.5 text-[11px] font-mono opacity-60">{counts[tab]}</span>
+              <span className="ms-1.5 text-[11px] font-mono">{counts[tab]}</span>
             </button>
           ))}
         </div>

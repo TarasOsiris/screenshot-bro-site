@@ -113,7 +113,7 @@ export function BlogTocDisclosure() {
           <ListIcon />
           {copy.onThisPage}
         </span>
-        <span className="flex items-center gap-2 text-xs text-ink/50">
+        <span className="flex items-center gap-2 text-xs text-ink/65">
           {toc.headings ? copy.sections(toc.headings.length) : null}
           <ChevronIcon />
         </span>
@@ -142,7 +142,7 @@ function TocList({ variant }: { variant: "aside" | "disclosure" }) {
               }}
               className="flex gap-3 rounded-lg px-2 py-1.5 text-sm leading-snug text-ink/70! no-underline! hover:bg-ink/[0.04] hover:text-ink!"
             >
-              <span className="w-5 shrink-0 pt-px text-right font-mono text-[11px] text-ink/40">{i + 1}</span>
+              <span className="w-5 shrink-0 pt-px text-right font-mono text-[11px] text-ink/65">{i + 1}</span>
               <span>{heading.text}</span>
             </a>
           </li>
@@ -153,7 +153,7 @@ function TocList({ variant }: { variant: "aside" | "disclosure" }) {
 
   return (
     <nav aria-label={copy.onThisPage}>
-      <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/50">{copy.onThisPage}</p>
+      <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/65">{copy.onThisPage}</p>
       <ol className="border-s border-border">
         {toc.headings.map((heading) => {
           const active = heading.id === toc.activeId;

@@ -52,6 +52,7 @@ import { ConsentBanner } from "~/components/ConsentBanner";
 import { GA_ID, gtagBootstrapScript } from "~/lib/consent";
 import { SHARE_BOOT_SCRIPT } from "~/lib/tools/share-state";
 import { useOutboundClickTracking } from "~/lib/analytics";
+import { useKeyboardScroll } from "~/lib/keyboard-scroll";
 import { APP_STORE_RATING } from "~/config/app-store-proof";
 // Self-hosted fonts, bundled into the stylesheet (Google Fonts was a render-
 // blocking third-party request). Familjen Grotesk ships upright only — the
@@ -424,6 +425,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   useOutboundClickTracking();
+  useKeyboardScroll("table, pre, .overflow-x-auto");
   return <Outlet />;
 }
 

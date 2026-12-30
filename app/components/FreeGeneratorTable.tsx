@@ -69,7 +69,7 @@ export function FreeGeneratorTable({ rows }: { rows: readonly FreeGenerator[] })
             <tr key={row.name} hidden={!matches(row)}>
               <td>
                 <a href={row.href}>{row.name}</a>
-                {row.own ? <span className="mt-1 block text-xs font-medium text-accent">Our product</span> : null}
+                {row.own ? <span className="mt-1 block text-xs font-medium text-accent-light">Our product</span> : null}
                 <a href={row.source} className="mt-1 block text-xs">Source</a>
               </td>
               <td>{row.account}</td>

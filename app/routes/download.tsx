@@ -188,7 +188,7 @@ function CommandLine({ command }: { command: string }) {
   return (
     <div className="flex items-stretch overflow-hidden rounded-xl border border-ink/10 bg-ink/[0.04]">
       <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap px-3 py-2 font-mono text-xs text-ink/80">
-        <span className="select-none text-ink/40">$ </span>
+        <span className="select-none text-ink/65">$ </span>
         {command}
       </code>
       <button
@@ -556,7 +556,7 @@ export default function Download() {
               <details key={item.question} className="group py-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-ink">
                   {item.question}
-                  <span className="text-xl leading-none text-ink/40 transition-transform group-open:rotate-45" aria-hidden="true">
+                  <span className="text-xl leading-none text-ink/65 transition-transform group-open:rotate-45" aria-hidden="true">
                     +
                   </span>
                 </summary>
