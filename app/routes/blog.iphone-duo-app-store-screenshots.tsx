@@ -70,7 +70,7 @@ export default function BlogPost() {
     <BlogArticleShell
       slug={SLUG}
       locale={locale}
-      tldr="iPhone Duo is the first iPhone with two App Store screenshot sizes, one per screen: 2007 × 2853 px for the 7.6-inch inner display and 1398 × 2034 px for the 5.4-inch outer display (or the same pairs in landscape). App Store Connect has an iPhone Duo slot that takes either size. Duo screenshots are optional for now, but Apple's specifications say they will be required starting in April 2027 for any app using the iOS 27.1 SDK or later, and your 6.9-inch iPhone set is still the one that is required. Both Duo canvases are close to square (about 1.42 : 1 and 1.45 : 1), so a normal phone screenshot does not fit them: capture the real unfolded layout from the iPhone Duo simulator in Xcode 27.1, build the set, and upload it now."
+      tldr="iPhone Duo is the first iPhone with two App Store screenshot sizes, one per screen: 2007 × 2853 px for the 7.6-inch inner display and 1398 × 2034 px for the 5.4-inch outer display (or the same pairs in landscape). App Store Connect has an iPhone Duo slot that takes either size. Duo screenshots are optional until April 2027. Then Apple requires them for any app that uses the iOS 27.1 SDK or later. If you add them now, your product page shows a badge that the app is made for iPhone Duo. You still need a normal iPhone set too. Both Duo canvases are close to square (about 1.42 : 1 and 1.45 : 1), so a normal phone screenshot does not fit them: capture the real unfolded layout from the iPhone Duo simulator in Xcode 27.1, build the set, and upload it."
       ctaMessage="Screenshot Bro ships iPhone Duo frames for the inner screen, the closed phone and the open phone from the back, size presets for both Duo displays, uploads to App Store Connect's iPhone Duo slot, and a Duo Showcase template. Free to try."
       ctaHomeLinkLabel="a native App Store screenshot app for Mac"
       seoLinks={[
@@ -78,7 +78,7 @@ export default function BlogPost() {
           href: "/blog/app-store-screenshot-sizes",
           label: "App Store screenshot sizes",
           description:
-            "every display class Apple lists, including the 6.9-inch set Duo does not replace.",
+            "every display class Apple lists, including the normal iPhone set that Duo does not replace.",
         },
         {
           href: "/blog/iphone-ipad-app-store-screenshots",
@@ -114,12 +114,17 @@ export default function BlogPost() {
         {
           question: "Are iPhone Duo screenshots required?",
           answer:
-            "Not yet. Apple's screenshot specifications say that starting in April 2027, iPhone Duo screenshots will be required for any app using the iOS 27.1 SDK or later. Until then they are optional. What stays required is your 6.9-inch iPhone set (1260 × 2736, 1290 × 2796 or 1320 × 2868), or the 6.5-inch set if you do not provide 6.9-inch screenshots. Duo screenshots are an addition to that, not a replacement.",
+            "Not yet. Apple's screenshot specifications say that starting in April 2027, iPhone Duo screenshots will be required for any app using the iOS 27.1 SDK or later. Until then they are optional. The required iPhone set is the one for the 6.3-inch class (1206 × 2622 or 1179 × 2556). Apple scales a larger set down for it, so a 6.9-inch set (1260 × 2736, 1290 × 2796 or 1320 × 2868) or a 6.5-inch set also satisfies the requirement. Duo screenshots are an addition to that, not a replacement.",
         },
         {
           question: "Can I upload iPhone Duo screenshots to App Store Connect now?",
           answer:
-            "Yes. App Store Connect has an iPhone Duo display type, so each language gets one iPhone Duo set, and it takes either Duo size — 2007 × 2853 or 1398 × 2034, in portrait or landscape. The \"available later this year\" note that Apple's specifications page carried when we first published this guide is gone (checked October 9, 2026).",
+            "Yes. App Store Connect has an iPhone Duo display type, so each language gets one iPhone Duo set. It takes either Duo size: 2007 × 2853 or 1398 × 2034, in portrait or landscape. We checked this again on December 30, 2026.",
+        },
+        {
+          question: "Do iPhone Duo screenshots give my app a badge?",
+          answer:
+            "Yes. Apple's screenshot specifications say that when you submit iPhone Duo screenshots in App Store Connect, your product page shows a badge that tells people your app is made for iPhone Duo.",
         },
         {
           question: "Can I reuse my normal iPhone screenshots for iPhone Duo?",
@@ -143,15 +148,15 @@ export default function BlogPost() {
         <a href="https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/">
           announced it on September 9, 2026
         </a>
-        , pre-orders open October 16, and it ships on October 23 running iOS
-        27.1. For anyone who makes App Store screenshots, it is also the first
-        iPhone that brings <strong>two new screenshot sizes at once</strong> —
-        one for the 7.6-inch inner display and one for the 5.4-inch cover
-        screen — and neither of them is shaped like a phone.
+, and it has been on sale since October 23 with iOS 27.1. For anyone who
+        makes App Store screenshots, it is also the first iPhone that brings{" "}
+        <strong>two new screenshot sizes at once</strong>: one for the 7.6-inch
+        inner display and one for the 5.4-inch cover screen. Neither of them has
+        the shape of a phone.
       </p>
       <p>
-        This guide covers what Apple has actually published, what is still
-        missing, why your existing screenshots will not carry over, and how to
+        This guide covers the sizes, the April 2027 requirement, the product
+        page badge, why your existing screenshots will not carry over, and how to
         build both Duo sets in Screenshot Bro and upload them to App Store
         Connect.
       </p>
@@ -200,38 +205,30 @@ export default function BlogPost() {
 
       <h2>Optional Today, Required From April 2027</h2>
       <p>
-        Two facts from that same page shape everything else:
+        Three facts from that same page are important:
       </p>
       <ul>
         <li>
-          <strong>Duo screenshots are optional, for now.</strong> Apple does
-          not require them today. The 6.9-inch set is still the one you must
-          provide if your app runs on iPhone — or the 6.5-inch set if you skip
-          6.9-inch. But Apple notes that &ldquo;starting in April 2027,
-          screenshots will be required for any app using the iOS 27.1 SDK or
-          later.&rdquo;
+          <strong>Duo screenshots are optional, for now.</strong> Apple says that
+          &ldquo;starting in April 2027, screenshots will be required for any app
+          using the iOS 27.1 SDK or later.&rdquo;
         </li>
         <li>
-          <strong>App Store Connect accepts them.</strong> When we first
-          published this guide, Apple said upload support would be
-          &ldquo;available later this year.&rdquo; That line is gone (we checked on October 9, 2026), and App Store Connect
-          now has an iPhone Duo display type: one set per language, which
-          takes screenshots at either Duo size.
+          <strong>They give your product page a badge.</strong> When you submit
+          Duo screenshots, the App Store tells people that your app is made for
+          iPhone Duo. You do not have to wait for April to get it.
+        </li>
+        <li>
+          <strong>They do not replace your iPhone set.</strong> Apple now lists
+          the 6.3-inch class (1206 × 2622 or 1179 × 2556) as the required iPhone
+          size. It scales larger screenshots down for that class, so a listing
+          with a 6.9-inch or 6.5-inch set is complete.
         </li>
       </ul>
       <p>
-        Apple has also not documented what someone browsing on an iPhone Duo
-        sees in place of Duo screenshots before you supply any. Do not plan
-        around a guess. Plan around the two things that are certain: your
-        6.9-inch set has to be good regardless, and the Duo sizes are fixed
-        and published, so the work can be done now.
-      </p>
-      <p>
-        That makes this a real window. The upload slot is open before the
-        phone ships on October 23. Developers who have a Duo set uploaded and
-        localized by launch day will be among the first listings with native
-        Duo screenshots, on a device whose buyers are, by definition, early
-        adopters looking for apps that use the fold.
+        Apple does not say what a person with an iPhone Duo sees if your listing
+        has no Duo screenshots. Do not guess. The sizes are fixed, the upload works,
+        and the date is known, so plan the set together with your next update.
       </p>
 
       <h2>Why Your Phone Screenshots Won&apos;t Carry Over</h2>
@@ -460,7 +457,7 @@ export default function BlogPost() {
 
       <h2>iPhone Duo Screenshot Checklist</h2>
       <ul>
-        <li>Your 6.9-inch iPhone set is finished and live — it is still the required one.</li>
+        <li>Your normal iPhone set is finished and live. A 6.9-inch set covers the required class.</li>
         <li>Your app builds with the iOS 27.1 SDK and runs edge to edge on the Duo inner display.</li>
         <li>Captures come from the iPhone Duo simulator, with a clean status bar and demo data.</li>
         <li>An inner-display set at 2007 × 2853 (or 2853 × 2007) leads with a layout that only exists unfolded.</li>
@@ -478,10 +475,9 @@ export default function BlogPost() {
         from April 2027 Apple requires them for any app using the iOS 27.1 SDK
         or later — and App Store Connect already takes them in one iPhone Duo
         set per language. Neither is phone-shaped, so your current screenshots
-        will not convert — capture the real unfolded layout in the Xcode 27.1
-        simulator instead. The slot is open before the October 23 launch, so
-        build the set now and have it live when the first Duo owners open the
-        App Store.
+        will not convert. Capture the real unfolded layout in the Xcode 27.1
+        simulator instead. The set also gives your product page the iPhone Duo
+        badge, so there is a reason to add it before the date.
       </p>
       <p>
         For the full list of display classes Duo sits alongside, see{" "}

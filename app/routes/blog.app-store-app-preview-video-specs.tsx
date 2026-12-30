@@ -10,7 +10,7 @@ const VIDEO_SPECS = [
   {
     device: "iPhone Duo (inner and outer displays)",
     resolution: "886 × 1920 (portrait) or 1920 × 886 (landscape)",
-    note: "Listed by Apple, but App Store Connect accepts Duo uploads only later in 2026.",
+    note: "The same frame as other iPhones. It does not follow the shape of the Duo screens.",
   },
   {
     device: "iPhone 6.9\" (iPhone 18 Pro Max, 17 Pro Max, Air, 16 Pro Max)",
@@ -33,10 +33,31 @@ const VIDEO_SPECS = [
     note: "The same frame for both classes.",
   },
   {
+    device: "iPhone 5.5\" (Home button, Plus models)",
+    resolution: "1080 × 1920 (portrait) or 1920 × 1080 (landscape)",
+    note: "Only for a special version. Apple scales a larger preview if you skip it.",
+  },
+  {
+    device: "iPhone 4.7\" (iPhone SE, 8, 7, 6s)",
+    resolution: "750 × 1334 (portrait) or 1334 × 750 (landscape)",
+    note: "Only for a special version. Apple scales a larger preview if you skip it.",
+  },
+  {
     device: "Mac",
     resolution: "1920 × 1080 (landscape only)",
     note: "Mac previews are widescreen, not device-shaped.",
   },
+] as const;
+
+const FILE_SPECS = [
+  { item: "Length", h264: "15 to 30 seconds", prores: "15 to 30 seconds" },
+  { item: "Maximum file size", h264: "500 MB", prores: "500 MB" },
+  { item: "File type", h264: ".mov, .m4v or .mp4", prores: ".mov" },
+  { item: "Frame rate", h264: "30 fps or less", prores: "30 fps or less" },
+  { item: "Bit rate", h264: "10 to 12 Mbps", prores: "About 220 Mbps (variable)" },
+  { item: "Video", h264: "Progressive, up to High Profile Level 4.0", prores: "Progressive, no external references" },
+  { item: "Audio", h264: "Stereo, AAC 256 kbps", prores: "Stereo, PCM or AAC 256 kbps" },
+  { item: "Sample rate", h264: "44.1 or 48 kHz", prores: "44.1 or 48 kHz" },
 ] as const;
 
 // Posts are written in English only. /{locale}/blog/<slug> 301s to this URL
@@ -57,6 +78,7 @@ export default function BlogPost() {
     <BlogArticleShell
       slug={SLUG}
       locale={locale}
+      tldr="An App Store app preview is a video of 15 to 30 seconds, at 30 fps or less, and not larger than 500 MB. For every iPhone from 6.1-inch up, iPhone Duo included, the size is 886 × 1920 px in portrait or 1920 × 886 px in landscape. For iPad it is 1200 × 1600 px, and for Mac 1920 × 1080 px. Use H.264 (.mov, .m4v or .mp4) or ProRes 422 HQ (.mov) with stereo sound. App previews are optional. You can add up to three for each device size and language."
       ctaMessage="Design the screenshots that sit beside your app preview — every device size, every locale — in Screenshot Bro."
       seoLinks={[
         {
@@ -79,17 +101,27 @@ export default function BlogPost() {
         {
           question: "How long can an App Store app preview be?",
           answer:
-            "Apple requires app previews to be between 15 and 30 seconds. Anything shorter or longer is rejected, so plan the edit to land inside that window.",
+            "Apple requires app previews to be between 15 and 30 seconds. App Store Connect does not take a shorter or a longer video.",
+        },
+        {
+          question: "How many app previews can I upload?",
+          answer:
+            "Up to three for each supported device size and language. On iPhone, iPad, Mac and Apple TV they always appear before your screenshots, also if you change the order in App Store Connect.",
+        },
+        {
+          question: "Why is my app preview not next to my screenshots?",
+          answer:
+            "Its aspect ratio is different from your screenshots. Apple then moves the preview to the section “A Closer Look” on your product page. If your screenshots are in portrait, upload a portrait preview.",
         },
         {
           question: "Do I need a separate app preview for every device size?",
           answer:
-            "You can reuse a preview across display sizes that share the same aspect ratio, but Apple keeps preview slots per display family. At minimum, provide a 6.9-inch iPhone preview; iPad and Mac listings need their own previews if you support those platforms.",
+            "No. App previews are optional, and Apple scales one preview to the smaller sizes of the same device family. If you want a preview on iPhone, make one at 886 × 1920 or 1920 × 886 for the largest iPhone. An iPad preview and a Mac preview have other sizes, so make them only if you want a video there.",
         },
         {
           question: "What is the poster frame?",
           answer:
-            "The poster frame is the still image shown before the video plays. You pick it in App Store Connect. Choose a frame that reads clearly on its own, because many users see only the poster, not the playing video.",
+            "The poster frame is the still image that people see before the video plays. The default is the frame at 5 seconds. You can change it in App Store Connect. Choose a frame that reads clearly on its own, because many users see only the poster, not the playing video.",
         },
         {
           question: "Can I capture an app preview in the iOS Simulator?",
@@ -108,7 +140,7 @@ export default function BlogPost() {
       </p>
       <p>
         Spec numbers below reflect Apple&apos;s published requirements at the time
-        of writing (checked September 15, 2026). Always confirm against Apple&apos;s
+        of writing (checked December 30, 2026). Always confirm against Apple&apos;s
         current{" "}
         <a
           href="https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications"
@@ -121,29 +153,34 @@ export default function BlogPost() {
         devices ship.
       </p>
 
-      <h2>App Preview vs Screenshots</h2>
+      <h2>2026 App Preview Specs</h2>
+      <h3>File format, length and bit rate</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Setting</th>
+            <th>H.264</th>
+            <th>ProRes 422 (HQ only)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {FILE_SPECS.map((row) => (
+            <tr key={row.item}>
+              <td>{row.item}</td>
+              <td>{row.h264}</td>
+              <td>{row.prores}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       <p>
-        A screenshot is a still image; an app preview is a 15–30 second video.
-        Apple shows up to three app previews per localization, and they appear
-        before your screenshots in the gallery. When a preview exists, it can
-        autoplay (muted) in search results and on the product page, which means
-        the first few seconds carry the same weight as your first screenshot.
-      </p>
-      <p>
-        Like screenshots, previews must be captured from your app&apos;s real UI.
-        Apple rejects previews that are mostly marketing animation, narration
-        over stock footage, or content that does not represent the actual app
-        experience.
+        H.264 is the right choice for almost everybody. At 220 Mbps, 30 seconds
+        of ProRes is about 825 MB, so a full-length preview does not fit in the
+        500 MB limit. At 12 Mbps, 30 seconds of H.264 is about 45 MB. After the
+        upload, Apple needs up to 24 hours to process the video.
       </p>
 
-      <h2>2026 App Preview Specs</h2>
-      <p>
-        Previews use H.264 in a <code>.mov</code>, <code>.m4v</code>, or{" "}
-        <code>.mp4</code> container, or ProRes 422 (HQ) in a{" "}
-        <code>.mov</code>, at up to 30 fps, with a length of 15–30 seconds
-        and a 500 MB file limit. The accepted frame resolutions depend on the
-        target display:
-      </p>
+      <h3>Size for each device</h3>
       <table>
         <thead>
           <tr>
@@ -169,7 +206,22 @@ export default function BlogPost() {
         a screen recording at 1320 × 2868 has to be scaled to 886 × 1920
         before App Store Connect will take it. A new phone rarely means a new
         preview; the 18 Pro models slot into the existing 6.3-inch and 6.9-inch
-        families, and the Duo will reuse the same frame once uploads open.
+        families, and the Duo uses the same frame.
+      </p>
+
+      <h2>App Preview vs Screenshots</h2>
+      <p>
+        A screenshot is a still image; an app preview is a 15–30 second video.
+        Apple shows up to three app previews per localization, and they appear
+        before your screenshots in the gallery. When a preview exists, it can
+        autoplay (muted) in search results and on the product page, which means
+        the first few seconds carry the same weight as your first screenshot.
+      </p>
+      <p>
+        Like screenshots, previews must be captured from your app&apos;s real UI.
+        Apple rejects previews that are mostly marketing animation, narration
+        over stock footage, or content that does not represent the actual app
+        experience.
       </p>
 
       <h2>Where the Preview Appears and Why the Poster Frame Matters</h2>

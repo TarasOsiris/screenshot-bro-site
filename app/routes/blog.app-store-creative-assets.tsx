@@ -7,32 +7,41 @@ import { useLoaderData } from "react-router";
 
 const SLUG = "app-store-creative-assets";
 
+const IMAGE_SIZES = [
+  { asset: "Product page header", ratio: "21:9", size: "3840 × 1646", safe: "1646 × 661 (x 1097, y 493)", format: "PNG" },
+  { asset: "Search results", ratio: "3:2", size: "1920 × 1280 to 3840 × 2560", safe: "2168 × 1030 (x 836, y 765) at the maximum size", format: "JPEG or PNG" },
+  { asset: "Universal asset (header and search results)", ratio: "16:9", size: "5244 × 2950", safe: "1402 × 962 (x 1921, y 660)", format: "PNG" },
+  { asset: "In-App Event card", ratio: "16:9", size: "1920 × 1080 to 3840 × 2160", safe: "Not given", format: "JPEG or PNG" },
+  { asset: "In-App Event details page", ratio: "9:16", size: "1080 × 1920 to 2160 × 3840", safe: "Not given", format: "JPEG or PNG" },
+] as const;
+
+const VIDEO_SIZES = [
+  { asset: "Product page header", ratio: "21:9", size: "3840 × 1646" },
+  { asset: "Search results", ratio: "3:2", size: "1920 × 1280 to 3840 × 2560" },
+  { asset: "In-App Event card", ratio: "16:9", size: "1920 × 1080 to 3840 × 2160" },
+  { asset: "In-App Event details page", ratio: "9:16", size: "1080 × 1920 to 2160 × 3840" },
+] as const;
+
 const PLACEMENTS = [
   {
     placement: "Product page header",
-    where: "The top of your product page, above everything else",
-    format: "Image or video",
-    fallback:
-      "No header, and your page opens on the icon, name and screenshots as it does today",
+    where: "The top of your product page",
+    fallback: "The page opens on the icon, name and screenshots, as before",
   },
   {
     placement: "Search results",
-    where: "The Search tab of the App Store and the Apple Games app",
-    format: "Image or video",
-    fallback:
-      "Your In-App Events, app previews and screenshots appear instead",
+    where: "App Store search",
+    fallback: "Your In-App Events, app previews and screenshots appear",
   },
   {
     placement: "In-App Events",
     where: "The event card and the event details page",
-    format: "16:9 landscape plus 9:16 portrait",
-    fallback: "The event uses the media you already supply for it",
+    fallback: "An event needs its own media",
   },
   {
-    placement: "Featuring and Apple Ads",
-    where: "When your app is featured, and in Apple Ads placements",
-    format: "Image or video",
-    fallback: "Apple uses your existing assets",
+    placement: "Featuring",
+    where: "Hero places on the App Store and Games tabs",
+    fallback: "Apple decides what to show",
   },
 ] as const;
 
@@ -63,7 +72,7 @@ export default function BlogPost() {
     <BlogArticleShell
       slug={SLUG}
       locale={locale}
-      tldr="Apple is adding creative assets to the App Store: a product page header above your screenshots, a dedicated asset for search results, and an Asset Library in App Store Connect that accepts assets separately from an app version. They appear on iOS 27 and iPadOS 27 and later, and Apple's October 5, 2026 announcement moved them from &ldquo;coming this fall&rdquo; to documented, with a published spec table and upload steps in App Store Connect. Two things matter now. If you skip the search result asset, your screenshots keep doing that job — up to three of them can show in search. And Apple's asset rules are explicit: no pricing, no discounts, no URLs, no copyright symbols, no other-platform logos, no Apple accolades, and a 4+ age rating on every asset regardless of your app's rating."
+      tldr="App Store header and search results assets are optional images or videos for iOS 27 and iPadOS 27 or later. The product page header is 21:9 at 3840 × 1646 px (PNG). The search results asset is 3:2, from 1920 × 1280 to 3840 × 2560 px (JPEG or PNG). One universal asset, 16:9 at 5244 × 2950 px (PNG), can fill both places. Keep text and faces in Apple's safe area. Upload the files in App Store Connect under Asset Library, with or without a new app version. If you add no search results asset, up to three of your screenshots appear in search."
       ctaMessage="Redesigning your screenshots for the new App Store layout? Screenshot Bro exports every size at its exact pixel dimensions — free to try."
       ctaHomeLinkLabel="a native App Store screenshot app for Mac"
       seoLinks={[
@@ -120,58 +129,148 @@ export default function BlogPost() {
             "A central place in App Store Connect that holds every approved asset — images, videos, app previews and screenshots — and shows where each one can be used across the App Store. The useful part is timing: you can submit assets for approval on their own rather than only alongside a new app version, so artwork can be cleared in advance. It is also reachable through the App Store Connect API.",
         },
         {
-          question: "What are the exact pixel dimensions for a product page header?",
+          question: "What size is the App Store product page header?",
           answer:
-            "Yes — Apple published a creative assets specifications page with the October 5, 2026 announcement. Product page header images: 21:9 at 3840 × 1646 px (PNG) or 16:9 at 5244 × 2950 px (PNG). Search results images: 3:2 from 1920 × 1280 to 3840 × 2560 px (JPEG or PNG) or 16:9 at 5244 × 2950 px (PNG). No alpha channel or transparency. Header and search results videos run 5–30 seconds at 30 or 60 fps (.mov, .m4v, .mp4); the header video is 21:9 at 3840 × 1646 px and the search results video is 3:2 from 1920 × 1280 to 3840 × 2560 px. Always confirm against Apple's page before exporting.",
+            "The header image is 21:9 at 3840 × 1646 pixels, as a PNG without transparency. Keep the important content in the safe area of 1646 × 661 pixels, which starts at x 1097 and y 493. A header video has the same size, runs 5 to 30 seconds at 30 or 60 fps, and is a .mov, .m4v or .mp4 file.",
         },
         {
-          question: "When do creative assets go live?",
+          question: "What size is the App Store search results asset?",
           answer:
-            "Apple's October 5, 2026 announcement describes the Asset Library and the preview tool as part of App Store Connect, and its help pages give upload steps: add a header or search results asset on the version page under Product Page Information, or upload standalone through Asset Library and submit it for review. The assets show on iOS 27 and iPadOS 27 or later. Apple's pages give no separate rollout date, so check that the Asset Library appears in your own App Store Connect account.",
+            "The search results image is 3:2, from 1920 × 1280 to 3840 × 2560 pixels, as a JPEG or PNG without transparency. At the maximum size, the safe area is 2168 × 1030 pixels and starts at x 836 and y 765. A search results video has the same size range and runs 5 to 30 seconds. People cannot unmute it.",
+        },
+        {
+          question: "Can one image be the header and the search results asset?",
+          answer:
+            "Yes. Apple calls it the universal asset: a 16:9 PNG of 5244 × 2950 pixels. Its safe area is 1402 × 962 pixels and starts at x 1921 and y 660. It is small in relation to the image, because Apple crops the same file to different shapes.",
+        },
+        {
+          question: "Can I upload a header without a new app version?",
+          answer:
+            "Yes. Upload it in Asset Library and submit it for review on its own. After approval you can use it in any place that supports it. You can also add it on the version page, together with a new version.",
         },
       ]}
     >
       <p>
-        Apple is changing what sits at the top of an App Store product page. On{" "}
-        <a href="https://developer.apple.com/news/?id=kug6m2ea">August 5, 2026</a>{" "}
-        it told developers to get ready for <strong>creative assets</strong> — images
-        or videos that appear in places screenshots used to own — and when{" "}
-        <a href="https://developer.apple.com/news/?id=k1mtkt1k">
-          submissions opened for iOS 27
+        Since{" "}
+        <a href="https://developer.apple.com/news/?id=ljpl7kyn">October 5, 2026</a>
+        , you can give the App Store its own artwork for the top of your product page
+        and for search. Apple calls these files <strong>creative assets</strong>. This
+        page has the sizes, the safe areas, the upload steps and the content rules. We
+        checked them on December 30, 2026 against Apple&apos;s{" "}
+        <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications">
+          creative assets specifications
         </a>{" "}
-        on September 9 it put &ldquo;new product page headers and search result
-        assets&rdquo; on the list of things to prepare before you publish.
+        and its page{" "}
+        <a href="https://developer.apple.com/app-store/asset-best-practices/">
+          App Store asset best practices and resources
+        </a>
+        .
       </p>
+
+      <h2>Image Sizes and Safe Areas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Asset</th>
+            <th>Ratio</th>
+            <th>Size in pixels</th>
+            <th>Safe area in pixels</th>
+            <th>File</th>
+          </tr>
+        </thead>
+        <tbody>
+          {IMAGE_SIZES.map((row) => (
+            <tr key={row.asset}>
+              <td>{row.asset}</td>
+              <td>{row.ratio}</td>
+              <td>{row.size}</td>
+              <td>{row.safe}</td>
+              <td>{row.format}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       <p>
-        This is the first structural change to the App Store product page in years
-        that is not about screenshot dimensions. It is worth understanding before you
-        design your next set, because one of its details quietly raises the stakes on
-        the screenshots you already have.
+        Images cannot have an alpha channel or transparency. The x and y values are the
+        top left corner of the safe area. Outside it, use only background: Apple crops
+        that part on some devices. Look at the header numbers again. The safe area is
+        less than half of the width, so a headline that fills the image will not
+        survive.
       </p>
 
       <ToolCallout tool="app-store-header-maker">
         Make the header, the search results asset and the universal asset in your browser. The text stays in Apple's safe area.
       </ToolCallout>
 
-      <h2>The Four Placements</h2>
-      <p>
-        Apple&apos;s{" "}
-        <a href="https://developer.apple.com/app-store/asset-best-practices/">
-          asset best practices page
-        </a>{" "}
-        is the primary reference. It states that creative assets &ldquo;appear across
-        the App Store in iOS 27 and iPadOS 27 and later including your product page,
-        in search results, and when your app is featured.&rdquo; Each placement has a
-        documented fallback, which is the clearest signal that none of this is
-        mandatory yet.
-      </p>
+      <h2>Video Sizes</h2>
       <table>
         <thead>
           <tr>
-            <th>Placement</th>
-            <th>Where it appears</th>
-            <th>Format</th>
-            <th>If you skip it</th>
+            <th>Asset</th>
+            <th>Ratio</th>
+            <th>Size in pixels</th>
+          </tr>
+        </thead>
+        <tbody>
+          {VIDEO_SIZES.map((row) => (
+            <tr key={row.asset}>
+              <td>{row.asset}</td>
+              <td>{row.ratio}</td>
+              <td>{row.size}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        All four take 5 to 30 seconds at 30 or 60 fps, as .mov, .m4v or .mp4. Videos
+        start muted and loop. On the product page people can turn the sound on. In
+        search results they cannot. Make a video that works in silence, and choose its
+        poster frame yourself. These rules are not the rules for{" "}
+        <a href="/blog/app-store-app-preview-video-specs">app previews</a>, which start at
+        15 seconds and stop at 30 fps.
+      </p>
+
+      <h2>One Universal Asset or Two Files?</h2>
+      <p>
+        The universal asset saves work and keeps the two places consistent. Apple can
+        also use it in featured places on the App Store and Games tabs. Its safe area is
+        only 1402 pixels of 5244, so it fits a logo, a character or a short phrase.
+      </p>
+      <p>
+        Make two files if the places need different messages. In search, people compare
+        apps, and Apple says that the purpose of your app must be &ldquo;obvious at a
+        glance.&rdquo; On the product page they already opened your app, so the header can
+        set a mood or show new content.
+      </p>
+
+      <h2>How to Upload the Assets</h2>
+      <ol>
+        <li>Open App Store Connect, click <strong>Apps</strong> and select your app.</li>
+        <li>Click <strong>Asset Library</strong> in the sidebar.</li>
+        <li>Click the add button (<strong>+</strong>) and select <strong>Upload Creative Assets</strong>.</li>
+        <li>Choose the files and click <strong>Upload</strong>.</li>
+        <li>Submit the assets for review.</li>
+      </ol>
+      <p>
+        You need the role Account Holder, Admin, App Manager or Marketing. The App Store
+        Connect API can upload the files too. Asset Library shows where each approved
+        asset can be used. You can also add a header or a search results asset on the
+        version page. Then it goes live with that version. Before you publish, open the
+        product page preview in App Store Connect to see the header, name, screenshots
+        and search result together. Apple&apos;s{" "}
+        <a href="https://developer.apple.com/help/app-store-connect/manage-app-information/manage-your-app-store-assets">
+          asset help page
+        </a>{" "}
+        has all the steps.
+      </p>
+
+      <h2>Where the Assets Appear</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Place</th>
+            <th>Where it is</th>
+            <th>If you add nothing</th>
           </tr>
         </thead>
         <tbody>
@@ -179,18 +278,15 @@ export default function BlogPost() {
             <tr key={row.placement}>
               <td>{row.placement}</td>
               <td>{row.where}</td>
-              <td>{row.format}</td>
               <td>{row.fallback}</td>
             </tr>
           ))}
         </tbody>
       </table>
       <p>
-        The difference between a creative asset and a screenshot is what it is allowed
-        to be. A screenshot has to show your app in use. A creative asset does not —
-        Apple frames it as a place for brand, seasonal offerings and new content. For
-        a game, that is a key art slot. For a utility, it is the first chance to say
-        something other than &ldquo;here is the interface.&rdquo;
+        People see these assets on iOS 27 and iPadOS 27 or later. A screenshot must show
+        your app in use. A creative asset does not: it can show your brand, a seasonal
+        offer or new content.
       </p>
 
       <h2>The Detail That Affects Screenshots You Already Shipped</h2>
@@ -204,13 +300,12 @@ export default function BlogPost() {
         screenshots can appear in search results.&rdquo;
       </p>
       <p>
-        So search results are not a new place your app might show up — they are a place
-        your screenshots are already showing up, and Apple is now offering a purpose-built
-        alternative. If you do nothing, nothing breaks. But it does mean your first three
+        So your screenshots are already in search results, and Apple now offers a
+        separate asset for that place. If you do nothing, nothing breaks. But it does mean your first three
         screenshots are doing two jobs with different audiences: a searcher comparing
         several results at thumbnail size, and a visitor who already chose to open your
-        page. Those want different compositions. A dedicated search asset is how Apple is
-        proposing to separate them.
+        page. Those want different compositions. A separate search results
+        asset solves that.
       </p>
       <p>
         The practical read: if your first three screenshots only make sense in sequence —
@@ -223,7 +318,7 @@ export default function BlogPost() {
 
       <h2>The Content Rules Are Stricter Than Most Listings</h2>
       <p>
-        The most immediately useful part of Apple&apos;s new page is not about headers at
+        The most useful part of Apple&apos;s page is not about headers at
         all. It is an explicit list of what cannot appear in any asset shown on the App
         Store — screenshots included. Several of these are rules developers routinely
         break:
@@ -265,80 +360,6 @@ export default function BlogPost() {
         covers how these come back in practice.
       </p>
 
-      <h2>The Asset Library Changes When You Upload</h2>
-      <p>
-        Today, artwork ships with a version. Apple&apos;s stated model for the Asset
-        Library is different: you can submit assets for approval &ldquo;either alongside
-        a new app version, or in your Asset Library,&rdquo; and every approved asset
-        lives there with an indication of where it can be used. The App Store Connect
-        API can upload them too.
-      </p>
-      <p>
-        Decoupling asset approval from app review is the genuinely useful change here. A
-        seasonal header that needs to go live on a fixed date no longer has to ride a
-        binary through review. Alongside it, a <strong>product page preview tool</strong>{" "}
-        in App Store Connect will render your header, app name, description, screenshots
-        and search result asset the way customers will see them — which is the first
-        time Apple has offered a preview of the assembled page rather than a list of
-        uploaded files.
-      </p>
-      <p>
-        Apple&apos;s{" "}
-        <a href="https://developer.apple.com/help/app-store-connect/manage-app-information/manage-your-app-store-assets">
-          help page on managing App Store assets
-        </a>{" "}
-        now documents both routes: add a header or search results asset on the version
-        page (it goes live when the version is approved and released), or upload
-        standalone through Asset Library and submit it for review, where it is reviewed
-        against your app&apos;s latest version. Only a universal asset can serve both
-        header and search results. Apple gives no rollout date, so confirm the Asset
-        Library appears in your own account.
-      </p>
-
-      <h2>The Dimensions Apple Published</h2>
-      <p>
-        Apple&apos;s original guidance shipped only templates, but the October 5, 2026
-        announcement added a{" "}
-        <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications">
-          creative assets specifications
-        </a>{" "}
-        page. Images cannot include alpha channels or transparency.
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Placement</th>
-            <th>Aspect ratio</th>
-            <th>Resolution</th>
-            <th>Format</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Product page header</td><td>21:9</td><td>3840 × 1646 px</td><td>PNG</td></tr>
-          <tr><td>Product page header</td><td>16:9</td><td>5244 × 2950 px</td><td>PNG</td></tr>
-          <tr><td>Search results</td><td>3:2</td><td>1920 × 1280 to 3840 × 2560 px</td><td>JPEG, JPG or PNG</td></tr>
-          <tr><td>Search results</td><td>16:9</td><td>5244 × 2950 px</td><td>PNG</td></tr>
-        </tbody>
-      </table>
-      <p>
-        Video for the header (21:9, 3840 × 1646 px) and search results (3:2, 1920 × 1280
-        to 3840 × 2560 px) must be 5–30 seconds at 30 or 60 fps, as .mov, .m4v or .mp4.
-        Safe areas still matter more than the outer dimensions: Apple warns that assets
-        &ldquo;appear differently across the App Store&rdquo; and tells you to keep the
-        focal point centred. The Figma, Photoshop, Pixelmator and Sketch templates on
-        Apple&apos;s{" "}
-        <a href="https://developer.apple.com/app-store/asset-best-practices/">
-          best practices page
-        </a>{" "}
-        give you those safe areas.
-      </p>
-      <p>
-        For video, the existing rules carry over and one is easy to miss. Assets autoplay
-        muted and repeat, so Apple asks for a video that loops without a visible jump and
-        works silently first. Pick the poster frame deliberately — it is what people see
-        before anything plays.
-      </p>
-
       <h2>You Can Test Headers</h2>
       <p>
         Creative assets are usable on{" "}
@@ -354,43 +375,29 @@ export default function BlogPost() {
       </p>
 
       <h2>What to Do Now</h2>
-      <ul>
+      <ol>
         <li>
-          <strong>Audit your live screenshots</strong> against the content list above —
-          pricing, discounts, URLs, copyright symbols, other-platform logos, borrowed
-          accolades, and the 4+ bar. This is the only item here with a downside if you
-          ignore it.
+          Look at your first three screenshots alone. If you have no search results
+          asset, they are your search result.
         </li>
         <li>
-          <strong>Check your first three screenshots in isolation.</strong> They are
-          already your search results asset. If they only work as a set, fix that.
+          Check your live screenshots against the content rules above: prices,
+          discounts, website addresses, copyright symbols, logos of other platforms and
+          Apple awards.
         </li>
         <li>
-          <strong>Download the templates</strong> and decide whether you want one
-          universal asset or separate header and search compositions. A single idea,
-          clearly stated, is what Apple asks for in both.
+          Decide between one universal asset and two files. Start with the universal
+          asset if you are not sure.
         </li>
         <li>
-          <strong>Export to the published sizes and upload.</strong> Use the table above,
-          then check the result in the App Store Connect preview tool before you submit.
+          Export at the sizes above, upload to Asset Library, and look at the preview
+          before you submit.
         </li>
-      </ul>
-
-      <h2>The Short Version</h2>
+      </ol>
       <p>
-        Creative assets are additive, not a migration. Nothing you have breaks, no
-        dimension you rely on changed, and every new placement degrades gracefully to the
-        assets you already supply. What is worth acting on this month is smaller than the
-        announcement: Apple wrote down the content rules for store artwork more plainly
-        than it ever has, and it confirmed that up to three of your screenshots are
-        carrying your search results whether you designed them for that or not.
-      </p>
-      <p>
-        The screenshot work itself does not change. You still need every size at exact
-        pixel dimensions, still need them localized, and now have one more composition to
-        keep visually consistent with the rest —{" "}
-        <a href="/blog/app-store-screenshot-sizes">the sizes reference</a> is unchanged
-        apart from Apple&apos;s newest devices.
+        Creative assets do not replace screenshots. You still need the{" "}
+        <a href="/blog/app-store-screenshot-sizes">required screenshot sizes</a>, in each
+        language of your listing.
       </p>
     </BlogArticleShell>
   );

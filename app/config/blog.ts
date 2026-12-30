@@ -51,9 +51,9 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "iphone-duo-app-store-screenshots",
     title: "iPhone Duo App Store Screenshots: Sizes and Setup",
     description:
-      "iPhone Duo screenshot sizes for the inner (2007×2853) and outer (1398×2034) displays, upload status, how to capture them, and how to build both sets.",
+      "iPhone Duo screenshot sizes: 2007×2853 inner and 1398×2034 outer display. When they are required, the product page badge, and how to make both sets.",
     date: "2026-10-05",
-    dateModified: "2026-10-09",
+    dateModified: "2026-12-30",
     readTime: "11 min read",
     category: "Reference",
     keywords: [
@@ -85,11 +85,11 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "app-store-creative-assets",
-    title: "App Store Creative Assets: Headers and Search Results",
+    title: "App Store Header and Search Results Assets: Sizes and Rules",
     description:
-      "Apple is adding product page headers, search result assets and an Asset Library to the App Store. What's confirmed and what it changes for screenshots.",
+      "Sizes and safe areas for the App Store product page header, search results and universal assets: 3840×1646, 3840×2560, 5244×2950. Upload steps and rules.",
     date: "2026-09-27",
-    dateModified: "2026-12-27",
+    dateModified: "2026-12-30",
     readTime: "10 min read",
     category: "Guide",
     keywords: [
@@ -646,11 +646,11 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "app-store-app-preview-video-specs",
-    title: "App Store App Preview Video Specs and How to Make One (2026)",
+    title: "App Preview Specifications (2026): Size, Length and Format",
     description:
-      "App preview video specs for the App Store in 2026: dimensions, length, format, poster frame, and a step-by-step guide to record and upload one.",
+      "App Store app preview specs: 886×1920 for iPhone, 1200×1600 for iPad, 15 to 30 seconds, 30 fps, 500 MB, H.264 or ProRes. With steps to record and upload.",
     date: "2026-06-18",
-    dateModified: "2026-09-15",
+    dateModified: "2026-12-30",
     readTime: "9 min read",
     category: "Reference",
     keywords: [
@@ -725,10 +725,11 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "app-store-screenshot-examples",
-    title: "App Store Screenshot Examples: 25 Real Apps Broken Down",
+    title: "App Store Screenshot Examples: 25 Real Apps with Pictures",
     description:
-      "A fact-checked teardown of 25 live App Store listings, with practical screenshot patterns you can adapt for your own iOS app.",
+      "See the first three App Store screenshots of 25 top apps, from Instagram to Duolingo, with what each set shows first and what you can use for your app.",
     date: "2026-06-17",
+    dateModified: "2026-12-30",
     readTime: "12 min read",
     category: "Guide",
     keywords: [

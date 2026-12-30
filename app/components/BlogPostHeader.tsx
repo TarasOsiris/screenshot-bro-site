@@ -15,7 +15,10 @@ export function BlogPostHeader({ slug, locale = "en" }: { slug: string; locale?:
         dangerouslySetInnerHTML={{ __html: buildBlogPostingJsonLd(slug, locale) }}
       />
       <p className="meta mb-4!">
-        {formatBlogDate(post.date, locale)} &middot; {post.readTime}
+        {formatBlogDate(post.date, locale)}
+        {/* Posts are in English only, so the word needs no translation. */}
+        {post.dateModified && post.dateModified !== post.date ? <> &middot; Updated {formatBlogDate(post.dateModified, locale)}</> : null}
+        {" "}&middot; {post.readTime}
       </p>
       <PostTitle>{post.title}</PostTitle>
       <BlogTocDisclosure />

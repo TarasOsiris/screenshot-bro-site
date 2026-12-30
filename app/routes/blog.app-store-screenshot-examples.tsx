@@ -3,217 +3,258 @@ import type { Route } from "./+types/blog.app-store-screenshot-examples";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
 import { type LocaleCode } from "~/config/localization";
-import { useLoaderData } from "react-router";
+import { Link, useLoaderData } from "react-router";
+import { AppleImage } from "~/components/tools/AppleImage";
+import { appleImage, galleryPath, listingUrl, longDate, median } from "~/lib/store-gallery";
+import { loadCategory, loadSummaries } from "~/lib/store-gallery.server";
 
 const SLUG = "app-store-screenshot-examples";
 
+// What each set shows was read from the pictures in app/data/store-screenshots.
 const APP_EXAMPLES = [
   {
+    id: "389801252",
+    category: "photo-video",
     name: "Instagram",
-    category: "Photo and video",
-    href: "https://apps.apple.com/us/app/instagram/id389801252",
-    pattern: "Let familiar product moments carry the story.",
+    pattern: "One idea in each picture",
+    shows: "Black background, a caption of two lines and one phone. A hand-drawn circle or arrow points at the word or button that matters: Reels, creators, the send button.",
     takeaway:
-      "If the interface is already recognizable, keep overlay copy restrained and spend the first screenshots on the actions users came for.",
+      "Point at one thing. A circle costs nothing and tells the eye where to look at thumbnail size.",
   },
   {
+    id: "297606951",
+    category: "shopping",
     name: "Amazon Shopping",
-    category: "Shopping",
-    href: "https://apps.apple.com/us/app/amazon-shopping/id297606951",
-    pattern: "Show breadth without turning the screenshot into a catalog.",
+    pattern: "Five screenshots, one color",
+    shows: "Solid orange in every picture. The set goes from the slogan to deals, product details, the camera search and customer reviews.",
     takeaway:
-      "Marketplace apps can use the set to move from discovery to purchase, then save secondary benefits for later images.",
+      "A small set can be enough. Each picture answers one shopping question, in the order a buyer asks it.",
   },
   {
+    id: "368677368",
+    category: "travel",
     name: "Uber",
-    category: "Travel",
-    href: "https://apps.apple.com/us/app/uber-request-a-ride/id368677368",
-    pattern: "Lead with the core job, not the account system.",
+    pattern: "A picture that continues, then a timeline",
+    shows: "The first two screenshots share a tilted phone and one car. From the third, a line connects the steps: destination, ride, price, pickup spot.",
     takeaway:
-      "For utility apps, the first screenshots should make the primary task feel immediate and low-friction.",
+      "If you connect screenshots, connect them for a reason. Here the line is the booking flow.",
   },
   {
-    name: "Headspace",
-    category: "Health and fitness",
-    href: "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008",
-    pattern: "Use a calm visual system to support the product promise.",
+    id: "570060128",
+    category: "education",
+    name: "Duolingo",
+    pattern: "The caption is a button at the bottom",
+    shows: "White background, almost no device frame, and a large colored label at the bottom of each picture. The label looks like a button in the app.",
     takeaway:
-      "Wellness apps benefit from consistent colors, spacious layouts, and captions that describe outcomes rather than feature menus.",
+      "Use the shapes of your own interface for the captions. The set then looks like the product.",
   },
   {
+    id: "571800810",
+    category: "health-fitness",
     name: "Calm",
-    category: "Health and fitness",
-    href: "https://apps.apple.com/us/app/calm/id571800810",
-    pattern: "Match screenshot tone to the emotion users want.",
+    pattern: "Proof before product",
+    shows: "The first two screenshots are only awards, press names and a review count on a blue sky. The app appears in the third picture.",
     takeaway:
-      "When the product sells relief, focus, or sleep, the screenshots should feel slower and simpler than a productivity dashboard.",
+      "The order is bold, but only a known brand can wait until picture three to show the app. Do not copy the Apple awards: see the note below the list.",
   },
   {
+    id: "426826309",
+    category: "health-fitness",
     name: "Strava",
-    category: "Health and fitness",
-    href: "https://apps.apple.com/us/app/strava-run-bike-walk/id426826309",
-    pattern: "Turn data into motivation.",
+    pattern: "Community before statistics",
+    shows: "An award and an Apple Watch first, then comments from friends, and only then the workout map. Orange light comes from the bottom of each picture.",
     takeaway:
-      "Activity apps can show maps, stats, and social proof, but the sequence should still point to a single user goal.",
+      "Lead with the reason people stay. For Strava that is other people, not charts.",
   },
   {
+    id: "387771637",
+    category: "health-fitness",
     name: "Nike Run Club",
-    category: "Health and fitness",
-    href: "https://apps.apple.com/us/app/nike-run-club-running-coach/id387771637",
-    pattern: "Pair brand energy with concrete product surfaces.",
+    pattern: "A poster, then the app",
+    shows: "Picture one is a photo with a huge slogan and no interface. The next pictures show progress, audio coaching and training plans, each with a short caption in capitals.",
     takeaway:
-      "Strong brands still need screenshots that prove the app experience: tracking, coaching, progress, and routine.",
+      "A poster can open the set when the next picture shows the app at once.",
   },
   {
+    id: "324684580",
+    category: "music",
     name: "Spotify",
-    category: "Music",
-    href: "https://apps.apple.com/us/app/spotify-music-and-podcasts/id324684580",
-    pattern: "Make content variety obvious fast.",
+    pattern: "The highlighted word changes",
+    shows: "The first picture says music, podcasts and audiobooks. The next ones take one of these at a time, with the key word in green and a photo of a listener.",
     takeaway:
-      "Media apps should show the range of what users can enjoy, then use later screenshots for personalization and control.",
+      "Say the full promise first. Then give each part its own picture.",
   },
   {
+    id: "544007664",
+    category: "photo-video",
     name: "YouTube",
-    category: "Photo and video",
-    href: "https://apps.apple.com/us/app/youtube/id544007664",
-    pattern: "Show the ecosystem, not just playback.",
+    pattern: "One verb for each picture",
+    shows: "Create, Discover Shorts, Watch, Stream Music, Discover. White background, one large word, one small line.",
     takeaway:
-      "A mature content app can use screenshots to explain watching, creation, subscriptions, and cross-device habits.",
+      "Try to write each caption as one verb. If you cannot, the picture has more than one job.",
   },
   {
+    id: "429047995",
+    category: "lifestyle",
     name: "Pinterest",
-    category: "Lifestyle",
-    href: "https://apps.apple.com/us/app/pinterest/id429047995",
-    pattern: "Use visual density as the value proposition.",
+    pattern: "A set for the season",
+    shows: "On the date of our data the set was green, with a holiday slogan. The photos and the interface use the same color.",
     takeaway:
-      "Discovery apps can make the feed itself the proof, as long as text overlays do not fight the imagery.",
+      "A seasonal set shows that the app is alive. Plan the date when you change it back.",
   },
   {
+    id: "618783545",
+    category: "business",
     name: "Slack",
-    category: "Business",
-    href: "https://apps.apple.com/us/app/slack/id618783545",
-    pattern: "Translate workplace complexity into a small set of jobs.",
+    pattern: "Text first, in brand purple",
+    shows: "The first picture has no interface, only two sentences and an arrow to the next picture. Yellow marks the key words in each caption.",
     takeaway:
-      "Business screenshots should quickly separate messaging, collaboration, search, and integrations instead of showing every menu.",
+      "A text picture works if it tells people what the product is in five seconds.",
   },
   {
+    id: "327630330",
+    category: "productivity",
     name: "Dropbox",
-    category: "Productivity",
-    href: "https://apps.apple.com/us/app/dropbox-cloud-storage-backup/id327630330",
-    pattern: "Show the trust workflow end to end.",
+    pattern: "A customer quote in the middle",
+    shows: "Files, uploads and the document scanner come first. The fourth picture is a five-star quote with a name and a job title.",
     takeaway:
-      "File and storage apps need to communicate access, backup, sharing, and safety in a simple order.",
+      "Put social proof after the first proof of function, when the reader starts to doubt.",
   },
   {
+    id: "535886823",
+    category: "utilities",
     name: "Google Chrome",
-    category: "Utilities",
-    href: "https://apps.apple.com/us/app/google-chrome/id535886823",
-    pattern: "Use screenshots to make a familiar utility feel specific.",
+    pattern: "Feature names as chips",
+    shows: "The key word of each caption is a blue chip with the icon of the feature: Browse, Gemini, Lens, Translate, Autofill.",
     takeaway:
-      "For apps in crowded categories, show the distinctive workflow benefits instead of only showing the main screen.",
+      "People can later find the feature by its icon. Use the same icon as the app.",
   },
   {
+    id: "1500855883",
+    category: "photo-video",
     name: "CapCut",
-    category: "Photo and video",
-    href: "https://apps.apple.com/us/app/capcut-photo-video-editor/id1500855883",
-    pattern: "Show output and editing power together.",
+    pattern: "The result fills the picture",
+    shows: "A caption of two or three words, and below it the editor with a strong image. The before and after are in one frame.",
     takeaway:
-      "Creative tools should balance beautiful results with enough interface proof that users understand how the app helps create them.",
+      "For creative tools, show the result and the control that makes it in the same picture.",
   },
   {
+    id: "835599320",
+    category: "entertainment",
     name: "TikTok",
-    category: "Entertainment",
-    href: "https://apps.apple.com/us/app/tiktok-videos-shop-live/id835599320",
-    pattern: "Make the feed experience instantly recognizable.",
+    pattern: "Logo picture, then the feed",
+    shows: "The brand picture is black, red and blue. The other pictures show the same feed with different topics: science, recipes, sport.",
     takeaway:
-      "Entertainment apps can often rely on immersive content previews, but the set still needs to explain creation, discovery, and interaction.",
+      "If the interface never changes, change the content. Each picture then speaks to a different person.",
   },
   {
+    id: "938003185",
+    category: "finance",
     name: "Robinhood",
-    category: "Finance",
-    href: "https://apps.apple.com/us/app/robinhood-trading-investing/id938003185",
-    pattern: "Use simple visuals for high-stakes actions.",
+    pattern: "Numbers as the headline",
+    shows: "Black background, thin type and one neon color. Two pictures replace the interface with one large number.",
     takeaway:
-      "Finance apps should avoid visual noise and make it clear which screens are for research, action, tracking, and account management.",
+      "One number is stronger than a full screen. Check the rules for prices and offers first: see the note below the list.",
   },
   {
+    id: "886427730",
+    category: "finance",
     name: "Coinbase",
-    category: "Finance",
-    href: "https://apps.apple.com/us/app/coinbase-buy-crypto-stocks/id886427730",
-    pattern: "Reduce category anxiety with direct product proof.",
+    pattern: "Trust words are marked",
+    shows: "SECURELY, MOST TRUSTED, 1:1 and PROTECTIONS have a solid block behind them. The backgrounds change between blue, black and gray.",
     takeaway:
-      "When the category feels risky or complex, screenshots should make navigation, asset views, and security cues easy to understand.",
+      "Find the fear of your category. Mark the words that answer it.",
   },
   {
+    id: "1511601750",
+    category: "productivity",
     name: "1Password",
-    category: "Productivity",
-    href: "https://apps.apple.com/us/app/1password-password-manager/id1511601750",
-    pattern: "Turn invisible security into visible workflows.",
+    pattern: "A joke that explains the product",
+    shows: "“Go ahead. Forget your passwords.” is the first caption. Small labels stick out of the phone to name the details.",
     takeaway:
-      "Security apps need to show what users will actually do: save, fill, share, approve, and recover access.",
+      "A caption can have a voice. It must still say what the app does.",
   },
   {
+    id: "469863705",
+    category: "education",
     name: "Khan Academy",
-    category: "Education",
-    href: "https://apps.apple.com/us/app/khan-academy/id469863705",
-    pattern: "Organize learning around progress and subjects.",
+    pattern: "One background color for each topic",
+    shows: "The first two pictures share a tilted device with the list of subjects. After that each picture has its own color, with the same texture.",
     takeaway:
-      "Education apps should use screenshots to make the curriculum feel navigable, not overwhelming.",
+      "Different colors can still look like one set if the texture and the type stay the same.",
   },
   {
+    id: "284910350",
+    category: "food-drink",
     name: "Yelp",
-    category: "Food and drink",
-    href: "https://apps.apple.com/us/app/yelp-food-services-reviews/id284910350",
-    pattern: "Show the decision path.",
+    pattern: "Not only restaurants",
+    shows: "Delivery, quotes for a plumber, a hair salon, reservations. Each caption has a small red icon.",
     takeaway:
-      "Local discovery apps can sequence search, comparison, reviews, photos, and booking so users see how a decision gets made.",
+      "If people know you for one thing, use the set to show the others.",
   },
   {
+    id: "422689480",
+    category: "productivity",
     name: "Gmail",
-    category: "Productivity",
-    href: "https://apps.apple.com/us/app/gmail-email-by-google/id422689480",
-    pattern: "Make everyday work feel faster.",
+    pattern: "The important part leaves the phone",
+    shows: "The tabs, the smart replies and the search field are larger than the phone and cover its edges.",
     takeaway:
-      "Email screenshots should focus on sorting, replying, finding, and staying current rather than generic inbox imagery.",
+      "Enlarge the one control the caption speaks about. The rest of the screen is only context.",
   },
   {
+    id: "1113153706",
+    category: "business",
     name: "Microsoft Teams",
-    category: "Business",
-    href: "https://apps.apple.com/us/app/microsoft-teams/id1113153706",
-    pattern: "Bundle related collaboration moments into one story.",
+    pattern: "The plain set",
+    shows: "Small captions on light purple, and a complete phone in each picture. Chat, video, channels, accounts, calendar.",
     takeaway:
-      "Team apps should distinguish chat, meetings, files, and notifications so buyers understand the mobile workflow.",
+      "It is clear, but the captions are small in search results. Compare it with Gmail at the same size.",
   },
   {
+    id: "367003839",
+    category: "travel",
     name: "Booking.com",
-    category: "Travel",
-    href: "https://apps.apple.com/us/app/booking-com-hotels-travel/id367003839",
-    pattern: "Show search, choice, and confidence.",
+    pattern: "Cards on top of the phone",
+    shows: "Large black captions at the left. The search box, the price and the filter are cards that come out of the phone.",
     takeaway:
-      "Travel screenshots work best when they move from finding options to comparing details and completing the plan.",
+      "Cards make the text of the interface readable. Do not copy the price: see the note below the list.",
   },
   {
-    name: "Tripadvisor",
-    category: "Travel",
-    href: "https://apps.apple.com/us/app/tripadvisor-plan-book-trips/id284876795",
-    pattern: "Combine inspiration with decision support.",
+    id: "401626263",
+    category: "travel",
+    name: "Airbnb",
+    pattern: "The same phone position every time",
+    shows: "Sand background, a caption of two short lines and the same phone frame. Only the screen changes.",
     takeaway:
-      "Planning apps can show aspirational imagery, but each screenshot should still prove a practical step in the workflow.",
+      "A strict layout is easy to update and to translate. Airbnb has 54 app languages in our data.",
   },
   {
+    id: "1064216828",
+    category: "news",
     name: "Reddit",
-    category: "News",
-    href: "https://apps.apple.com/us/app/reddit/id1064216828",
-    pattern: "Let community variety define the product.",
+    pattern: "A new color for each picture",
+    shows: "Orange, pink, yellow, green and turquoise. Captions sit in speech bubbles, and the mascot is in the first and the last pictures.",
     takeaway:
-      "Community apps can use screenshots to show browsing, discussion, posting, and personalization without explaining the whole network at once.",
+      "Loud colors need one constant element. Here it is the speech bubble.",
   },
 ] as const;
 
 // Posts are written in English only. /{locale}/blog/<slug> 301s to this URL
 // (routes/blog.locale-redirect.tsx), so the page always renders as "en".
 export async function loader() {
-  return { locale: "en" as LocaleCode };
+  const { date, all } = await loadSummaries();
+  const examples = [];
+  for (const example of APP_EXAMPLES) {
+    const category = await loadCategory(example.category);
+    // A later collection can miss an app: the text then stays without pictures.
+    const app = category?.apps.find((item) => item.id === example.id);
+    examples.push({
+      ...example,
+      categoryName: category?.name ?? "",
+      app: app && { rank: app.k, url: listingUrl(app), pictures: app.p.slice(0, 3), count: app.p.length, width: app.w, height: app.h },
+    });
+  }
+  return { locale: "en" as LocaleCode, date, total: all.apps, median: all.median, dark: all.dark, connected: all.connected, examples };
 }
 
 export const meta: Route.MetaFunction = ({ matches }) =>
@@ -222,12 +263,14 @@ export const meta: Route.MetaFunction = ({ matches }) =>
 export const links: Route.LinksFunction = () => buildBlogPostLinks(SLUG);
 
 export default function BlogPost() {
-  const { locale } = useLoaderData<typeof loader>();
+  const { locale, date, total, median: medianCount, dark, connected, examples } = useLoaderData<typeof loader>();
+  const counts = examples.flatMap(({ app }) => (app ? [app.count] : []));
 
   return (
     <BlogArticleShell
       slug={SLUG}
       locale={locale}
+      tldr={`These are the first three App Store screenshots of 25 well-known iPhone apps, from the US top free charts of ${longDate(date)}. The pattern is almost always the same: one idea in each picture, a short caption next to one phone, and one background system for the full set. These 25 apps show ${Math.min(...counts)} to ${Math.max(...counts)} screenshots, with a median of ${median(counts)}. The sets differ in the first picture: a slogan, a feature or an award.`}
       ctaMessage="Build a reusable screenshot system once, then update every device size and localization without recreating the set by hand."
       seoLinks={[
         {
@@ -255,7 +298,7 @@ export default function BlogPost() {
         {
           question: "How many App Store screenshot examples should I study?",
           answer:
-            "Study enough listings to see repeated patterns in your category, then choose a sequence that fits your own app. Copying another listing closely is weaker than adapting a proven structure to your actual user workflow.",
+            "Look at the top 10 apps of your own category first, and then at three apps you like from other categories. Write down the order of the ideas, not the colors.",
         },
         {
           question: "What makes a strong App Store screenshot example?",
@@ -265,107 +308,95 @@ export default function BlogPost() {
       ]}
     >
       <p>
-        Good App Store screenshot examples are useful only if they are current.
-        This list was checked on June 17, 2026 against live Apple App Store
-        listing data, and every app below had current iPhone screenshot assets
-        available through Apple&apos;s listing data at the time of writing.
-      </p>
-      <p>
-        The examples are not here so you can copy their art direction. They are
-        here because each listing demonstrates a screenshot decision worth
-        adapting: what to lead with, how to sequence the value, and how much
-        text the screenshot actually needs.
+        This page shows the pictures, not only a description of them. We looked at
+        each set and wrote down what the app shows first, what comes next, and what
+        you can use for your own app. The pictures load from Apple&apos;s image
+        server. If an app changes its listing, a picture can disappear.
       </p>
 
       <ToolCallout tool="app-store-screenshot-gallery">
-        See the current screenshots of 2,399 top free apps in 24 categories.
+        See the full sets of {total.toLocaleString("en-US")} top free apps in 24 categories. Filter them by color and by number of screenshots.
       </ToolCallout>
 
-      <h2>Apple Rules to Keep in Mind</h2>
-      <p>
-        Apple&apos;s product page guidance says screenshots should use images
-        captured from your app&apos;s UI, and App Store product pages can feature up
-        to 10 screenshots. Apple also notes that, depending on orientation, the
-        first one to three screenshots can appear in search results when no app
-        preview is available. That makes the start of your sequence unusually
-        important.
-      </p>
-      <p>
-        Source check: Apple&apos;s{" "}
-        <a
-          href="https://developer.apple.com/app-store/product-page/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          product page guidance
-        </a>{" "}
-        and{" "}
-        <a
-          href="https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          screenshot specifications
-        </a>
-        .
-      </p>
-
       <h2>25 App Store Screenshot Examples</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>App</th>
-            <th>Pattern to study</th>
-            <th>What to adapt</th>
-          </tr>
-        </thead>
-        <tbody>
-          {APP_EXAMPLES.map((example) => (
-            <tr key={example.name}>
-              <td>
-                <a href={example.href} target="_blank" rel="noopener noreferrer">
-                  {example.name}
+      {examples.map(({ id, name, category, categoryName, pattern, shows, takeaway, app }) => (
+        <section key={id}>
+          <h3>
+            {name}: {pattern}
+          </h3>
+          {app ? (
+            <>
+              <div className={`my-4 grid gap-2 sm:gap-3 ${app.width > app.height ? "grid-cols-1" : "grid-cols-3"}`}>
+                {app.pictures.map((path, index) => (
+                  <AppleImage
+                    key={path}
+                    src={appleImage(path, 480, 1040)}
+                    width={app.width}
+                    height={app.height}
+                    alt={`${name} App Store screenshot ${index + 1}`}
+                    className="m-0 h-auto w-full rounded-xl border border-black/10"
+                  />
+                ))}
+              </div>
+              <p className="text-sm">
+                No. {app.rank} in <Link to={galleryPath(category)}>{categoryName}</Link> · {app.count} screenshots ·{" "}
+                <a href={app.url} target="_blank" rel="noopener noreferrer">
+                  App Store listing
                 </a>
-                <br />
-                <span>{example.category}</span>
-              </td>
-              <td>{example.pattern}</td>
-              <td>{example.takeaway}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+              </p>
+            </>
+          ) : null}
+          <p>{shows}</p>
+          <p>
+            <strong>Use it:</strong> {takeaway}
+          </p>
+        </section>
+      ))}
 
-      <h2>Patterns These Examples Have in Common</h2>
-      <h3>1. The first screenshot answers the job-to-be-done</h3>
+      <h2>What You Should Not Copy</h2>
       <p>
-        The strongest listings do not spend the first image on settings,
-        onboarding, sign-in, or abstract brand art. They show the task the user
-        wants to complete: book a ride, track a run, edit a video, find a
-        place, send a message, or finish a purchase.
+        Some of these sets show things that Apple&apos;s current{" "}
+        <a href="https://developer.apple.com/app-store/asset-best-practices/">
+          asset best practices
+        </a>{" "}
+        tell developers to leave out. Calm and Strava show Apple awards. Booking.com
+        shows a discounted price, and Robinhood shows the price of a plan. A large
+        brand can have such a picture live for a long time. That is not a promise
+        that App Review accepts it from you. Our guide to{" "}
+        <a href="/blog/app-store-screenshots-rejected-fix">
+          rejected screenshots
+        </a>{" "}
+        lists the rules that cause the most problems.
       </p>
 
-      <h3>2. Each screenshot has one job</h3>
+      <h2>What These Examples Have in Common</h2>
+      <h3>1. One idea in each picture</h3>
       <p>
-        A screenshot set is easier to scan when every image owns one idea. If
-        one image tries to communicate analytics, collaboration, automation,
-        security, and pricing, users will read none of it. Split the sequence
-        into clear beats.
+        Read only the captions of one set from left to right. In Uber, YouTube and
+        Gmail they make a list of actions. Each caption has one action. If your
+        caption needs the word &ldquo;and&rdquo; two times, make two pictures.
       </p>
-
-      <h3>3. The interface does the proving</h3>
+      <h3>2. The first picture has a different job</h3>
       <p>
-        Apple&apos;s own guideline says screenshots should show the app in use.
-        Marketing copy can frame the benefit, but the UI has to prove it. This
-        is especially important for finance, health, productivity, and business
-        apps where trust matters more than visual novelty.
+        Nike Run Club, Slack, TikTok, Reddit and Calm open with a brand picture. Instagram,
+        CapCut, Chrome and Airbnb open with the app itself. The brand picture is a
+        safe choice only when people already know the name. For a new app, show the
+        main task first: up to three screenshots can appear in search results.
       </p>
-
-      <h3>4. Category expectations matter</h3>
+      <h3>3. The background is a system</h3>
       <p>
-        A meditation app should not look like a trading terminal. A trading app
-        should not look like a lifestyle mood board. The visual system should
-        match the user&apos;s mental state at the moment they are choosing the app.
+        Amazon uses one color. Reddit uses a new color for each picture. Both work,
+        because one element never changes. In all {total.toLocaleString("en-US")} apps of our data,{" "}
+        {Math.round(dark)}% start with a dark picture, and at least {Math.round(connected)}% connect
+        two screenshots. The{" "}
+        <Link to="/app-store-screenshot-statistics">screenshot statistics</Link>{" "}
+        page has the numbers for each category.
+      </p>
+      <h3>4. The number of screenshots is not the point</h3>
+      <p>
+        Amazon, YouTube and 1Password show five. Strava, Chrome and Gmail use all
+        ten. The median app in the top free charts has {medianCount}. Stop when the next
+        picture does not answer a new question.
       </p>
 
       <h2>A Simple Screenshot Sequence to Steal</h2>
@@ -393,11 +424,16 @@ export default function BlogPost() {
 
       <h2>How to Use This List Without Copying</h2>
       <p>
-        Pick three apps from the table: one in your category, one with a similar
+        Pick three apps from this page: one in your category, one with a similar
         business model, and one with a visual style you respect. Write down the
         sequence, not the colors. The useful question is not &quot;how do I make
         mine look like this?&quot; It is &quot;what did they choose to explain first, and
         what did they postpone?&quot;
+      </p>
+      <p>
+        To see more sets from your own category, open the{" "}
+        <Link to="/app-store-screenshot-gallery">App Store screenshot gallery</Link>
+        . It has the top 100 free apps of each category, with the full sets.
       </p>
     </BlogArticleShell>
   );
