@@ -106,7 +106,7 @@ export default function BlogPost() {
         </thead>
         <tbody>
           <tr>
-            <td>App icon</td>
+            <td><a href="/blog/app-icon-sizes-design-guidelines">App icon</a></td>
             <td>512 x 512 px, 32-bit PNG with alpha, maximum 1024 KB.</td>
             <td>Do not include badges or misleading ranking, price, or category text.</td>
           </tr>

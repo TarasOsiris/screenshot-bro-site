@@ -32,6 +32,11 @@ export default function BlogPost() {
           description: "the upload step for your refreshed screenshots.",
         },
         {
+          href: "/blog/app-store-screenshots-not-showing",
+          label: "App Store screenshots not showing",
+          description: "what to check when the new set does not appear.",
+        },
+        {
           href: "/blog/custom-product-pages-app-store-screenshots",
           label: "Custom product pages",
           description: "add alternate screenshot sets without touching the default.",

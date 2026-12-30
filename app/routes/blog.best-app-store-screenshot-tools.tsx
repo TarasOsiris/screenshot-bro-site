@@ -133,9 +133,11 @@ function ContentEn() {
       <p>
         App screenshots are annoying because they multiply. One copy change
         becomes every device size. One product update becomes every locale.
-        Figma files grow into a stack of duplicated frames. Browser-based{" "}
-        <strong>app store screenshot generator</strong> tools can be useful,
-        but they often feel slow or limiting when you are iterating every
+        Figma files grow into a stack of duplicated frames. Browser tools such as our free{" "}
+        <a href="/tools/app-store-screenshot-generator">
+          App Store screenshot generator
+        </a>{" "}
+        can be useful, but they often feel slow or limiting when you are iterating every
         week. Store requirements also keep moving, so a screenshot workflow
         needs to be repeatable, not just pretty once.
       </p>

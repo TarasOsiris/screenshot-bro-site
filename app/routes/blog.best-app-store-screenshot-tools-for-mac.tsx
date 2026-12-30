@@ -108,8 +108,11 @@ export default function BlogPost() {
       ]}
     >
       <p>
-        Search for an App Store screenshot generator and you will mostly find
-        browser tools. This roundup covers the narrower question:{" "}
+        Search for an{" "}
+        <a href="/tools/app-store-screenshot-generator">
+          App Store screenshot generator
+        </a>{" "}
+        and you will mostly find browser tools. This roundup covers the narrower question:{" "}
         <strong>the best App Store screenshot tools for Mac</strong> — apps that
         run locally, work offline, and keep your project files on your own disk.
         It is written by the maker of one of them, so the comparison points below

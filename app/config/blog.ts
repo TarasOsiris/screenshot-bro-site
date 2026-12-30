@@ -16,6 +16,22 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "app-store-screenshots-not-showing",
+    title: "App Store Screenshots Not Showing or Not Updating: Fixes",
+    description:
+      "Screenshots missing in App Store search, old ones still live, or uploads that vanish in App Store Connect. Each cause, how to check it, and what to do.",
+    date: "2026-12-30",
+    readTime: "7 min read",
+    category: "Guide",
+    keywords: [
+      "app store screenshots not showing",
+      "why app store does not show screenshots",
+      "app store screenshots not updating",
+      "app store connect screenshots not showing",
+      "app store search no screenshots",
+    ],
+  },
+  {
     slug: "fastlane-2-243-screenshot-changes",
     title: "fastlane 2.243.0: What Changed for Screenshots",
     description:
@@ -526,12 +542,12 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "best-free-app-store-screenshot-generators",
-    title: "Best Free App Store Screenshot Generators (2026)",
+    title: "Best Free App Store Screenshot Generators: Limits Compared",
     description:
-      "A 2026 comparison of free App Store screenshot generators — what each is known for, what to check on free tiers, and when it pays to upgrade.",
+      "What 14 App Store screenshot generators give you for free: watermark, account, sizes, Google Play and languages. With sources, and which one to use when.",
     date: "2026-06-18",
-    dateModified: "2026-08-20",
-    readTime: "8 min read",
+    dateModified: "2026-12-30",
+    readTime: "9 min read",
     category: "Comparison",
     keywords: [
       "free app store screenshot generator",
@@ -706,21 +722,20 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "app-icon-sizes-design-guidelines",
-    title: "App Icon Sizes for the App Store and Google Play (2026)",
+    title: "App Store Icon Size and Guidelines (Plus Google Play)",
     description:
-      "App icon sizes and design rules for the App Store and Google Play in 2026: dimensions, formats, safe areas, no-alpha rules, and rejection pitfalls.",
+      "App Store icon size: 1024 × 1024 px, square and opaque. Google Play: 512 × 512 px. Icon Composer and iOS 26 rules, Android layers, and the alpha channel fix.",
     date: "2026-06-18",
-    readTime: "8 min read",
+    dateModified: "2026-12-30",
+    readTime: "9 min read",
     category: "Reference",
     keywords: [
-      "app icon size",
-      "app icon dimensions",
       "app store icon size",
+      "app store icon guidelines",
+      "app icon size",
       "google play icon size",
-      "app icon guidelines",
-      "1024x1024 app icon",
-      "adaptive icon",
-      "app icon no alpha",
+      "icon composer",
+      "invalid large app icon",
     ],
   },
   {
@@ -847,21 +862,18 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "iphone-ipad-app-store-screenshots",
-    title: "iPhone and iPad App Store Screenshots: What to Upload",
+    title: "iPhone and iPad App Store Screenshots: Which Sets You Need",
     description:
-      "A practical ASO upload plan for iPhone and iPad App Store screenshots, including display classes, scaling behavior, and design workflow.",
+      "Which iPhone and iPad screenshot sets your app needs, what “You must upload a screenshot for…” means, and when the iPad set needs its own design.",
     date: "2026-06-17",
-    dateModified: "2026-09-15",
-    readTime: "9 min read",
+    dateModified: "2026-12-30",
+    readTime: "7 min read",
     category: "Reference",
     keywords: [
-      "iPhone iPad App Store screenshots",
-      "iPhone iPad ASO screenshots",
-      "iPad App Store screenshots",
-      "iPhone screenshot App Store",
-      "App Store screenshot upload iPhone iPad",
-      "App Store screenshot display sizes",
-      "iPhone 18 Pro Max screenshot size",
+      "iphone and ipad app store screenshots",
+      "ipad app store screenshots",
+      "do i need ipad screenshots",
+      "you must upload a screenshot for iphone with dynamic island",
     ],
   },
   {
@@ -957,21 +969,19 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "google-play-screenshot-sizes-requirements",
-    title: "Google Play Screenshot Sizes and Requirements",
+    title: "Google Play Store Screenshot Sizes and Requirements",
     description:
-      "A practical guide to Google Play screenshot sizes, formats, and device-specific requirements for phone, tablet, Chromebook, Wear OS, TV, and more.",
+      "Play Store screenshot size: 1080 × 1920 px for phones. The rules for tablets, foldables, Chromebooks, Wear OS, TV and XR, and for store recommendations.",
     date: "2026-05-17",
-    dateModified: "2026-12-27",
-    readTime: "10 min read",
+    dateModified: "2026-12-30",
+    readTime: "8 min read",
     category: "Reference",
     keywords: [
-      "Google Play screenshot sizes",
-      "Google Play screenshot requirements",
-      "google play screenshot generator",
-      "Play Store screenshots",
-      "Android app screenshots",
-      "Google Play tablet screenshots",
-      "Google Play feature graphic",
+      "play store screenshot size",
+      "google play screenshot size",
+      "google play screenshot requirements",
+      "google play foldable screenshots",
+      "google play tablet screenshot size",
     ],
   },
   {
@@ -1070,23 +1080,36 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "screenshot-sizes-app-store-google-play",
-    title: "Screenshot Sizes for App Store and Google Play (2026)",
+    title: "App Store vs Google Play Screenshots: One Set for Both",
     description:
-      "Every screenshot dimension for the Apple App Store and Google Play in 2026 — iPhone, iPad, Mac, Apple Watch, Apple TV, Vision Pro, and Android.",
+      "Can you upload App Store screenshots to Google Play? See which iPhone and iPad sizes Google accepts, the rules that differ, and how to adapt one design.",
     date: "2026-04-18",
-    dateModified: "2026-12-27",
-    readTime: "9 min read",
+    dateModified: "2026-12-30",
+    readTime: "7 min read",
     category: "Reference",
+    keywords: [
+      "app store vs google play screenshots",
+      "same screenshots for app store and google play",
+      "ios screenshots on google play",
+      "convert app store screenshots to google play",
+    ],
   },
   {
     slug: "app-store-screenshot-sizes",
-    title: "App Store Screenshot Sizes for Every Apple Device in 2026",
+    title: "App Store Screenshot Sizes: Every iPhone, iPad and Mac Size",
     description:
-      "A complete reference of accepted screenshot dimensions for iPhone, iPad, Mac, Apple Watch, Apple TV, and Apple Vision Pro.",
+      "App Store screenshot sizes for every display: 1206 × 2622 and 1320 × 2868 for iPhone, 2064 × 2752 for iPad, plus Mac, Watch, TV, and which are required.",
     date: "2026-04-08",
-    dateModified: "2026-10-26",
-    readTime: "5 min read",
+    dateModified: "2026-12-30",
+    readTime: "8 min read",
     category: "Reference",
+    keywords: [
+      "app store screenshot sizes",
+      "app store screenshot size",
+      "app store connect screenshot sizes",
+      "app store screenshot dimensions",
+      "app store screenshot requirements",
+    ],
   },
   {
     slug: "screenshots-that-convert",

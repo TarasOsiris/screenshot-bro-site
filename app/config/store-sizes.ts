@@ -2,7 +2,7 @@
 // place. The size checker, the generator, /data/store-screenshot-sizes.json and
 // the embeddable table all read this file. Update SIZES_VERIFIED only after you
 // read both source pages again.
-export const SIZES_VERIFIED = "2026-12-27";
+export const SIZES_VERIFIED = "2026-12-30";
 export const APPLE_SIZES_URL =
   "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications";
 export const APPLE_ASSETS_URL =

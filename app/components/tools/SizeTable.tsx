@@ -7,6 +7,7 @@ const googleRows = [
     note: "2 to 8 screenshots, maximum 8 MB each. For recommendations in the store: 4 or more (3 for games) at 1080 × 1920 or 1920 × 1080 px.",
   },
   { name: "Tablet and Chromebook", sizes: "Each side 1,080 to 7,680 px, 16:9 or 9:16.", note: "4 or more screenshots." },
+  { name: "Foldable", sizes: "Each side 960 to 3,840 px. Start with a square (1:1) picture of the inner display.", note: "3 to 8 screenshots, maximum 8 MB each." },
   { name: "Wear OS", sizes: "1:1, minimum 384 × 384 px.", note: "Only the app interface, with no device frame." },
 ];
 

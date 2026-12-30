@@ -153,7 +153,7 @@ const RELATED: RelatedLink[] = [
   },
   {
     href: "/blog/best-free-app-store-screenshot-generators",
-    label: "Best Free App Store Screenshot Generators (2026)",
+    label: "Best Free App Store Screenshot Generators",
     description:
       "what each free tier actually gives you — watermarks, sizes, batch export — and when to upgrade.",
   },

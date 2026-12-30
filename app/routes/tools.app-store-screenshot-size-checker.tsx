@@ -60,11 +60,14 @@ export default function SizeCheckerPage() {
       <h2 id="app-store-sizes">All App Store screenshot sizes</h2>
       <p>
         These are the sizes that Apple lists, checked on {longDate(SIZES_VERIFIED)}. For the newer iPhone and iPad displays, each size also works in landscape. You can
-        upload 1 to 10 screenshots for each display.
+        upload 1 to 10 screenshots for each display. To see which sizes you need and which ones Apple makes for you, read{" "}
+        <Link to="/blog/app-store-screenshot-sizes">App Store screenshot sizes</Link>.
       </p>
       <div className="soft-panel my-6 overflow-x-auto rounded-2xl"><AppleSizeTable /></div>
       <h2 id="google-play-sizes">Google Play screenshot sizes</h2>
-      <p>Google Play does not use fixed sizes. A screenshot must be a JPEG or a 24-bit PNG file with no alpha channel, and stay in these limits.</p>
+      <p>Google Play does not use fixed sizes. A screenshot must be a JPEG or a 24-bit PNG file with no alpha channel, and stay in these limits. The guide to{" "}
+        <Link to="/blog/google-play-screenshot-sizes-requirements">Google Play Store screenshot sizes</Link> explains each device.
+      </p>
       <div className="soft-panel my-6 overflow-x-auto rounded-2xl"><GoogleSizeTable /></div>
       <h2 id="other-sizes">Sizes of the other store pictures</h2>
       <div className="soft-panel my-6 overflow-x-auto rounded-2xl">

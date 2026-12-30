@@ -2,6 +2,7 @@ import type { Route } from "./+types/blog.iphone-ipad-app-store-screenshots";
 import { BlogArticleShell } from "~/components/BlogArticleShell";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
 import { type LocaleCode } from "~/config/localization";
+import { APPLE_SIZES_URL } from "~/config/store-sizes";
 import { useLoaderData } from "react-router";
 
 const SLUG = "iphone-ipad-app-store-screenshots";
@@ -24,196 +25,204 @@ export default function BlogPost() {
     <BlogArticleShell
       slug={SLUG}
       locale={locale}
-      ctaMessage="Create one iPhone and iPad screenshot system, then export the required sizes from Screenshot Bro."
+      tldr="An iPhone app needs a 6.3-inch set and a 6.9-inch (or 6.5-inch) set. An app that also runs on iPad needs a 13-inch iPad set too, and it must show the iPad layout. If your iPad app is the same as the iPhone app with more space, keep the headlines and change only the pictures. If it has a sidebar, split view or Apple Pencil, plan a different set."
+      ctaMessage="Make the iPhone set and the iPad set in one project, and export both at the exact sizes from Screenshot Bro."
       seoLinks={[
         {
           href: "/blog/app-store-screenshot-sizes",
           label: "App Store screenshot sizes",
-          description: "check every Apple display class before final export.",
+          description: "the pixel sizes for every Apple display.",
         },
         {
           href: "/blog/upload-screenshots-to-app-store-connect",
-          label: "upload screenshots to App Store Connect",
-          description: "prepare iPhone and iPad assets for App Store Connect.",
+          label: "Upload screenshots to App Store Connect",
+          description: "the steps for each set, with Media Manager.",
         },
         {
-          href: "/blog/app-store-screenshot-localization-guide",
-          label: "App Store screenshot localization",
-          description: "adapt device screenshots and captions for more markets.",
+          href: "/blog/app-store-screenshots-not-showing",
+          label: "App Store screenshots do not show",
+          description: "what to check when a set is missing in the store.",
         },
       ]}
       faqs={[
         {
-          question: "Do I need separate iPhone and iPad App Store screenshots?",
+          question: "Can I upload iPhone screenshots for iPad?",
           answer:
-            "If your app runs on both iPhone and iPad, plan screenshots for both experiences. Apple lists separate iPhone and iPad display classes, and iPad screenshots should show the real iPad layout when it differs from iPhone.",
+            "No. The iPad display does not accept the iPhone pixel sizes, and Apple does not scale an iPhone set to iPad. An iPhone picture inside an iPad frame has the correct size, but it does not show the app as it is on iPad, which is what App Review looks for.",
         },
         {
-          question: "How many iPhone screenshots can I upload?",
+          question: "Do I need a new set for the iPhone 18 Pro?",
           answer:
-            "Apple allows one to ten screenshots per supported display size and localization.",
+            "No. The iPhone 18 Pro uses the 6.3-inch size and the iPhone 18 Pro Max uses the 6.9-inch size, the same as the 17 Pro and the 17 Pro Max.",
         },
         {
-          question: "Do I need separate screenshots for iPhone 18 Pro, 18 Pro Max, or iPhone Duo?",
+          question: "Can an iPad set be landscape and the iPhone set portrait?",
           answer:
-            "Not for iPhone 18 Pro or 18 Pro Max: Apple lists them under the existing 6.3-inch and 6.9-inch display classes, at the same resolutions as the 17 Pro and 17 Pro Max. iPhone Duo has its own sizes, 1398 x 2034 for the outer display and 2007 x 2853 for the inner display, but Apple says App Store Connect will only accept Duo uploads later in 2026.",
-        },
-        {
-          question: "Can App Store Connect scale screenshots for smaller devices?",
-          answer:
-            "Yes. Apple says you can provide only the highest resolution screenshots required if the UI is the same across device sizes and localizations, and those screenshots can scale down for other sizes.",
+            "Yes. Each display has its own pictures, and Apple lists both orientations for it. Use the orientation in which people hold that device with your app.",
         },
       ]}
     >
       <p>
-        iPhone and iPad screenshots are not just the same image in two frames.
-        App Store Connect uses device display classes, scaling behavior, and
-        localization rules that affect what you need to upload and how much work
-        you can safely reuse.
-      </p>
-      <p>
-        This guide was fact-checked on September 15, 2026 against Apple&apos;s{" "}
-        <a
-          href="https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          screenshot specifications
-        </a>{" "}
-        and{" "}
-        <a
-          href="https://developer.apple.com/help/app-store-connect/manage-app-information/upload-app-previews-and-screenshots/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          App Store Connect upload guidance
+        This page helps you decide which sets to make. It does not list every
+        size. For the numbers, see{" "}
+        <a href="/blog/app-store-screenshot-sizes">
+          App Store screenshot sizes
         </a>
         .
       </p>
 
-      <h2>The Short Version</h2>
-      <ul>
-        <li>Apple accepts one to ten screenshots in JPEG, JPG, or PNG formats.</li>
-        <li>If your app runs on iPhone, plan for the current largest iPhone display class first.</li>
-        <li>iPhone 18 Pro and 18 Pro Max need nothing new: they sit in the 6.3-inch and 6.9-inch classes at the same resolutions as the 17 Pro and 17 Pro Max.</li>
-        <li>iPhone Duo is the first iPhone with its own two screenshot sizes, one per screen, but App Store Connect does not accept Duo uploads yet.</li>
-        <li>If your app runs on iPad, Apple lists 13-inch iPad screenshots as required.</li>
-        <li>If your UI is the same across device sizes and localizations, Apple says you can provide only the highest resolution screenshots required and let them scale down.</li>
-        <li>If you want different assets by display size or localization, use Media Manager.</li>
-      </ul>
-
-      <h2>Current iPhone Display Classes</h2>
+      <h2>Which sets does your app need?</h2>
       <table>
         <thead>
           <tr>
-            <th>Display class</th>
-            <th>Portrait sizes Apple lists</th>
-            <th>Practical note</th>
+            <th scope="col">Your app</th>
+            <th scope="col">Sets to make</th>
+            <th scope="col">Pictures to design</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>iPhone Duo</td>
-            <td>2007 x 2853 (inner display) or 1398 x 2034 (outer display)</td>
-            <td>Apple lists the sizes, but upload support in App Store Connect arrives later in 2026. See the <a href="/blog/iphone-duo-app-store-screenshots">iPhone Duo screenshots guide</a>.</td>
+            <td>iPhone only</td>
+            <td>6.3-inch and 6.9-inch</td>
+            <td>One design, two exports</td>
           </tr>
           <tr>
-            <td>6.9 inch</td>
-            <td>1260 x 2736, 1290 x 2796, or 1320 x 2868</td>
-            <td>Start here for modern iPhone exports. Covers iPhone 18 Pro Max at 1320 x 2868.</td>
+            <td>iPhone and iPad, same layout</td>
+            <td>6.3-inch, 6.9-inch and iPad 13-inch</td>
+            <td>One story, with new screenshots from the iPad</td>
           </tr>
           <tr>
-            <td>6.5 inch</td>
-            <td>1284 x 2778 or 1242 x 2688</td>
-            <td>Required if the app runs on iPhone and 6.9-inch screenshots are not provided.</td>
+            <td>iPhone and iPad, different layout</td>
+            <td>6.3-inch, 6.9-inch and iPad 13-inch</td>
+            <td>Two designs. The iPad set starts with what only the iPad has.</td>
           </tr>
           <tr>
-            <td>6.3 inch</td>
-            <td>1179 x 2556 or 1206 x 2622</td>
-            <td>Covers iPhone 18 Pro at 1206 x 2622. Apple can scale from 6.5-inch screenshots if accepted sizes are not provided.</td>
+            <td>iPad only</td>
+            <td>iPad 13-inch</td>
+            <td>One design, usually landscape</td>
           </tr>
           <tr>
-            <td>6.1 inch</td>
-            <td>1170 x 2532, 1125 x 2436, or 1080 x 2340</td>
-            <td>Apple can scale from 6.5-inch screenshots if accepted sizes are not provided.</td>
-          </tr>
-          <tr>
-            <td>5.5 inch</td>
-            <td>1242 x 2208</td>
-            <td>Apple can scale from 6.1-inch screenshots if accepted sizes are not provided.</td>
+            <td>Uses the iOS 27.1 SDK or later, from April 2027</td>
+            <td>
+              Also the two <a href="/blog/iphone-duo-app-store-screenshots">iPhone Duo</a>{" "}
+              sets
+            </td>
+            <td>The open display needs its own layout</td>
           </tr>
         </tbody>
       </table>
+      <p>
+        The rules are from Apple&apos;s{" "}
+        <a href={APPLE_SIZES_URL}>screenshot specifications</a>, read on
+        December 30, 2026. Apple scales these sets for smaller displays. You can
+        have 1 to 10 pictures for each display and each language.
+      </p>
 
-      <h2>Current iPad Display Classes</h2>
+      <h2>“You must upload a screenshot for…”: what the message means</h2>
+      <p>
+        App Store Connect shows this message when you submit a version and a
+        required set is empty. The name in the message is the class of the
+        display, not a phone model, and that makes it hard to understand.
+      </p>
       <table>
         <thead>
           <tr>
-            <th>Display class</th>
-            <th>Portrait sizes Apple lists</th>
-            <th>Practical note</th>
+            <th scope="col">Name in App Store Connect</th>
+            <th scope="col">Display</th>
+            <th scope="col">Size to upload</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>13 inch</td>
-            <td>2064 x 2752 or 2048 x 2732</td>
-            <td>Apple lists this as required if the app runs on iPad.</td>
+            <td>iPhone with Dynamic Island (medium display)</td>
+            <td>6.3-inch: iPhone 18 Pro, 17, 16, 15</td>
+            <td>1206 × 2622 or 1179 × 2556</td>
           </tr>
           <tr>
-            <td>12.9 inch</td>
-            <td>2048 x 2732</td>
-            <td>Still part of the iPad screenshot specification.</td>
+            <td>iPhone with Dynamic Island (large display)</td>
+            <td>6.9-inch: iPhone 18 Pro Max, Air, 16 Plus</td>
+            <td>1320 × 2868, 1290 × 2796 or 1260 × 2736</td>
           </tr>
           <tr>
-            <td>11 inch</td>
-            <td>1488 x 2266, 1668 x 2420, 1668 x 2388, or 1640 x 2360</td>
-            <td>Useful when the iPad layout materially changes at this size.</td>
+            <td>iPhone with Face ID (large display)</td>
+            <td>6.5-inch: iPhone 14 Plus, 13 Pro Max, 11</td>
+            <td>1284 × 2778 or 1242 × 2688</td>
           </tr>
           <tr>
-            <td>10.5 inch</td>
-            <td>1668 x 2224</td>
-            <td>Often covered by scaling unless you need a custom layout.</td>
-          </tr>
-          <tr>
-            <td>9.7 inch</td>
-            <td>1536 x 2008 or 1536 x 2048</td>
-            <td>Legacy iPad class, still listed in Apple&apos;s specification.</td>
+            <td>iPad 13-inch display</td>
+            <td>13-inch iPad Pro and iPad Air</td>
+            <td>2064 × 2752 or 2048 × 2732</td>
           </tr>
         </tbody>
       </table>
-
-      <h2>When to Reuse the Same Screenshots</h2>
       <p>
-        Reuse the same message and sequence when the iPhone and iPad app offer
-        the same primary workflow. Keep the caption, feature order, and visual
-        style aligned so users understand they are looking at the same product
-        on different screens.
-      </p>
-      <p>
-        Do not reuse blindly when the iPad app has different navigation,
-        split-view layouts, keyboard workflows, Apple Pencil support, or
-        dashboard density. In those cases, the iPad screenshots should prove
-        the iPad-specific value.
+        If your picture is 6.9-inch and the message asks for the medium display,
+        you do not need a new design. Export the same one at 1206 × 2622 px. The
+        two shapes are almost equal: the width is 46.0% of the height in both.
+        If you get the iPad message for an app that you do not want on iPad,
+        look at the supported destinations of the target in Xcode.
       </p>
 
-      <h2>Recommended Upload Plan</h2>
+      <h2>Same pictures or different pictures?</h2>
+      <p>Answer these questions for the main screen of your iPad app:</p>
       <ol>
-        <li>Design the screenshot story once: outcome, workflow, differentiator, trust, power feature.</li>
-        <li>Create the largest required iPhone and iPad exports first.</li>
-        <li>Preview scaled-down sizes before deciding whether custom assets are needed.</li>
-        <li>Use iPad screenshots to show layout advantages instead of stretching phone screenshots.</li>
-        <li>Check every localization because caption length changes layout quickly.</li>
+        <li>Is there a sidebar or a second column that the iPhone does not have?</li>
+        <li>Can people use Apple Pencil, a keyboard or two windows for the main task?</li>
+        <li>Do people hold the iPad in landscape when they use the app?</li>
+        <li>Does the iPad show in one screen what needs two or three screens on the iPhone?</li>
       </ol>
+      <p>
+        If you have no “yes”, keep the order and the headlines of the iPhone set.
+        Take new screenshots on the iPad and put them in the same design. If you
+        have one “yes”, change the first picture to show that difference. If you
+        have two or more, make a separate iPad set, because the person who looks
+        for an iPad app wants to see exactly this.
+      </p>
 
-      <h2>Common iPad Mistakes</h2>
+      <h2>Make an iPad set from an iPhone set</h2>
+      <p>
+        An iPhone picture is tall and narrow, with a width of 46% of its height.
+        An iPad picture is 75%. If you only scale the design, you get large empty
+        areas on the left and the right.
+      </p>
       <ul>
-        <li>Using phone screenshots in an iPad frame.</li>
-        <li>Showing empty sidebars or blank split-view space.</li>
-        <li>Using captions that cover the part of the wider layout users need to inspect.</li>
-        <li>Forgetting landscape if the app is strongest in landscape.</li>
-        <li>Making iPad screenshots feel like an afterthought when the app supports iPad.</li>
+        <li>
+          <strong>Headline:</strong> write it on one line on the iPad. Two short
+          lines on the iPhone become one wide line.
+        </li>
+        <li>
+          <strong>Device:</strong> show the full iPad. The wide shape has space
+          for it, and the full layout is the reason for the set.
+        </li>
+        <li>
+          <strong>Content:</strong> put real data in the lists. An empty detail
+          view fills half of an iPad screen.
+        </li>
+        <li>
+          <strong>Landscape:</strong> use 2752 × 2064 px. Fewer pictures fit in
+          the row on the product page, so the first one must explain the app.
+        </li>
       </ul>
+
+      <h2>Mistakes with iPad screenshots</h2>
+      <ul>
+        <li>
+          An iPhone screenshot in an iPad frame. It shows people that the app has
+          no iPad layout.
+        </li>
+        <li>An empty sidebar, or a detail view with “Select an item”.</li>
+        <li>The same ten pictures as on the iPhone, when three good ones are enough.</li>
+        <li>Translated iPhone pictures with an iPad set that is only in English.</li>
+      </ul>
+      <p>
+        When the pictures are ready, the free{" "}
+        <a href="/tools/app-store-screenshot-generator">
+          screenshot generator
+        </a>{" "}
+        can put them in frames at the iPhone and iPad sizes. The{" "}
+        <a href="/tools/app-store-screenshot-size-checker">size checker</a>{" "}
+        tells you which display each file fits.
+      </p>
     </BlogArticleShell>
   );
 }

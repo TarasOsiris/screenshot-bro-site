@@ -47,7 +47,7 @@ const webApplication = (tool: Tool) => ({
   operatingSystem: "Any",
   browserRequirements: "Requires JavaScript",
   isAccessibleForFree: true,
-  dateModified: TOOLS_UPDATED,
+  dateModified: tool.updated ?? TOOLS_UPDATED,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   publisher: { "@id": `${SITE_URL}/#organization` },
 });

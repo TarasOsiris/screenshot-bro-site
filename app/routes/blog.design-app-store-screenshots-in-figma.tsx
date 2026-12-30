@@ -138,8 +138,13 @@ function ContentEn() {
       </p>
       <ul>
         <li>
-          <a href="/blog/screenshot-sizes-app-store-google-play">
-            Screenshot sizes for App Store and Google Play
+          <a href="/blog/app-store-screenshot-sizes">
+            App Store screenshot sizes
+          </a>
+        </li>
+        <li>
+          <a href="/blog/google-play-screenshot-sizes-requirements">
+            Google Play Store screenshot sizes
           </a>
         </li>
         <li>

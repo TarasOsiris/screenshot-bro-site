@@ -80,7 +80,7 @@ function ContentEn() {
       <p>
         Uploading App Store screenshots is still one of the clunkiest parts
         of shipping an iOS, iPadOS, or macOS app. Apple supports{" "}
-        <a href="/blog/screenshot-sizes-app-store-google-play">
+        <a href="/blog/app-store-screenshot-sizes">
           multiple display types per platform
         </a>{" "}
         and every locale has its own slot, so even a small app can end up
@@ -304,6 +304,14 @@ function ContentEn() {
           Use a Mac, iPad or iPhone app that collapses design and upload into one flow.
         </li>
       </ul>
+
+      <p>
+        If the upload works but the pictures do not appear, read{" "}
+        <a href="/blog/app-store-screenshots-not-showing">
+          why App Store screenshots do not show or update
+        </a>
+        .
+      </p>
 
       <h2>Before You Upload: A Checklist</h2>
       <p>

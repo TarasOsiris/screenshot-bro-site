@@ -186,7 +186,7 @@ function ContentEn() {
         <li><strong>Enroll and set up:</strong> Join the Apple Developer Program ($99/year), accept agreements, and configure tax and banking info in App Store Connect.</li>
         <li><strong>Create App Store Connect record:</strong> Add your app with name, primary language, bundle ID, and SKU.</li>
         <li><strong>Archive and upload build:</strong> In Xcode, increment your build number, create an archive (Product → Archive), and upload to App Store Connect.</li>
-        <li><strong>Fill in metadata and assets:</strong> Add description, keywords, support URL, category, icon, and screenshots for supported device sizes.</li>
+        <li><strong>Fill in metadata and assets:</strong> Add description, keywords, support URL, category, and screenshots for supported device sizes. The icon comes from your build, so check the <a href="/blog/app-icon-sizes-design-guidelines">App Store icon size and guidelines</a> before you archive.</li>
         <li><strong>Submit for review:</strong> Attach the build, configure pricing and availability, answer compliance questions, and submit.</li>
       </ol>
       <h2>Where Submissions Get Stuck</h2>

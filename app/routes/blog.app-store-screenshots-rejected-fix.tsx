@@ -178,6 +178,14 @@ function ContentEn() {
         Find a wrong size or an alpha channel before App Store Connect does.
       </ToolCallout>
 
+      <p>
+        If Apple did not reject the screenshots but you cannot see them, read{" "}
+        <a href="/blog/app-store-screenshots-not-showing">
+          App Store screenshots not showing or not updating
+        </a>
+        .
+      </p>
+
       <h2>The Core Rule: Guideline 2.3</h2>
       <p>
         Guideline 2.3 states that metadata must accurately reflect the app&apos;s core experience. Guideline 2.3.3 requires that screenshots show the app in use, rather than mere title art, marketing mockups, or splash screens.

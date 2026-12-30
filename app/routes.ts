@@ -97,6 +97,7 @@ export default [
   route("blog/app-icon-sizes-design-guidelines", "routes/blog.app-icon-sizes-design-guidelines.tsx"),
   route("blog/app-store-screenshot-examples", "routes/blog.app-store-screenshot-examples.tsx"),
   route("blog/google-play-feature-graphic-size-template-examples", "routes/blog.google-play-feature-graphic-size-template-examples.tsx"),
+  route("blog/app-store-screenshots-not-showing", "routes/blog.app-store-screenshots-not-showing.tsx"),
   route("blog/app-store-screenshots-rejected-fix", "routes/blog.app-store-screenshots-rejected-fix.tsx"),
   route("blog/google-play-screenshot-rejected-fix", "routes/blog.google-play-screenshot-rejected-fix.tsx"),
   route("blog/app-store-screenshot-order", "routes/blog.app-store-screenshot-order.tsx"),

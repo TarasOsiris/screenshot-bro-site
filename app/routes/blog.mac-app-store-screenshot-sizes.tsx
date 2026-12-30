@@ -42,7 +42,7 @@ export default function BlogPost() {
         {
           href: "/blog/iphone-ipad-app-store-screenshots",
           label: "iPhone and iPad screenshots",
-          description: "what to upload for the mobile side of your listing.",
+          description: "which sets the mobile side of your listing needs.",
         },
         {
           href: "/blog/upload-screenshots-to-app-store-connect",

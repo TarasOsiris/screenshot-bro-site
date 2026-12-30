@@ -84,9 +84,9 @@ export default function BlogPost() {
         },
         {
           href: "/blog/screenshot-sizes-app-store-google-play",
-          label: "App Store and Play sizes side by side",
+          label: "One screenshot set for both stores",
           description:
-            "one reference for both stores when you ship to each from the same design.",
+            "which App Store sizes Google Play accepts, and how to adapt one design.",
         },
         {
           href: "/blog/google-play-feature-graphic-size-template-examples",
@@ -325,11 +325,11 @@ export default function BlogPost() {
         spec did not change. The cost of leaving it blank did.
       </p>
       <p>
-        If you are producing that set alongside your phone screenshots,{" "}
-        <a href="/blog/screenshot-sizes-app-store-google-play">
-          the combined sizes reference
+        If you are producing that set alongside your phone screenshots, the{" "}
+        <a href="/blog/google-play-screenshot-sizes-requirements">
+          Google Play Store screenshot sizes
         </a>{" "}
-        covers both stores, and{" "}
+        cover every device type, and{" "}
         <a href="/blog/google-play-store-listing-graphics-checklist">
           the listing graphics checklist
         </a>{" "}

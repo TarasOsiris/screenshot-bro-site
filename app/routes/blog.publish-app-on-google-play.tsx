@@ -180,7 +180,7 @@ function ContentEn() {
       <ol>
         <li><strong>Create a Play Console account:</strong> Register with a one-time $25 fee and complete identity verification.</li>
         <li><strong>Create the app:</strong> Specify default language, app title (≤30 chars), category, and pricing.</li>
-        <li><strong>Complete store listing:</strong> Provide short description (80 chars), full description (4000 chars), app icon (512×512), feature graphic (1024×500), and screenshots (2–8).</li>
+        <li><strong>Complete store listing:</strong> Provide short description (80 chars), full description (4000 chars), <a href="/blog/app-icon-sizes-design-guidelines">app icon</a> (512×512), feature graphic (1024×500), and screenshots (2–8).</li>
         <li><strong>Fill policy declarations:</strong> Content rating, target audience, Data safety form, and ads declaration.</li>
         <li><strong>Upload build and roll out:</strong> Upload your Android App Bundle (.aab) and submit to production.</li>
       </ol>

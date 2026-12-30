@@ -8,6 +8,7 @@ import { STARTER_TEMPLATES, templatePreview } from "~/config/templates";
 // family, so add one when you add a post.
 // The social card generator uses the same template for each article.
 const COVER_TEMPLATES: Record<string, string> = {
+  "app-store-screenshots-not-showing": "duo-showcase",
   "fastlane-2-243-screenshot-changes": "noir-cobalt",
   "app-store-screenshot-majority-rule": "aurora",
   "iphone-duo-app-store-screenshots": "emerald",

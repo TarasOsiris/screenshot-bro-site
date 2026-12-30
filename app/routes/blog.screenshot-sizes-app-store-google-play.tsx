@@ -1,4 +1,4 @@
-import { ToolCallout } from "~/components/tools/ToolCallout";
+import { ShortAnswer } from "~/components/PostHeading";
 import type { Route } from "./+types/blog.screenshot-sizes-app-store-google-play";
 import { ContentLayout } from "~/components/ContentLayout";
 import { BlogCTA } from "~/components/BlogCTA";
@@ -8,6 +8,7 @@ import { RelatedPosts } from "~/components/RelatedPosts";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
 import { useLoaderData } from "react-router";
 import { type LocaleCode } from "~/config/localization";
+import { APPLE_SIZES_URL, GOOGLE_ASSETS_URL, formatSize, googleVerdict, type Size } from "~/config/store-sizes";
 
 const SLUG = "screenshot-sizes-app-store-google-play";
 
@@ -74,393 +75,207 @@ function renderContent(locale: LocaleCode) {
   }
 }
 
+// Sizes that an App Store set usually has. The Google Play columns are
+// calculated from the rules in store-sizes.ts.
+const APPLE_SET_SIZES = [
+  { display: "iPhone 6.9-inch", size: [1320, 2868] },
+  { display: "iPhone 6.5-inch", size: [1284, 2778] },
+  { display: "iPhone 6.3-inch", size: [1206, 2622] },
+  { display: "iPhone 5.5-inch", size: [1242, 2208] },
+  { display: "iPhone Duo, inner", size: [2007, 2853] },
+  { display: "iPhone Duo, outer", size: [1398, 2034] },
+  { display: "iPad 13-inch", size: [2064, 2752] },
+  { display: "Mac", size: [2560, 1600] },
+] as const satisfies readonly { display: string; size: Size }[];
+
+function ReuseTable() {
+  return (
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">App Store file</th>
+          <th scope="col">As a Google Play phone screenshot</th>
+          <th scope="col">As a tablet screenshot</th>
+          <th scope="col">Shape for recommendations</th>
+        </tr>
+      </thead>
+      <tbody>
+        {APPLE_SET_SIZES.map(({ display, size }) => {
+          const verdict = googleVerdict(size[0], size[1]);
+          return (
+            <tr key={display}>
+              <td>
+                {display}
+                <span className="block">{formatSize(size)}</span>
+              </td>
+              <td>{verdict.phone.length ? "No" : "Accepted"}</td>
+              <td>{verdict.tablet.length ? "No" : "Accepted"}</td>
+              <td>{verdict.promoted ? "Yes" : "No"}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
 function ContentEn() {
   return (
     <>
+      <ShortAnswer>
+        One design can serve both stores, but use two exports. Google Play accepts a 1320 × 2868 iPhone file, because its long side is less
+        than 2.3 times the short side. That file is not 9:16, so it cannot appear in Google&apos;s large recommendation formats. The App
+        Store does not accept a 1080 × 1920 Android file at all.
+      </ShortAnswer>
+
       <p>
-        Apple App Store Connect and Google Play Console both reject uploads
-        that do not match their accepted dimensions, aspect ratios, and file
-        formats. The two stores use completely different rules — Apple pins
-        screenshots to specific pixel sizes per device class, while Google
-        accepts a range of sizes constrained by aspect ratio. This is the
-        full reference for both, current as of April 2026.
+        This page is about the work of making one set for two stores. If you only need the numbers, go to{" "}
+        <a href="/blog/app-store-screenshot-sizes">App Store screenshot sizes</a> or{" "}
+        <a href="/blog/google-play-screenshot-sizes-requirements">Google Play screenshot sizes</a>.
       </p>
 
-      <ToolCallout tool="app-store-screenshot-size-checker">
-        Drop your files to see which store sizes they match, and fix the wrong ones in your browser.
-      </ToolCallout>
-
-      <h2>Apple App Store</h2>
+      <h2>Can you upload your App Store screenshots to Google Play?</h2>
       <p>
-        Apple groups screenshots by <strong>device family</strong> (iPhone,
-        iPad, Mac, Apple Watch, Apple TV, Apple Vision Pro). Each family
-        requires screenshots when your app supports that platform. For
-        iPhone and iPad, App Store Connect can scale higher-resolution
-        screenshots down for older displays when you do not provide custom
-        assets for every size.
+        The table applies the current Google rules to the usual Apple sizes. “Accepted” means that the size is valid, not that the picture is a
+        good choice.
       </p>
+      <ReuseTable />
       <p>
-        Screenshots must be JPEG, JPG, or PNG. You can upload{" "}
-        <strong>1 to 10</strong> screenshots per device family per
-        localization.
+        Two results are a surprise. The iPad size fails as a tablet screenshot, because it is 3:4 and Google wants 9:16 or 16:9. And a file
+        that Google accepts can still be the wrong picture: Apple&apos;s{" "}
+        <a href="https://developer.apple.com/app-store/review/guidelines/#accurate-metadata">guideline 2.3.10</a> does not permit other
+        mobile platforms in App Store metadata, and a Play user who sees an iPhone frame does not see their own phone.
       </p>
 
-      <h3>iPhone</h3>
+      <h2>The rules that are different</h2>
       <table>
         <thead>
           <tr>
-            <th>Display</th>
-            <th>Pixels (Portrait)</th>
-            <th>Devices</th>
+            <th scope="col"></th>
+            <th scope="col">App Store</th>
+            <th scope="col">Google Play</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>7.6" (inner)</td>
-            <td>2007 x 2853</td>
-            <td>iPhone Duo, unfolded</td>
+            <td>Size</td>
+            <td>Fixed pixel sizes for each display</td>
+            <td>A range: 320 to 3,840 px for phones</td>
           </tr>
           <tr>
-            <td>5.4" (outer)</td>
-            <td>1398 x 2034</td>
-            <td>iPhone Duo, folded</td>
+            <td>Number</td>
+            <td>1 to 10 for each display</td>
+            <td>2 to 8 for a phone</td>
           </tr>
           <tr>
-            <td>
-              6.9" <em>(required)</em>
-            </td>
-            <td>1260 x 2736, 1290 x 2796, or 1320 x 2868</td>
-            <td>
-              iPhone Air, 18 Pro Max, 17 Pro Max, 16 Pro Max, 16 Plus, 15 Pro Max, 15
-              Plus, 14 Pro Max
-            </td>
+            <td>File</td>
+            <td>JPEG or PNG, no transparency</td>
+            <td>JPEG or 24-bit PNG, no transparency, maximum 8 MB</td>
           </tr>
           <tr>
-            <td>6.5"</td>
-            <td>1284 x 2778 or 1242 x 2688</td>
-            <td>
-              iPhone 14 Plus, 13 Pro Max, 12 Pro Max, 11 Pro Max, 11, XS Max,
-              XR
-            </td>
+            <td>Missing size</td>
+            <td>Apple scales a different set</td>
+            <td>You upload pictures for each device type yourself</td>
           </tr>
           <tr>
-            <td>6.3"</td>
-            <td>1206 x 2622 or 1179 x 2556</td>
-            <td>iPhone 18 Pro, 17 Pro, 17, 16 Pro, 16, 15 Pro, 15, 14 Pro</td>
+            <td>Device frames</td>
+            <td>Permitted, and only Apple devices</td>
+            <td>Google recommends that you leave them out</td>
           </tr>
           <tr>
-            <td>6.1"</td>
-            <td>1170 x 2532, 1125 x 2436, or 1080 x 2340</td>
-            <td>
-              iPhone 17e, 16e, 14, 13 Pro, 13, 13 mini, 12 Pro, 12, 12 mini,
-              11 Pro, XS, X
-            </td>
+            <td>Text on the picture</td>
+            <td>Permitted, but more than half of the set must show the app in use</td>
+            <td>Keep taglines below 20% of the picture</td>
           </tr>
           <tr>
-            <td>5.5" (legacy)</td>
-            <td>1242 x 2208</td>
-            <td>iPhone 8 Plus, 7 Plus, 6s Plus, 6 Plus</td>
+            <td>Change on a live app</td>
+            <td>You need a new app version</td>
+            <td>You edit the store listing, with no new version</td>
+          </tr>
+          <tr>
+            <td>Wide banner</td>
+            <td>Optional product page header</td>
+            <td>Feature graphic, 1024 × 500, required</td>
           </tr>
         </tbody>
       </table>
       <p>
-        For current iPhone apps, the 6.9" set is the primary required set.
-        The 6.5" set is required only if your app runs on iPhone and you do
-        not provide 6.9" screenshots. Landscape variants use the same
-        dimensions rotated 90 degrees.
-      </p>
-      <p>
-        iPhone 18 Pro and 18 Pro Max use the same resolutions as the 17 Pro and 17 Pro Max, so an existing 6.3" or 6.9" set already covers them. iPhone Duo is the exception: Apple lists a separate screenshot size for each of its two screens (landscape versions of both are accepted), but App Store Connect does not take Duo uploads yet. Apple says support is coming later in 2026, so until then the 6.9" set is still the one to get right.
+        Sources, read on December 30, 2026: Apple&apos;s <a href={APPLE_SIZES_URL}>screenshot specifications</a> and Google&apos;s{" "}
+        <a href={GOOGLE_ASSETS_URL}>preview asset rules</a>.
       </p>
 
-      <h3>iPad</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Display</th>
-            <th>Pixels (Portrait)</th>
-            <th>Devices</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              13" <em>(required)</em>
-            </td>
-            <td>2064 x 2752 or 2048 x 2732</td>
-            <td>
-              iPad Pro 13" (M5/M4), iPad Pro 12.9" (3rd–6th gen), iPad Air
-              13" (M4/M3/M2)
-            </td>
-          </tr>
-          <tr>
-            <td>11"</td>
-            <td>
-              1488 x 2266, 1668 x 2420, 1668 x 2388, or 1640 x 2360
-            </td>
-            <td>
-              iPad Pro 11" (M5/M4 and 1st–4th gen), iPad Air 11"
-              (M4/M3/M2), iPad Air (4th–5th gen), iPad (A16/10th gen), iPad
-              mini (A17 Pro/6th gen)
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Mac</h3>
+      <h2>One design, two shapes: the numbers</h2>
       <p>
-        The Mac App Store accepts four resolutions, each at a 16:10 aspect
-        ratio. Pick one and stay consistent across the whole set.
+        An iPhone 6.9-inch canvas is 1320 × 2868 px. A 9:16 canvas with the same width is only 2347 px high. So you must remove 521 px of
+        height, which is 18% of the picture. Do not squeeze the picture. Let the lower part of the device go out of the canvas, and plan the design for it:
       </p>
+      <figure className="my-8">
+        <svg viewBox="0 0 640 400" role="img" aria-labelledby="shape-title shape-desc" className="h-auto w-full text-ink">
+          <title id="shape-title">The same design on an iPhone canvas and on a 9:16 Google Play canvas</title>
+          <desc id="shape-desc">
+            Both canvases have the same width. The Google Play canvas is 18 percent shorter. The headline and the device keep their
+            size and position, so the lower edge of the device is out of the picture.
+          </desc>
+          <g fill="none" stroke="currentColor" strokeOpacity="0.35">
+            <rect x="110" y="14" width="156" height="339" rx="10" />
+            <rect x="374" y="14" width="156" height="277" rx="10" />
+          </g>
+          <g fill="currentColor" fillOpacity="0.75">
+            <rect x="136" y="38" width="104" height="9" rx="4.5" />
+            <rect x="150" y="54" width="76" height="9" rx="4.5" />
+            <rect x="400" y="38" width="104" height="9" rx="4.5" />
+            <rect x="414" y="54" width="76" height="9" rx="4.5" />
+          </g>
+          <g className="text-accent" fill="currentColor" fillOpacity="0.16" stroke="currentColor">
+            <rect x="133" y="88" width="110" height="239" rx="16" />
+            <path d="M397 291V104a16 16 0 0 1 16-16h78a16 16 0 0 1 16 16v187" />
+          </g>
+          <g stroke="currentColor" strokeOpacity="0.4" strokeDasharray="4 4">
+            <path d="M374 353h156M374 291v62M530 291v62" fill="none" />
+          </g>
+          <g fill="currentColor" fontSize="13" textAnchor="middle">
+            <text x="188" y="376">App Store</text>
+            <text x="188" y="393" fillOpacity="0.65">1320 × 2868</text>
+            <text x="452" y="326" fillOpacity="0.65">18% less height</text>
+            <text x="452" y="376">Google Play</text>
+            <text x="452" y="393" fillOpacity="0.65">1080 × 1920</text>
+          </g>
+        </svg>
+        <figcaption className="mt-2 text-sm text-ink/60">
+          The headline and the device stay in the same place. The shorter canvas hides the lower edge of the device.
+        </figcaption>
+      </figure>
+      <ol>
+        <li>Design on the iPhone canvas first. Put the headline in the top 25% and keep the bottom 18% free of important content.</li>
+        <li>Copy the design to a 1080 × 1920 canvas. Keep the headline at the same width.</li>
+        <li>Keep the device in the same place below the headline. Its lower edge is now outside the canvas. The tab bar goes, the main content stays.</li>
+        <li>Replace the iPhone screenshot with one from the Android app. Buttons, the status bar and system fonts are different.</li>
+        <li>Remove the frame, or use a simple Android frame.</li>
+        <li>If you have ten pictures for Apple, select the best eight for Google Play.</li>
+      </ol>
+
+      <h2>When two different designs are better</h2>
       <ul>
-        <li>
-          <strong>1280 x 800</strong> (minimum)
-        </li>
-        <li>
-          <strong>1440 x 900</strong>
-        </li>
-        <li>
-          <strong>2560 x 1600</strong>
-        </li>
-        <li>
-          <strong>2880 x 1800</strong> (largest accepted size)
-        </li>
+        <li>The Android app and the iOS app have different features or a different navigation.</li>
+        <li>The set has a picture that continues across two or three screens. The shorter shape cuts it at a different place.</li>
+        <li>You have a tablet app. A 3:4 iPad picture and a 9:16 Android tablet picture need a new layout, not a new export.</li>
+        <li>You test your screenshots. Each store has its own test function, so the winner on one store is not proof for the other.</li>
       </ul>
 
-      <h3>Apple Watch</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Case</th>
-            <th>Pixels</th>
-            <th>Devices</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>49mm Ultra 4 / 3</td>
-            <td>422 x 514</td>
-            <td>Apple Watch Ultra 4, Ultra 3</td>
-          </tr>
-          <tr>
-            <td>49mm Ultra</td>
-            <td>410 x 502</td>
-            <td>Apple Watch Ultra 2, Ultra</td>
-          </tr>
-          <tr>
-            <td>46mm</td>
-            <td>416 x 496</td>
-            <td>Series 12, Series 11, Series 10</td>
-          </tr>
-          <tr>
-            <td>45mm / 41mm</td>
-            <td>396 x 484</td>
-            <td>Series 9, 8, 7</td>
-          </tr>
-          <tr>
-            <td>44mm / 40mm</td>
-            <td>368 x 448</td>
-            <td>Series 6, 5, 4, SE 3, SE 2, SE</td>
-          </tr>
-          <tr>
-            <td>42mm / 38mm</td>
-            <td>312 x 390</td>
-            <td>Series 3, 2, 1</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Apple TV and Vision Pro</h3>
-      <ul>
-        <li>
-          <strong>Apple TV:</strong> 3840 x 2160 (4K) or 1920 x 1080 (HD).
-        </li>
-        <li>
-          <strong>Apple Vision Pro:</strong> 3840 x 2160.
-        </li>
-      </ul>
-
-      <h3>App Previews (video)</h3>
+      <h2>Files and folders for two stores</h2>
+      <p>Keep the store in the folder name, not in your memory. This structure works for a small team:</p>
+      <pre>
+        <code>{`screenshots/
+  app-store/en-US/iphone-6.9/01.png
+  app-store/en-US/iphone-6.3/01.png
+  app-store/en-US/ipad-13/01.png
+  google-play/en-US/phone/01.png
+  google-play/en-US/tablet-10/01.png`}</code>
+      </pre>
       <p>
-        Optional, up to 3 per device family, 15 - 30 seconds, M4V / MP4 /
-        MOV. App previews have their own accepted video resolutions, so do
-        not assume the screenshot pixel dimensions are valid for preview
-        videos.
-      </p>
-
-      <h2>Google Play</h2>
-      <p>
-        Google Play takes a different approach: instead of rigid pixel
-        dimensions, it accepts any size that satisfies its{" "}
-        <strong>aspect ratio and side-length rules</strong>. Files must be
-        JPEG or 24-bit PNG with no alpha channel.
-      </p>
-
-      <h3>Phone screenshots</h3>
-      <ul>
-        <li>
-          Google requires at least <strong>2 screenshots overall</strong> to
-          publish a store listing, and you can add up to{" "}
-          <strong>8 screenshots per supported device type</strong>.
-        </li>
-        <li>
-          Each side must be between <strong>320 px and 3840 px</strong>.
-        </li>
-        <li>
-          The longest side cannot be more than{" "}
-          <strong>2.3 times the length</strong> of the shortest side.
-        </li>
-        <li>
-          Recommended: <strong>1080 x 1920</strong> (portrait) or{" "}
-          <strong>1920 x 1080</strong> (landscape).
-        </li>
-      </ul>
-
-      <h3>Tablet screenshots</h3>
-      <p>
-        Google has a separate large-screen screenshot section for tablets
-        and Chromebooks. Add at least 4 screenshots for these surfaces, use
-        sides between <strong>1080 px and 7680 px</strong>, and keep them at
-        16:9 landscape or 9:16 portrait.
-      </p>
-      <ul>
-        <li>
-          <strong>7-inch tablet:</strong> recommended{" "}
-          <strong>1080 x 1920</strong>.
-        </li>
-        <li>
-          <strong>10-inch tablet:</strong> recommended{" "}
-          <strong>1440 x 2560</strong>.
-        </li>
-      </ul>
-
-      <h3>Wear OS, Android TV, Chromebook, Auto, XR</h3>
-      <ul>
-        <li>
-          <strong>Wear OS:</strong> 384 x 384 px (square, 1:1).
-        </li>
-        <li>
-          <strong>Android TV:</strong> 1920 x 1080 px (16:9 landscape only).
-        </li>
-        <li>
-          <strong>Chromebook:</strong> aspect ratio of 16:9 or 9:16, sides
-          between 1080 px and 7680 px.
-        </li>
-        <li>
-          <strong>Android Automotive OS:</strong> 800 x 1280 portrait or
-          1024 x 768 landscape; provide at least 2 of each if you provide
-          Automotive screenshots.
-        </li>
-        <li>
-          <strong>Android XR:</strong> 4 to 8 screenshots, 8:5 aspect ratio,
-          recommended 3840 x 2400 and minimum 1920 x 1200.
-        </li>
-      </ul>
-
-      <h3>Other Google Play assets</h3>
-      <ul>
-        <li>
-          <strong>App icon:</strong> 512 x 512 px, 32-bit PNG with alpha.
-        </li>
-        <li>
-          <strong>Feature graphic:</strong> 1024 x 500 px, PNG or JPEG, no
-          alpha. Required.
-        </li>
-        <li>
-          <strong>Promo video:</strong> public YouTube URL (no upload).
-        </li>
-      </ul>
-
-      <h2>Side-by-side cheat sheet</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Surface</th>
-            <th>App Store</th>
-            <th>Google Play</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Phone</td>
-            <td>1320 x 2868 (6.9")</td>
-            <td>1080 x 1920 recommended</td>
-          </tr>
-          <tr>
-            <td>Tablet (small)</td>
-            <td>1668 x 2388 (11" iPad)</td>
-            <td>1080 x 1920 (7-inch)</td>
-          </tr>
-          <tr>
-            <td>Tablet (large)</td>
-            <td>2064 x 2752 (13" iPad)</td>
-            <td>1440 x 2560 (10-inch)</td>
-          </tr>
-          <tr>
-            <td>Desktop</td>
-            <td>2880 x 1800 (Mac)</td>
-            <td>1920 x 1080 or 1080 x 1920 minimum (Chromebook)</td>
-          </tr>
-          <tr>
-            <td>Wearable</td>
-            <td>422 x 514 (Watch Ultra 4/3)</td>
-            <td>384 x 384 (Wear OS)</td>
-          </tr>
-          <tr>
-            <td>TV</td>
-            <td>3840 x 2160</td>
-            <td>1920 x 1080</td>
-          </tr>
-          <tr>
-            <td>Min / max count</td>
-            <td>1 - 10 per family</td>
-            <td>2 total minimum; up to 8 per device type</td>
-          </tr>
-          <tr>
-            <td>Format</td>
-            <td>JPEG, JPG, or PNG</td>
-            <td>JPEG or 24-bit PNG, no alpha</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h2>Working tips</h2>
-      <ul>
-        <li>
-          <strong>Design at the largest accepted size.</strong> 1320 x 2868
-          for iPhone, 2064 x 2752 for iPad, 2880 x 1800 for Mac. Downscaling
-          preserves quality better than upscaling.
-        </li>
-        <li>
-          <strong>Pick one Mac resolution and lock it.</strong> Mixing 2880
-          x 1800 and 1440 x 900 in the same set looks visibly inconsistent
-          in App Store Connect previews.
-        </li>
-        <li>
-          <strong>Watch the safe area.</strong> Store surfaces crop and
-          arrange screenshots differently, so keep critical text away from
-          the edges.
-        </li>
-        <li>
-          <strong>Strip alpha for Google Play.</strong> Google rejects PNGs
-          with an alpha channel. Export flat 24-bit PNGs.
-        </li>
-        <li>
-          <strong>Reuse layouts across stores.</strong> A 9:19.5 iPhone
-          screenshot is close enough to a 9:16 Android phone screenshot
-          that the same composition usually works — just re-export at the
-          target dimensions.
-        </li>
-      </ul>
-
-      <h2>Where Screenshot Bro fits</h2>
-      <p>
-        Screenshot Bro keeps every device size in one project. Pick the
-        rows you need (iPhone 6.9", iPad 13", MacBook, Android phone,
-        tablet), design once, localize per locale, and batch export. The
-        export folder is grouped by locale and row, so the App Store
-        Connect upload and the Google Play Console upload pull from the
-        same source of truth. New hardware is covered too: iPhone 18 Pro, 18 Pro Max and iPhone Duo frames (open, closed, and open seen from the back) are in the frame library, and a custom row size handles the Duo's two resolutions.
+        <a href="/">Screenshot Bro</a>, our own app, keeps the App Store rows and the Google Play rows in one project and exports a folder
+        for each language and row. For one quick set, the free <a href="/tools/app-store-screenshot-generator">screenshot generator</a> has
+        both the iPhone sizes and the 9:16 Google Play sizes: change the device and download again.
       </p>
     </>
   );

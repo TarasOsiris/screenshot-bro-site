@@ -1,3 +1,5 @@
+import { AppleSizesTable } from "~/components/AppleSizesTable";
+import { ShortAnswer } from "~/components/PostHeading";
 import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.app-store-screenshot-sizes";
 import { ContentLayout } from "~/components/ContentLayout";
@@ -8,6 +10,7 @@ import { RelatedPosts } from "~/components/RelatedPosts";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
 import { useLoaderData } from "react-router";
 import { type LocaleCode } from "~/config/localization";
+import { APPLE_SIZES_URL } from "~/config/store-sizes";
 
 const SLUG = "app-store-screenshot-sizes";
 
@@ -97,182 +100,161 @@ function renderContent(locale: LocaleCode) {
 function ContentEn() {
   return (
     <>
+      <ShortAnswer>
+        For an iPhone app, make <strong>1206 × 2622</strong> (6.3-inch, required) and <strong>1320 × 2868</strong> (6.9-inch). If the
+        app also runs on iPad, add <strong>2064 × 2752</strong> (13-inch, required). Upload 1 to 10 PNG or JPEG files for each display,
+        with no transparent parts. Apple scales these sets for the other iPhones and iPads.
+      </ShortAnswer>
+
+      <h2>The sizes that most apps need</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Your app runs on</th>
+            <th scope="col">Upload</th>
+            <th scope="col">Is it required?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>iPhone</td>
+            <td>1206 × 2622</td>
+            <td>Yes. Apple asks for the medium Dynamic Island display, which is the 6.3-inch class.</td>
+          </tr>
+          <tr>
+            <td>iPhone</td>
+            <td>1320 × 2868</td>
+            <td>You need this 6.9-inch size or the 6.5-inch size, 1284 × 2778. Make the larger one.</td>
+          </tr>
+          <tr>
+            <td>iPhone Duo</td>
+            <td>2007 × 2853 and 1398 × 2034</td>
+            <td>From April 2027, for apps that use the iOS 27.1 SDK or later.</td>
+          </tr>
+          <tr>
+            <td>iPad</td>
+            <td>2064 × 2752</td>
+            <td>Yes, if the app runs on iPad.</td>
+          </tr>
+          <tr>
+            <td>Mac</td>
+            <td>2880 × 1800</td>
+            <td>Yes, in one of the four 16:10 sizes.</td>
+          </tr>
+          <tr>
+            <td>Apple Watch</td>
+            <td>416 × 496</td>
+            <td>Yes, in one of the six sizes. Use the same size for all languages.</td>
+          </tr>
+          <tr>
+            <td>Apple TV</td>
+            <td>3840 × 2160</td>
+            <td>Yes, or 1920 × 1080.</td>
+          </tr>
+          <tr>
+            <td>Apple Vision Pro</td>
+            <td>3840 × 2160</td>
+            <td>Yes, this is the only size.</td>
+          </tr>
+        </tbody>
+      </table>
       <p>
-        Apple requires specific screenshot dimensions for each platform and
-        display class. Miss a required size and App Store Connect can reject
-        the asset or fall back to a scaled screenshot. Here are the current
-        accepted dimensions for 2026.
+        We compared every number on this page with Apple&apos;s <a href={APPLE_SIZES_URL}>screenshot specifications</a> on December 30,
+        2026. To copy a size, select it in a table.
       </p>
 
       <ToolCallout tool="app-store-screenshot-size-checker">
-        Drop your files to see which App Store display they match, and change a wrong size in your browser.
+        Drop your files to see which App Store display they match, and correct a wrong size in your browser.
       </ToolCallout>
 
-      <h2>iPhone Screenshots</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Display Size</th>
-            <th>Pixels (Portrait)</th>
-            <th>Devices</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>7.6&quot; (inner)</td>
-            <td>2007 x 2853</td>
-            <td>iPhone Duo, unfolded</td>
-          </tr>
-          <tr>
-            <td>5.4&quot; (outer)</td>
-            <td>1398 x 2034</td>
-            <td>iPhone Duo, folded</td>
-          </tr>
-          <tr>
-            <td>6.9&quot;</td>
-            <td>1260 x 2736, 1290 x 2796, or 1320 x 2868</td>
-            <td>
-              iPhone Air, 18 Pro Max, 17 Pro Max, 16 Pro Max, 16 Plus, 15 Pro Max, 15
-              Plus, 14 Pro Max
-            </td>
-          </tr>
-          <tr>
-            <td>6.5&quot;</td>
-            <td>1284 x 2778 or 1242 x 2688</td>
-            <td>
-              iPhone 14 Plus, 13 Pro Max, 12 Pro Max, 11 Pro Max, 11, XS Max,
-              XR
-            </td>
-          </tr>
-          <tr>
-            <td>6.3&quot;</td>
-            <td>1179 x 2556 or 1206 x 2622</td>
-            <td>iPhone 18 Pro, 17 Pro, 17, 16 Pro, 16, 15 Pro, 15, 14 Pro</td>
-          </tr>
-          <tr>
-            <td>6.1&quot;</td>
-            <td>1170 x 2532, 1125 x 2436, or 1080 x 2340</td>
-            <td>
-              iPhone 17e, 16e, 14, 13 Pro, 13, 13 mini, 12 Pro, 12, 12 mini,
-              11 Pro, XS, X
-            </td>
-          </tr>
-          <tr>
-            <td>5.5&quot;</td>
-            <td>1242 x 2208</td>
-            <td>iPhone 8 Plus, 7 Plus, 6s Plus, 6 Plus</td>
-          </tr>
-        </tbody>
-      </table>
+      <h2>iPhone screenshot sizes</h2>
+      <AppleSizesTable platform="iPhone" />
       <p>
-        iPhone 18 Pro and 18 Pro Max use the same resolutions as the 17 Pro and 17 Pro Max, so an existing 6.3&quot; or 6.9&quot; set already covers them. iPhone Duo is the exception: Apple lists a separate screenshot size for each of its two screens (landscape versions of both are accepted), and App Store Connect now has an iPhone Duo display type. Duo screenshots become required in April 2027 for apps built with the iOS 27.1 SDK or later, so for now the 6.9&quot; set is still the one to get right.
+        The 6.3-inch row needs an explanation. Apple&apos;s page lists this display as required. The same page says that Apple scales the
+        6.5-inch set if the 6.3-inch set is missing. If you upload the 6.3-inch set, you do not depend on that exception.
+      </p>
+      <p>
+        For landscape, turn the size by 90 degrees: 2868 × 1320 is correct for the same display as 1320 × 2868. Where a display has more
+        than one size, use one of them for the full set. The iPhone 18 Pro and 18 Pro Max have the same sizes as the 17 Pro and 17 Pro
+        Max, so a set that you made last year is still correct. The iPhone Duo is different, because each of its two displays has a size
+        of its own. The <a href="/blog/iphone-duo-app-store-screenshots">iPhone Duo guide</a> shows both sets.
       </p>
 
-      <h2>iPad Screenshots</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Display Size</th>
-            <th>Pixels (Portrait)</th>
-            <th>Devices</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>13&quot;</td>
-            <td>2064 x 2752 or 2048 x 2732</td>
-            <td>
-              iPad Pro 13&quot; (M5/M4), iPad Pro 12.9&quot; (3rd–6th gen), iPad Air
-              13&quot; (M4/M3/M2)
-            </td>
-          </tr>
-          <tr>
-            <td>11&quot;</td>
-            <td>
-              1488 x 2266, 1668 x 2420, 1668 x 2388, or 1640 x 2360
-            </td>
-            <td>
-              iPad Pro 11&quot; (M5/M4 and 1st–4th gen), iPad Air 11&quot;
-              (M4/M3/M2), iPad Air (4th–5th gen), iPad (A16/10th gen), iPad
-              mini (A17 Pro/6th gen)
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h2>Mac Screenshots</h2>
+      <h2>iPad screenshot sizes</h2>
+      <AppleSizesTable platform="iPad" />
       <p>
-        Mac App Store screenshots must use one of Apple&apos;s accepted 16:10
-        sizes: <strong>1280 x 800</strong>, <strong>1440 x 900</strong>,{" "}
-        <strong>2560 x 1600</strong>, or <strong>2880 x 1800</strong>.
-        Apple accepts one to ten screenshots per localization.
+        Apple also lists 2048 × 2732 as a separate 12.9-inch class. If you already have a set in this size, the 13-inch display accepts it.
       </p>
 
-      <h2>Apple Watch Screenshots</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Watch</th>
-            <th>Pixels</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Apple Watch Ultra 4 / Ultra 3</td>
-            <td>422 x 514</td>
-          </tr>
-          <tr>
-            <td>Apple Watch Ultra 2 / Ultra</td>
-            <td>410 x 502</td>
-          </tr>
-          <tr>
-            <td>Series 12 / Series 11 / Series 10</td>
-            <td>416 x 496</td>
-          </tr>
-          <tr>
-            <td>Series 9 / 8 / 7</td>
-            <td>396 x 484</td>
-          </tr>
-          <tr>
-            <td>Series 6 / 5 / 4, SE 3 / SE 2 / SE</td>
-            <td>368 x 448</td>
-          </tr>
-          <tr>
-            <td>Series 3 / 2 / 1</td>
-            <td>312 x 390</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h2>Apple TV and Vision Pro Screenshots</h2>
+      <h2>Mac, Apple TV and Vision Pro screenshot sizes</h2>
       <ul>
         <li>
-          <strong>Apple TV:</strong> 1920 x 1080 or 3840 x 2160.
+          <strong>Mac:</strong> 2880 × 1800, 2560 × 1600, 1440 × 900 or 1280 × 800. The{" "}
+          <a href="/blog/mac-app-store-screenshot-sizes">Mac screenshot guide</a> explains how to capture a window at these sizes.
         </li>
         <li>
-          <strong>Apple Vision Pro:</strong> 3840 x 2160.
+          <strong>Apple TV:</strong> 3840 × 2160 or 1920 × 1080.
+        </li>
+        <li>
+          <strong>Apple Vision Pro:</strong> 3840 × 2160.
         </li>
       </ul>
 
-      <h2>Tips for Managing Multiple Sizes</h2>
+      <h2>Apple Watch screenshot sizes</h2>
+      <AppleSizesTable platform="Apple Watch" />
+      <p>One size is sufficient, but it must be the same one in all your languages.</p>
+
+      <h2>How Apple scales a missing size</h2>
+      <p>
+        The last column of the iPhone and iPad tables is a chain. A 4.7-inch iPhone SE takes the 5.5-inch set. If that set is empty, it
+        takes the 6.1-inch set, then the 6.3-inch set. So two good iPhone sets reach every iPhone except the Duo.
+      </p>
+      <p>
+        Scaling has a cost. A headline that is easy to read on a 6.9-inch picture becomes small on an iPhone SE. Before you upload,
+        look at your set at 25% of its size. If you cannot read the headline there, make the text larger. To give one small display its own
+        pictures, open Media Manager in App Store Connect and upload a set for that display.
+      </p>
+
+      <h2>Why App Store Connect does not accept a file</h2>
       <ul>
         <li>
-          <strong>Design at the largest size first.</strong> It is easier to
-          scale down than up. Start with the 6.9&quot; iPhone and 13&quot; iPad, then
-          adapt.
+          <strong>The size is wrong by a few pixels.</strong> Apple does not round. 1320 × 2867 is not a valid size.
         </li>
         <li>
-          <strong>Use templates with device frames.</strong> Instead of
-          managing raw pixel files, use a tool that wraps your app
-          screenshots in the correct device bezel automatically.
+          <strong>The PNG has an alpha channel.</strong> This is common with exports from design programs, also when you see no transparent
+          part. Export again as JPEG or as a PNG with no transparency.
         </li>
         <li>
-          <strong>Export all sizes in one step.</strong> Manual resizing for
-          each device is the main time sink. A batch export workflow
-          eliminates it.
+          <strong>The picture is for a different display.</strong> A 1206 × 2622 file does not go in the 6.9-inch group.
         </li>
         <li>
-          <strong>Screenshot Bro handles all of this.</strong> Set up your rows with the device sizes you need, design once, and export every size at its exact App Store pixel dimensions in one batch. The frame library already includes iPhone 18 Pro, 18 Pro Max and iPhone Duo (open, closed, and open seen from the back), and the Duo&apos;s two resolutions can be entered as a custom row size.
+          <strong>The set has more than 10 pictures.</strong> The limit is for each display and each language.
+        </li>
+      </ul>
+      <p>
+        If the upload is fine but the pictures do not appear, read{" "}
+        <a href="/blog/app-store-screenshots-not-showing">App Store screenshots do not show or do not update</a>.
+      </p>
+
+      <h2>Related sizes</h2>
+      <ul>
+        <li>
+          <a href="/blog/google-play-screenshot-sizes-requirements">Google Play screenshot sizes</a>: Google gives ranges, not fixed
+          sizes.
+        </li>
+        <li>
+          <a href="/blog/screenshot-sizes-app-store-google-play">One set for the App Store and Google Play</a>: which Apple sizes you can
+          also upload to Google Play.
+        </li>
+        <li>
+          <a href="/blog/iphone-ipad-app-store-screenshots">iPhone and iPad sets</a>: when an iPad app needs different pictures.
+        </li>
+        <li>
+          <a href="/tools/app-store-screenshot-generator">App Store screenshot generator</a>: makes the iPhone, iPad and iPhone Duo sizes in
+          your browser.
+        </li>
+        <li>
+          <a href="/data/store-screenshot-sizes.json">All sizes as JSON</a>, for your own scripts.
         </li>
       </ul>
     </>

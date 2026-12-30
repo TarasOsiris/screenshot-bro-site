@@ -7,6 +7,8 @@ export type Tool = {
   // The <title>, without the site name.
   title: string;
   description: string;
+  // Set when one tool page changes after TOOLS_UPDATED.
+  updated?: string;
   // One line for cards and lists.
   note: string;
   group: "Make" | "Check" | "Learn";
@@ -23,9 +25,10 @@ export const TOOLS: readonly Tool[] = [
     slug: "app-store-screenshot-generator",
     path: "/tools/app-store-screenshot-generator",
     name: "Screenshot generator",
-    title: "Free App Store Screenshot Generator",
+    title: "App Store Screenshot Generator (Free)",
+    updated: "2026-12-30",
     description:
-      "Make App Store and Google Play screenshots in your browser. Add device frames, headlines and backgrounds, then download a ZIP at exact store sizes. No watermark.",
+      "Free App Store screenshot generator and maker in your browser. Device frames, headlines, exact Apple and Google Play sizes in one ZIP. No account or watermark.",
     note: "Make a full set at the exact store sizes",
     group: "Make",
     copy: { name: "toolGenerator", note: "toolGeneratorNote" },
@@ -35,6 +38,7 @@ export const TOOLS: readonly Tool[] = [
     path: "/tools/app-store-screenshot-size-checker",
     name: "Screenshot size checker",
     title: "App Store Screenshot Size Checker",
+    updated: "2026-12-30",
     description:
       "Drop your screenshots to see which App Store and Google Play sizes they match. Fix wrong dimensions and alpha channels, then download the corrected files.",
     note: "Find the store slot for each file and fix wrong sizes",

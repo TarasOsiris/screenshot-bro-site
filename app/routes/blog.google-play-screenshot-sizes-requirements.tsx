@@ -1,3 +1,4 @@
+import { ShortAnswer } from "~/components/PostHeading";
 import { ToolCallout } from "~/components/tools/ToolCallout";
 import type { Route } from "./+types/blog.google-play-screenshot-sizes-requirements";
 import { BlogCTA } from "~/components/BlogCTA";
@@ -8,6 +9,7 @@ import { RelatedPosts } from "~/components/RelatedPosts";
 import { buildBlogPostLinks, buildBlogPostMeta } from "~/config/blog-seo";
 import { useLoaderData } from "react-router";
 import { type LocaleCode } from "~/config/localization";
+import { GOOGLE_ASSETS_URL, formatSize, googleVerdict, type Size } from "~/config/store-sizes";
 
 const SLUG = "google-play-screenshot-sizes-requirements";
 
@@ -116,172 +118,237 @@ function renderContent(locale: LocaleCode) {
   }
 }
 
+// Common shapes of a phone screenshot, taken directly from a device. The
+// verdict is calculated from the rules in store-sizes.ts.
+const RAW_PHONE_SIZES = [
+  { shape: "16:9", size: [1080, 1920] },
+  { shape: "18:9", size: [1080, 2160] },
+  { shape: "19.5:9", size: [1080, 2340] },
+  { shape: "19.5:9", size: [1440, 3120] },
+  { shape: "20:9", size: [1080, 2400] },
+  { shape: "21:9", size: [1080, 2520] },
+] as const satisfies readonly { shape: string; size: Size }[];
+
+function RawPhoneTable() {
+  return (
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Screenshot from the phone</th>
+          <th scope="col">Long side ÷ short side</th>
+          <th scope="col">Upload to Google Play</th>
+          <th scope="col">Shape for recommendations</th>
+        </tr>
+      </thead>
+      <tbody>
+        {RAW_PHONE_SIZES.map(({ shape, size: [width, height] }) => {
+          const verdict = googleVerdict(width, height);
+          return (
+            <tr key={`${width}x${height}`}>
+              <td>{formatSize([width, height])} ({shape})</td>
+              <td>{(height / width).toFixed(2)}</td>
+              <td>{verdict.phone.length ? "No, the picture is too long" : "Yes"}</td>
+              <td>{verdict.promoted ? "Yes" : "No"}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
 function ContentEn() {
   return (
     <>
+      <ShortAnswer>
+        For a phone, make your Play Store screenshots <strong>1080 × 1920</strong> px (portrait) or 1920 × 1080 px (landscape). Upload at
+        least four, as JPEG or 24-bit PNG with no transparency, maximum 8 MB each. Google accepts other sizes from 320 to 3,840 px, but
+        only the 16:9 and 9:16 shapes can appear in its large recommendation formats.
+      </ShortAnswer>
+
+      <h2>Play Store screenshot sizes for each device</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Device</th>
+            <th scope="col">Good size to make</th>
+            <th scope="col">What Google accepts</th>
+            <th scope="col">Number</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Phone</td>
+            <td>1080 × 1920</td>
+            <td>320 to 3,840 px on each side. The long side is a maximum of 2.3 times the short side.</td>
+            <td>2 to 8</td>
+          </tr>
+          <tr>
+            <td>Tablet, 7-inch and 10-inch</td>
+            <td>1440 × 2560</td>
+            <td>1,080 to 7,680 px, 16:9 or 9:16</td>
+            <td>4 to 8</td>
+          </tr>
+          <tr>
+            <td>Chromebook</td>
+            <td>1920 × 1080</td>
+            <td>1,080 to 7,680 px, 16:9 or 9:16</td>
+            <td>4 to 8</td>
+          </tr>
+          <tr>
+            <td>Foldable</td>
+            <td>2160 × 2160 (inner display)</td>
+            <td>960 to 3,840 px, in the shapes listed below</td>
+            <td>3 to 8</td>
+          </tr>
+          <tr>
+            <td>Wear OS</td>
+            <td>384 × 384 or larger</td>
+            <td>1:1 only</td>
+            <td>1 to 8</td>
+          </tr>
+          <tr>
+            <td>Android TV</td>
+            <td>1920 × 1080</td>
+            <td>320 to 3,840 px. A TV banner is also required.</td>
+            <td>1 to 8</td>
+          </tr>
+          <tr>
+            <td>Android Automotive OS</td>
+            <td>800 × 1280 and 1024 × 768</td>
+            <td>These two sizes</td>
+            <td>2 of each, or more</td>
+          </tr>
+          <tr>
+            <td>Android XR</td>
+            <td>3840 × 2400</td>
+            <td>8:5, minimum 1920 × 1200</td>
+            <td>4 to 8</td>
+          </tr>
+        </tbody>
+      </table>
       <p>
-        Google Play screenshot requirements are more flexible than the App
-        Store, but they are not optional. Your listing needs screenshots
-        that match Google&apos;s format rules, and larger surfaces such as
-        tablets, Chromebooks, Wear OS, TV, Automotive, and Android XR each
-        have their own expectations.
-      </p>
-      <p>
-        This guide focuses on the practical version: what to export, what
-        Google Play Console accepts, and how to organize screenshots so
-        updating your listing does not become a manual file chase.
+        The rules are from Google&apos;s page about <a href={GOOGLE_ASSETS_URL}>preview assets</a>, read on December 30, 2026. The “good
+        size” column is our choice inside those rules. You need two screenshots in total to publish a listing.
       </p>
 
       <ToolCallout tool="app-store-screenshot-size-checker">
         Check your files against the Google Play rules, and remove an alpha channel in your browser.
       </ToolCallout>
 
-      <h2>Quick Requirements</h2>
+      <h2>Can you upload a screenshot directly from your phone?</h2>
+      <p>
+        Usually, yes. New phones are longer than 16:9, and Google now lets the long side be 2.3 times the short side. Some guides still
+        have the old limit of 2 times, which would exclude most current phones.
+      </p>
+      <RawPhoneTable />
+      <p>
+        The last column is the reason to change the shape before you upload. A raw 20:9 screenshot is valid, but it is not 9:16. If you put
+        the screenshot on a 1080 × 1920 background with a headline, you keep the full screen of your app and you get the correct shape.
+      </p>
+
+      <h2>The stricter rules for recommendations</h2>
+      <p>
+        Google shows some groups of apps and games in a large format that uses your screenshots. For those places, the minimum for a listing is
+        not sufficient:
+      </p>
       <table>
         <thead>
           <tr>
-            <th>Requirement</th>
-            <th>Google Play rule</th>
+            <th scope="col"></th>
+            <th scope="col">To publish</th>
+            <th scope="col">To be eligible for recommendations</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Screenshot count</td>
-            <td>At least 2 screenshots across device types; up to 8 per supported device type</td>
+            <td>App</td>
+            <td>2 screenshots</td>
+            <td>4 screenshots, 1080 × 1920 or 1920 × 1080 px at minimum</td>
           </tr>
           <tr>
-            <td>Format</td>
-            <td>JPEG or 24-bit PNG with no alpha channel</td>
+            <td>Game</td>
+            <td>2 screenshots</td>
+            <td>3 screenshots of the game itself, in the same sizes</td>
           </tr>
           <tr>
-            <td>General dimensions</td>
-            <td>Minimum 320 px, maximum 3840 px</td>
-          </tr>
-          <tr>
-            <td>General aspect ratio</td>
-            <td>The longest side cannot be more than 2.3 times the shortest side</td>
-          </tr>
-          <tr>
-            <td>Large screens</td>
-            <td>For Chromebook and tablets, add at least 4 screenshots; use 1080-7680 px and 16:9 or 9:16</td>
+            <td>Shape</td>
+            <td>Long side up to 2.3 times the short side</td>
+            <td>9:16 or 16:9</td>
           </tr>
         </tbody>
       </table>
-      <p>
-        Sources: Google&apos;s{" "}
-        <a
-          href="https://support.google.com/googleplay/android-developer/answer/9866151"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          preview asset requirements
-        </a>{" "}
-        and Google Play Console help.
-      </p>
 
-      <h2>Phone Screenshots</h2>
+      <h2>Foldable screenshots</h2>
       <p>
-        Phone screenshots are the default Play Store screenshot type for
-        most Android apps. Google accepts flexible dimensions, but a
-        practical export size is <strong>1080 x 1920</strong> for portrait
-        screenshots or <strong>1920 x 1080</strong> for landscape
-        screenshots. Stay within the 320-3840 px bounds and keep the
-        longest side no more than 2.3 times the shortest side.
-      </p>
-      <p>
-        For marketing screenshots, avoid tiny captions. Play surfaces can
-        crop, resize, or show screenshots in different contexts, so the app
-        UI and headline need to survive downscaling.
-      </p>
-
-      <h2>Tablet and Chromebook Screenshots</h2>
-      <p>
-        Google treats large screens as their own store surface. For
-        Chromebooks and tablets, Google says you can add a minimum of four
-        screenshots to demonstrate the in-app experience. The recommended
-        large-screen constraints are 1080-7680 px with 16:9 landscape or
-        9:16 portrait.
-      </p>
-      <p>
-        If your app supports tablets or ChromeOS, do not just stretch phone
-        screenshots. Show the actual large-screen layout: split views,
-        sidebars, wider charts, keyboard workflows, or whatever makes the
-        larger surface useful.
-      </p>
-
-      <h2>Wear OS, TV, Automotive, and XR</h2>
-      <p>
-        These surfaces have stricter content expectations than phone
-        screenshots:
+        The Play Console has a section for foldables. It takes 3 to 8 pictures, with each side from 960 to 3,840 px. An app needs these three:
       </p>
       <ul>
+        <li>one square picture (1:1) of the open inner display</li>
+        <li>one landscape picture (4:3) of a wide inner display</li>
+        <li>one portrait picture (10:16) of the closed outer display</li>
+      </ul>
+      <p>
+        A game needs the square picture, a 4:3 or 3:4 picture and a 16:10 or 10:16 picture. If you do not have the devices, use the two
+        emulator profiles that Google names: “Foldable (1:1 inner display)” and “Foldable (4:3 inner display)”.
+      </p>
+
+      <h2>Tablet and Chromebook screenshots</h2>
+      <p>
+        Do not put a phone screenshot on a wide background here. Google asks for the in-app experience, so show the layout that a tablet
+        user gets: a list next to a detail view, a sidebar or a wide chart. Leave out text that is not part of the app, because Google can
+        cut it on some screen sizes. For Android laptops, see the{" "}
+        <a href="/blog/googlebook-google-play-screenshots">large-screen screenshot guide</a>.
+      </p>
+
+      <h2>Wear OS, TV, cars and XR</h2>
+      <ul>
         <li>
-          <strong>Wear OS:</strong> at least one screenshot that accurately
-          depicts the current Wear OS app; screenshots should show only the
-          app interface, use a 1:1 aspect ratio, be at least 384 x 384 px,
-          and avoid device frames, extra text, masks, and transparent
-          backgrounds.
+          <strong>Wear OS:</strong> only the interface of the app. Google does not permit device frames, more text or a transparent
+          background.
         </li>
         <li>
-          <strong>Android TV:</strong> if you distribute on Android TV, you
-          need at least one TV screenshot before publishing, and TV
-          screenshots only display on Android TV devices.
+          <strong>Android TV:</strong> people see these screenshots only on a TV. The banner is a separate picture of 1280 × 720 px.
         </li>
         <li>
-          <strong>Android Automotive OS:</strong> requirements vary by app
-          category; when provided, screenshots must accurately show the car
-          app experience.
+          <strong>Android Automotive OS:</strong> use the generic emulator image, not the system of one car brand.
         </li>
         <li>
-          <strong>Android XR:</strong> Google lists 4 to 8 screenshots,
-          PNG or JPEG up to 8 MB each, with an 8:5 aspect ratio.
+          <strong>Android XR:</strong> all pictures must have the 8:5 shape.
         </li>
       </ul>
 
-      <h2>Do You Need a Feature Graphic?</h2>
+      <h2>Words and pictures to leave out</h2>
       <p>
-        Yes, for most serious listings you should treat the feature graphic
-        as part of the same screenshot production workflow. Google uses it
-        in multiple places, including as a preview-video cover image when a
-        video is present and in large-format app or game placements.
+        Google recommends taglines that use no more than 20% of the picture. It also tells you to leave out rankings and prices (“Best”,
+        “#1”, “Sale”), calls to action (“Install now”), store badges, and names of phone companies in the status bar. Device
+        frames are on the same list, because Google says that they become obsolete quickly. Many listings use frames, but if a large-format
+        recommendation is important to you, make a set with no frame.
       </p>
       <p>
-        The feature graphic is not a screenshot, so design it separately.
-        Use it for brand, promise, and visual identity; use screenshots for
-        proof that the app experience matches the promise.
-      </p>
-
-      <h2>Recommended Export Workflow</h2>
-      <ol>
-        <li>Create separate rows or folders for phone, tablet, Chromebook, and any specialty surfaces.</li>
-        <li>Export flat JPEG or 24-bit PNG files with no alpha channel.</li>
-        <li>Keep file names ordered: <code>01_main.png</code>, <code>02_feature.png</code>, and so on.</li>
-        <li>Review screenshots at small sizes before uploading.</li>
-        <li>Keep localized screenshots in separate locale folders.</li>
-      </ol>
-
-      <h2>App Store vs Google Play</h2>
-      <p>
-        The App Store is more pixel-specific: Apple lists exact screenshot
-        sizes for each display family. Google Play is more constraint-based:
-        it accepts a range of dimensions and aspect ratios. If you ship on
-        both stores, design from a shared visual system but export separate
-        files for each store&apos;s rules.
-      </p>
-      <p>
-        For the combined reference, see{" "}
-        <a href="/blog/screenshot-sizes-app-store-google-play">
-          Screenshot Sizes for App Store and Google Play
-        </a>
-        .
+        If the Play Console rejects a picture, the guide to{" "}
+        <a href="/blog/google-play-screenshot-rejected-fix">rejected Google Play screenshots</a> has the fix for each message.
       </p>
 
-      <h2>How Screenshot Bro Helps</h2>
+      <h2>Other pictures in the listing</h2>
+      <ul>
+        <li>
+          <strong>Feature graphic:</strong> 1024 × 500 px, required. See{" "}
+          <a href="/blog/google-play-feature-graphic-size-template-examples">feature graphic sizes and examples</a>.
+        </li>
+        <li>
+          <strong>App icon:</strong> 512 × 512 px. See{" "}
+          <a href="/blog/app-icon-sizes-design-guidelines">icon sizes and guidelines</a>.
+        </li>
+        <li>
+          <strong>Alt text:</strong> up to 140 characters for each screenshot.
+        </li>
+      </ul>
       <p>
-        <a href="/">Screenshot Bro</a> keeps App Store and Google Play rows
-        in one native Mac, iPad and iPhone project. You can design phone, tablet, and
-        Android rows together, localize text, batch export organized folders,
-        and avoid rebuilding screenshot files by hand every release.
+        Do you also publish on iOS? Apple has fixed sizes, listed in{" "}
+        <a href="/blog/app-store-screenshot-sizes">App Store screenshot sizes</a>. To make one design for both, read{" "}
+        <a href="/blog/screenshot-sizes-app-store-google-play">App Store and Google Play screenshots from one set</a>. Our free{" "}
+        <a href="/tools/app-store-screenshot-generator">screenshot generator</a> makes 1080 × 1920 and 1440 × 2560 px files.
       </p>
     </>
   );
